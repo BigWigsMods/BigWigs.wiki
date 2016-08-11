@@ -1,0 +1,4 @@
+- [Home](https://github.com/BigWigsMods/BigWigs/wiki/Home)
+- API
+  - [BossPrototype] (https://github.com/BigWigsMods/BigWigs/wiki/BossPrototype)
+  - [PluginPrototype] (https://github.com/BigWigsMods/BigWigs/wiki/PluginPrototype)
