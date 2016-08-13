@@ -51,23 +51,23 @@
 </tr>
 <tr>
 	<td><a href="#emote-func-">Emote (func, ...)</a></td>
-	<td>Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.</td>
+	<td>[DEPRECATED] Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.</td>
 </tr>
 <tr>
 	<td><a href="#yell-func-">Yell (func, ...)</a></td>
-	<td>Register a callback for CHAT_MSG_MONSTER_YELL that matches text.</td>
+	<td>[DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.</td>
 </tr>
 <tr>
 	<td><a href="#log-event-func-">Log (event, func, ...)</a></td>
-	<td>Register a callback for a COMBAT_LOG_EVENT.</td>
+	<td>Register a callback for COMBAT_LOG_EVENT.</td>
 </tr>
 <tr>
 	<td><a href="#removelog-event-">RemoveLog (event, ...)</a></td>
-	<td>Remove a callback for a COMBAT_LOG_EVENT.</td>
+	<td>Remove a callback for COMBAT_LOG_EVENT.</td>
 </tr>
 <tr>
 	<td><a href="#death-func-">Death (func, ...)</a></td>
-	<td>Register a callback for the UNIT_DIED event.</td>
+	<td>Register a callback for UNIT_DIED.</td>
 </tr>
 </table>
 
@@ -459,7 +459,7 @@ Register the module to enable on mob yell.
 
 ### Emote (func, ...)
 
-Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.
+[DEPRECATED] Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.
 
 **Parameters:**
 
@@ -470,7 +470,7 @@ Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.
 
 ### Yell (func, ...)
 
-Register a callback for CHAT_MSG_MONSTER_YELL that matches text.
+[DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.
 
 **Parameters:**
 
@@ -481,7 +481,7 @@ Register a callback for CHAT_MSG_MONSTER_YELL that matches text.
 
 ### Log (event, func, ...)
 
-Register a callback for a COMBAT_LOG_EVENT.
+Register a callback for COMBAT_LOG_EVENT.
 
 **Parameters:**
 
@@ -493,7 +493,7 @@ Register a callback for a COMBAT_LOG_EVENT.
 
 ### RemoveLog (event, ...)
 
-Remove a callback for a COMBAT_LOG_EVENT.
+Remove a callback for COMBAT_LOG_EVENT.
 
 **Parameters:**
 
@@ -504,7 +504,7 @@ Remove a callback for a COMBAT_LOG_EVENT.
 
 ### Death (func, ...)
 
-Register a callback for the UNIT_DIED event.
+Register a callback for UNIT_DIED.
 
 **Parameters:**
 
@@ -1282,4 +1282,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-12 21:31:14
+Last Updated 2016-08-12 22:13:46
