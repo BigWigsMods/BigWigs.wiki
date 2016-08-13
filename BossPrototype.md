@@ -1,6 +1,4 @@
-
-# BossPrototype
-Boss Prototype
+# Boss Prototype
 
 
 
@@ -19,7 +17,7 @@ Boss Prototype
 </tr>
 <tr>
 	<td><a href="#addsynclistener-sync-throttle5">AddSyncListener (sync[, throttle=5])</a></td>
-	<td>Register for a sync message</td>
+	<td>Register for a sync message.</td>
 </tr>
 </table>
 
@@ -400,17 +398,19 @@ Send an addon sync to other players.
 
 ```lua
 self:Sync("abilityPrefix", playerName)
+
 ```
 
 ```lua
 self:Sync("ability")
+
 ```
 
 ---
 
 ### AddSyncListener (sync[, throttle=5])
 
-Register for a sync message
+Register for a sync message.
 
 **Parameters:**
 
@@ -1282,4 +1282,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-04-16 17:58:19
+Last Updated 2016-08-12 21:31:14
