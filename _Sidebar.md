@@ -1,4 +1,5 @@
-- [Home](https://github.com/BigWigsMods/BigWigs/wiki/Home)
+- [[Home]]
+- [[Custom Bar Styles]]
 - API
-  - [BossPrototype] (https://github.com/BigWigsMods/BigWigs/wiki/BossPrototype)
-  - [PluginPrototype] (https://github.com/BigWigsMods/BigWigs/wiki/PluginPrototype)
+  - [[BossPrototype]]
+  - [[PluginPrototype]]
