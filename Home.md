@@ -8,7 +8,7 @@ your position and if you're fine with it.
 
 Remember that there are several bar textures available, as well as several
 output locations for the messages. You can learn more about how to create
-custom bar styles [[here|Bar Styles]].
+custom bar styles [[here|Custom Bar Styles]].
 
 **How to trigger custom bars for your raid**
 
