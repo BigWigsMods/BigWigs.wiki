@@ -47,11 +47,11 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#engageid">engageId</a></td>
-	<td>The id used for ENCOUNTER_START and ENCOUNTER_END.</td>
+	<td>The id from ENCOUNTER_START and ENCOUNTER_END.</td>
 </tr>
 <tr>
 	<td><a href="#respawntime">respawnTime</a></td>
-	<td>The time in seconds between ENCOUNTER_END and the boss respawning.</td>
+	<td>The time in seconds before the boss respawns after a wipe.</td>
 </tr>
 <tr>
 	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
@@ -452,14 +452,14 @@ Register for a sync message.
 
 ### engageId
 
-The id used for ENCOUNTER_START and ENCOUNTER_END.
+The id from ENCOUNTER_START and ENCOUNTER_END.
 
 
 ---
 
 ### respawnTime
 
-The time in seconds between ENCOUNTER_END and the boss respawning.
+The time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
 
 
@@ -1325,4 +1325,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-19 00:29:24
+Last Updated 2016-08-19 01:16:17
