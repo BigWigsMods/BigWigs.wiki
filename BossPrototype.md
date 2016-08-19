@@ -3,12 +3,12 @@
 
 
 
-### BigWigs:NewBoss (bossName, zoneId, journalId)
+### BigWigs:NewBoss (bossName, zoneId[, journalId])
 
 **Parameters:**
   - `bossName`:  [string] the boss name, used as an identifer
-  - `zoneId`:  [number] the instance id for the boss
-  - `journalId`:  [number] the encounter journal id for the boss
+  - `mapId`:  [number] the map id for the map the boss is located in, negative ids are used to represent world bosses
+  - `journalId`:  [number] the journal id for the boss, used to translate the boss name (_optional_)
 
 **Returns:**
   - boss module
@@ -47,11 +47,20 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#engageid">engageId</a></td>
-	<td>The id from ENCOUNTER_START and ENCOUNTER_END.</td>
+	<td>The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL.</td>
 </tr>
 <tr>
 	<td><a href="#respawntime">respawnTime</a></td>
 	<td>The time in seconds before the boss respawns after a wipe.</td>
+</tr>
+<tr>
+	<td><a href="#worldboss">worldBoss</a></td>
+	<td>The NPC/mob id of the world boss
+ Used to specify that a module is for a world boss, not an instance boss.</td>
+</tr>
+<tr>
+	<td><a href="#othermenu">otherMenu</a></td>
+	<td>The map id the boss should be listed under in the configuration menu, generally used for world bosses.</td>
 </tr>
 <tr>
 	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
@@ -225,23 +234,23 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#melee-">Melee ()</a></td>
-	<td>Check if your assigned role is TANK or MELEE.</td>
+	<td>Check if your talent tree role is TANK or MELEE.</td>
 </tr>
 <tr>
 	<td><a href="#ranged-">Ranged ()</a></td>
-	<td>Check if your assigned role is HEALER or RANGED.</td>
+	<td>Check if your talent tree role is HEALER or RANGED.</td>
 </tr>
 <tr>
 	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
-	<td>Check if a unit is a MAINTANK or has an assigned role of TANK.</td>
+	<td>Check if your talent tree role is TANK.</td>
 </tr>
 <tr>
 	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
-	<td>Check if a unit has an assigned role of HEALER.</td>
+	<td>Check if your talent tree role is HEALER.</td>
 </tr>
 <tr>
 	<td><a href="#damager-unitplayer">Damager ([unit="player"])</a></td>
-	<td>Check if a unit has an assigned role of DAMAGER.</td>
+	<td>Check if your talent tree role is DAMAGER.</td>
 </tr>
 <tr>
 	<td><a href="#dispeller-dispeltype-isoffensive-key">Dispeller (dispelType[, isOffensive[, key]])</a></td>
@@ -452,7 +461,8 @@ Register for a sync message.
 
 ### engageId
 
-The id from ENCOUNTER_START and ENCOUNTER_END.
+The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL.
+ If this is set, no engage or wipe checking is required. The module will use this id and register for ENCOUNTER_START &amp; ENCOUNTER_END.
 
 
 ---
@@ -461,6 +471,21 @@ The id from ENCOUNTER_START and ENCOUNTER_END.
 
 The time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
+
+
+---
+
+### worldBoss
+
+The NPC/mob id of the world boss
+ Used to specify that a module is for a world boss, not an instance boss.
+
+
+---
+
+### otherMenu
+
+The map id the boss should be listed under in the configuration menu, generally used for world bosses.
 
 
 ---
@@ -586,7 +611,7 @@ Unregister a callback for unit bound events.
 ### StartWipeCheck ()
 
 Start checking for a wipe.
- Starts a repeating timer checking IsEncounterInProgress().
+ Starts a repeating timer checking IsEncounterInProgress() and reboots the module if false.
 
 
 ---
@@ -594,7 +619,7 @@ Start checking for a wipe.
 ### StopWipeCheck ()
 
 Stop checking for a wipe.
- Stops the repeating timer checking IsEncounterInProgress() if running.
+ Stops the repeating timer checking IsEncounterInProgress() if it is running.
 
 
 ---
@@ -845,7 +870,7 @@ Iterate over your group.
 
 ### Melee ()
 
-Check if your assigned role is TANK or MELEE.
+Check if your talent tree role is TANK or MELEE.
 
 
 **Returns:**
@@ -856,7 +881,7 @@ Check if your assigned role is TANK or MELEE.
 
 ### Ranged ()
 
-Check if your assigned role is HEALER or RANGED.
+Check if your talent tree role is HEALER or RANGED.
 
 
 **Returns:**
@@ -867,11 +892,11 @@ Check if your assigned role is HEALER or RANGED.
 
 ### Tank ([unit="player"])
 
-Check if a unit is a MAINTANK or has an assigned role of TANK.
+Check if your talent tree role is TANK.
 
 **Parameters:**
 
- - `unit`:  unit to check
+ - `unit`:  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames.
 (*default*: "player")
 
 **Returns:**
@@ -882,11 +907,11 @@ Check if a unit is a MAINTANK or has an assigned role of TANK.
 
 ### Healer ([unit="player"])
 
-Check if a unit has an assigned role of HEALER.
+Check if your talent tree role is HEALER.
 
 **Parameters:**
 
- - `unit`:  unit to check
+ - `unit`:  check if the chosen role of another unit is set to HEALER.
 (*default*: "player")
 
 **Returns:**
@@ -897,11 +922,11 @@ Check if a unit has an assigned role of HEALER.
 
 ### Damager ([unit="player"])
 
-Check if a unit has an assigned role of DAMAGER.
+Check if your talent tree role is DAMAGER.
 
 **Parameters:**
 
- - `unit`:  unit to check
+ - `unit`:  check if the chosen role of another unit is set to DAMAGER.
 (*default*: "player")
 
 **Returns:**
@@ -916,8 +941,8 @@ Check if you can dispel.
 
 **Parameters:**
 
- - `dispelType`:  dispel type (enrage, mage, disease, poison, curse)
- - `isOffensive`:  true if dispelling an enemy, nil if dispelling a friend
+ - `dispelType`:  dispel type (magic, disease, poison, curse)
+ - `isOffensive`:  true if dispelling a buff from an enemy (magic), nil if dispelling a friendly
 (_optional_)
  - `key`:  module option key to check
 (_optional_)
@@ -934,7 +959,7 @@ Check if you can interrupt.
 
 **Parameters:**
 
- - `guid`:  if not nil, will check if your target GUID or focus GUID matches
+ - `guid`:  if not nil, will only return true if the GUID matches your target or focus.
 (_optional_)
 
 **Returns:**
@@ -1290,7 +1315,7 @@ Send a message in SAY.
 
  - `key`:  the option key
  - `msg`:  the message to say (if nil, key is used)
- - `directPrint`:  if true, skip formatting the message
+ - `directPrint`:  if true, skip formatting the message and print the string directly to chat.
 (_optional_)
 
 ---
@@ -1325,4 +1350,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-19 01:16:17
+Last Updated 2016-08-19 10:22:28
