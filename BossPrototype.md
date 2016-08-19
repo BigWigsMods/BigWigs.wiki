@@ -1,5 +1,5 @@
 # Boss Prototype
- The API of module created from `BigWigs:NewBoss`.
+ The API of a module created from `BigWigs:NewBoss`.
 
 
 
