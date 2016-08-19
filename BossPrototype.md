@@ -3,7 +3,7 @@
 
 
 
-#### BigWigs:NewBoss (bossName, zoneId, journalId)
+### BigWigs:NewBoss (bossName, zoneId, journalId)
 
 **Parameters:**
   - `bossName`:  [string] the boss name, used as an identifer
