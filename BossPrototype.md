@@ -1,6 +1,27 @@
 # Boss Prototype
+ The API of module created from `BigWigs:NewBoss`.
 
 
+
+ #### BigWigs:NewBoss (bossName, zoneId, journalId)
+
+ **Parameters:**
+  - `bossName`:  [string] the boss name, used as an identifer
+  - `zoneId`:  [number] the instance id for where the boss spawns
+  - `journalId`:  [number] the encounter journal id for the encounter
+
+
+ **Returns:**
+  - boss module
+  - [common locale](https://github.com/BigWigsMods/BigWigs/blob/master/Core/Locales/common.enUS.lua) table
+
+
+
+### Usage:
+```lua
+local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
+
+```
 
 
 <table width="100%">
@@ -23,17 +44,15 @@
 
 <table width="100%">
 <tr>
-	<th colspan="2" align="left">Localization</th>
-</tr>
-<tr>
-	<td><a href="#getlocale-">GetLocale ()</a></td>
-	<td>Get the current localization strings.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
 	<th colspan="2" align="left">Enable triggers</th>
+</tr>
+<tr>
+	<td><a href="#engageid">engageId</a></td>
+	<td>The id used for ENCOUNTER_START and ENCOUNTER_END.</td>
+</tr>
+<tr>
+	<td><a href="#respawntime">respawnTime</a></td>
+	<td>The time in seconds between ENCOUNTER_END and the boss respawning.</td>
 </tr>
 <tr>
 	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
@@ -42,6 +61,16 @@
 <tr>
 	<td><a href="#registerenableyell-">RegisterEnableYell (...)</a></td>
 	<td>Register the module to enable on mob yell.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Localization</th>
+</tr>
+<tr>
+	<td><a href="#getlocale-">GetLocale ()</a></td>
+	<td>Get the current localization strings.</td>
 </tr>
 </table>
 
@@ -420,20 +449,22 @@ Register for a sync message.
 
 ---
 
-# Localization
+# Enable triggers
 
-### GetLocale ()
+### engageId
 
-Get the current localization strings.
+The id used for ENCOUNTER_START and ENCOUNTER_END.
 
-
-**Returns:**
-
- -  keyed table of localized strings
 
 ---
 
-# Enable triggers
+### respawnTime
+
+The time in seconds between ENCOUNTER_END and the boss respawning.
+ Used by the `Respawn` plugin to show a bar for the respawn time.
+
+
+---
 
 ### RegisterEnableMob (...)
 
@@ -452,6 +483,19 @@ Register the module to enable on mob yell.
 **Parameters:**
 
  - `...`:  Any number of strings
+
+---
+
+# Localization
+
+### GetLocale ()
+
+Get the current localization strings.
+
+
+**Returns:**
+
+ -  keyed table of localized strings
 
 ---
 
@@ -1282,4 +1326,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-12 22:13:46
+Last Updated 2016-08-19 00:14:02
