@@ -29,8 +29,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#getoption-key">GetOption (key)</a></td>
-	<td>Check if a module option is enabled
- This is a wrapper around self.db.profile[key]</td>
+	<td>Check if a module option is enabled.</td>
 </tr>
 <tr>
 	<td><a href="#isbossmodule-">IsBossModule ()</a></td>
@@ -60,8 +59,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#worldboss">worldBoss</a></td>
-	<td>The NPC/mob id of the world boss
- Used to specify that a module is for a world boss, not an instance boss.</td>
+	<td>The NPC/mob id of the world boss.</td>
 </tr>
 <tr>
 	<td><a href="#othermenu">otherMenu</a></td>
@@ -149,9 +147,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#getunitidbyguid-id">GetUnitIdByGUID (id)</a></td>
-	<td>Fetches a unit id by scanning available targets
- Scans through available targets such as bosses, nameplates and player targets
- in an attempt to find a valid unit id to return.</td>
+	<td>Fetches a unit id by scanning available targets.</td>
 </tr>
 <tr>
 	<td><a href="#getunittarget-func-tankcheckexpiry-guid">GetUnitTarget (func, tankCheckExpiry, guid)</a></td>
@@ -420,8 +416,8 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 
 ### GetOption (key)
 
-Check if a module option is enabled
- This is a wrapper around self.db.profile[key]
+Check if a module option is enabled.
+ This is a wrapper around the self.db.profile[key] table.
 
 **Parameters:**
 
@@ -499,7 +495,7 @@ The time in seconds before the boss respawns after a wipe.
 
 ### worldBoss
 
-The NPC/mob id of the world boss
+The NPC/mob id of the world boss.
  Used to specify that a module is for a world boss, not an instance boss.
 
 
@@ -671,7 +667,7 @@ Query boss units to update engage status.
 
 ### GetUnitIdByGUID (id)
 
-Fetches a unit id by scanning available targets
+Fetches a unit id by scanning available targets.
  Scans through available targets such as bosses, nameplates and player targets
  in an attempt to find a valid unit id to return.
 
@@ -811,7 +807,7 @@ Get the mob/npc id from a GUID.
 
 ### SpellName (spellId)
 
-Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (EJ_GetSectionInfo)
+Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (EJ_GetSectionInfo).
 
 **Parameters:**
 
@@ -1377,4 +1373,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-24 09:16:40
+Last Updated 2016-08-24 11:26:40
