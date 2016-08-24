@@ -3,10 +3,10 @@
 
 
 
-### BigWigs:NewBoss (bossName, zoneId[, journalId])
+### BigWigs:NewBoss (moduleName, mapId[, journalId])
 
 **Parameters:**
-  - `bossName`:  [string] the boss name, used as an identifer
+  - `moduleName`:  [string] a unique module name, usually the boss name
   - `mapId`:  [number] the map id for the map the boss is located in, negative ids are used to represent world bosses
   - `journalId`:  [number] the journal id for the boss, used to translate the boss name (_optional_)
 
@@ -26,6 +26,11 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 <table width="100%">
 <tr>
 	<th colspan="2" align="left">Core module functionality</th>
+</tr>
+<tr>
+	<td><a href="#getoption-key">GetOption (key)</a></td>
+	<td>Check if a module option is enabled
+ This is a wrapper around self.db.profile[key]</td>
 </tr>
 <tr>
 	<td><a href="#isbossmodule-">IsBossModule ()</a></td>
@@ -68,7 +73,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#registerenableyell-">RegisterEnableYell (...)</a></td>
-	<td>Register the module to enable on mob yell.</td>
+	<td>[DEPRECATED] Register the module to enable on mob yell.</td>
 </tr>
 </table>
 
@@ -144,7 +149,9 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#getunitidbyguid-id">GetUnitIdByGUID (id)</a></td>
-	<td>Check targets for a mob.</td>
+	<td>Fetches a unit id by scanning available targets
+ Scans through available targets such as bosses, nameplates and player targets
+ in an attempt to find a valid unit id to return.</td>
 </tr>
 <tr>
 	<td><a href="#getunittarget-func-tankcheckexpiry-guid">GetUnitTarget (func, tankCheckExpiry, guid)</a></td>
@@ -160,7 +167,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#getbosstarget-func-tankcheckexpiry-guid">GetBossTarget (func, tankCheckExpiry, guid)</a></td>
-	<td>Register a callback to get the first non-tank target of a boss.</td>
+	<td>Register a callback to get the first non-tank target of a boss (boss1 - boss5).</td>
 </tr>
 </table>
 
@@ -194,11 +201,11 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
-	<td>Get the mob id from a GUID.</td>
+	<td>Get the mob/npc id from a GUID.</td>
 </tr>
 <tr>
 	<td><a href="#spellname-spellid">SpellName (spellId)</a></td>
-	<td>Get a localized spell name from a spell id.</td>
+	<td>Get a localized name from an id.</td>
 </tr>
 <tr>
 	<td><a href="#me-guid">Me (guid)</a></td>
@@ -210,11 +217,11 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#range-player-otherplayerplayer">Range (player[, otherPlayer="player"])</a></td>
-	<td>Get the distance between two group members.</td>
+	<td>[IN FLUX] Get the distance between two group members.</td>
 </tr>
 <tr>
 	<td><a href="#solo-">Solo ()</a></td>
-	<td>Check if you are alone in an instance.</td>
+	<td>Check if you're the only person inside an instance, despite being in a group or not.</td>
 </tr>
 </table>
 
@@ -411,6 +418,21 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 
 # Core module functionality
 
+### GetOption (key)
+
+Check if a module option is enabled
+ This is a wrapper around self.db.profile[key]
+
+**Parameters:**
+
+ - `key`:
+
+**Returns:**
+
+ -  boolean
+
+---
+
 ### IsBossModule ()
 
 Module type check.
@@ -462,7 +484,7 @@ Register for a sync message.
 ### engageId
 
 The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL.
- If this is set, no engage or wipe checking is required. The module will use this id and register for ENCOUNTER_START &amp; ENCOUNTER_END.
+ If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
 
 
 ---
@@ -502,7 +524,7 @@ Register the module to enable on mob id.
 
 ### RegisterEnableYell (...)
 
-Register the module to enable on mob yell.
+[DEPRECATED] Register the module to enable on mob yell.
 
 **Parameters:**
 
@@ -553,7 +575,7 @@ Register a callback for COMBAT_LOG_EVENT.
 
 **Parameters:**
 
- - `event`:  COMBAT_LOG_EVENT to fire for
+ - `event`:  COMBAT_LOG_EVENT to fire for e.g. SPELL_CAST_START
  - `func`:  callback function, passed a keyed table (sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, spellId, spellName, extraSpellId, extraSpellName, amount)
  - `...`:  any number of spell ids
 
@@ -649,28 +671,30 @@ Query boss units to update engage status.
 
 ### GetUnitIdByGUID (id)
 
-Check targets for a mob.
- Checks through boss units, your target and target of target, mouseover
- and mouseover target, focus and focustarget, and group member targets.
+Fetches a unit id by scanning available targets
+ Scans through available targets such as bosses, nameplates and player targets
+ in an attempt to find a valid unit id to return.
 
 **Parameters:**
 
- - `id`:  GUID or mob id
+ - `id`:  GUID or mob/npc id
 
 **Returns:**
 
- -  unit id if found or nil
+ -  unit id if found, nil otherwise
 
 ---
 
 ### GetUnitTarget (func, tankCheckExpiry, guid)
 
 Register a callback to get the first non-tank target of a mob.
+ Looks for the unit as defined by the GUID and then returns the target of that unit.
+ If the target is a tank, it will keep looking until the designated time has elapsed.
 
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
- - `tankCheckExpiry`:  seconds to wait before returning the tank (max 0.8)
+ - `tankCheckExpiry`:  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`:  GUID of the mob to get the target of
 
 ---
@@ -691,12 +715,14 @@ Start a repeating timer checking if your group has left combat with a boss.
 
 ### GetBossTarget (func, tankCheckExpiry, guid)
 
-Register a callback to get the first non-tank target of a boss.
+Register a callback to get the first non-tank target of a boss (boss1 - boss5).
+ Looks for the boss as defined by the GUID and then returns the target of that boss.
+ If the target is a tank, it will keep looking until the designated time has elapsed.
 
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
- - `tankCheckExpiry`:  seconds to wait before returning the tank (max 0.8)
+ - `tankCheckExpiry`:  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`:  GUID of the mob to get the target of
 
 ---
@@ -771,11 +797,11 @@ Check if in a Mythic difficulty instance.
 
 ### MobId (guid)
 
-Get the mob id from a GUID.
+Get the mob/npc id from a GUID.
 
 **Parameters:**
 
- - `guid`:  GUID of an mob or npc
+ - `guid`:  GUID of a mob/npc
 
 **Returns:**
 
@@ -785,7 +811,7 @@ Get the mob id from a GUID.
 
 ### SpellName (spellId)
 
-Get a localized spell name from a spell id.
+Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (EJ_GetSectionInfo)
 
 **Parameters:**
 
@@ -827,7 +853,8 @@ Get the full name of a unit.
 
 ### Range (player[, otherPlayer="player"])
 
-Get the distance between two group members.
+[IN FLUX] Get the distance between two group members.
+ Warning, this API will need to change in according to WoW 7.1 range regulations, do not rely on it.
 
 **Parameters:**
 
@@ -843,7 +870,7 @@ Get the distance between two group members.
 
 ### Solo ()
 
-Check if you are alone in an instance.
+Check if you&apos;re the only person inside an instance, despite being in a group or not.
 
 
 **Returns:**
@@ -857,7 +884,7 @@ Check if you are alone in an instance.
 ### IterateGroup ()
 
 Iterate over your group.
- Uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
+ Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
 
 
 **Returns:**
@@ -1350,4 +1377,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-19 10:22:28
+Last Updated 2016-08-24 09:16:40
