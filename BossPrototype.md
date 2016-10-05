@@ -165,6 +165,14 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td><a href="#getbosstarget-func-tankcheckexpiry-guid">GetBossTarget (func, tankCheckExpiry, guid)</a></td>
 	<td>Register a callback to get the first non-tank target of a boss (boss1 - boss5).</td>
 </tr>
+<tr>
+	<td><a href="#registertargetevents-func">RegisterTargetEvents (func)</a></td>
+	<td>Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.</td>
+</tr>
+<tr>
+	<td><a href="#unregistertargetevents-">UnregisterTargetEvents ()</a></td>
+	<td>Unregister the events registered by `RegisterTargetEvents`.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -720,6 +728,24 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
  - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
  - `tankCheckExpiry`:  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`:  GUID of the mob to get the target of
+
+---
+
+### RegisterTargetEvents (func)
+
+Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
+ UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED.
+
+**Parameters:**
+
+ - `func`:  callback function, passed (event, unit)
+
+---
+
+### UnregisterTargetEvents ()
+
+Unregister the events registered by `RegisterTargetEvents`.
+
 
 ---
 
@@ -1373,4 +1399,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-08-24 11:26:40
+Last Updated 2016-10-05 11:06:20
