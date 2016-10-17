@@ -83,6 +83,10 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td><a href="#getlocale-">GetLocale ()</a></td>
 	<td>Get the current localization strings.</td>
 </tr>
+<tr>
+	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
+	<td>Create a custom marking option</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -221,7 +225,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#range-player-otherplayerplayer">Range (player[, otherPlayer="player"])</a></td>
-	<td>[IN FLUX] Get the distance between two group members.</td>
+	<td>[DEPRECATED] Get the distance between two group members.</td>
 </tr>
 <tr>
 	<td><a href="#solo-">Solo ()</a></td>
@@ -329,7 +333,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#rangemessage-key-color-sound-text-icon">RangeMessage (key[, color[, sound[, text[, icon]]]])</a></td>
-	<td>Display a range warning message.</td>
+	<td>[DEPRECATED] Display a range warning message.</td>
 </tr>
 <tr>
 	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
@@ -546,6 +550,24 @@ Get the current localization strings.
 **Returns:**
 
  -  keyed table of localized strings
+
+---
+
+### AddMarkerOption (state, markType, icon, id, ...)
+
+Create a custom marking option
+
+**Parameters:**
+
+ - `state`:  Boolean value to represent default state
+ - `markType`:  The type of string to return (player, npc)
+ - `icon`:  An icon id to be used for the option texture
+ - `id`:  The spell id or journal id to be translated into a name for the returned string
+ - `...`:  a series of raid icons being used by the marker function e.g. (1, 2, 3)
+
+**Returns:**
+
+ -  an option string to be used in conjuction with :GetOption
 
 ---
 
@@ -875,7 +897,7 @@ Get the full name of a unit.
 
 ### Range (player[, otherPlayer="player"])
 
-[IN FLUX] Get the distance between two group members.
+[DEPRECATED] Get the distance between two group members.
  Warning, this API will need to change in according to WoW 7.1 range regulations, do not rely on it.
 
 **Parameters:**
@@ -1137,7 +1159,7 @@ Display a colored message.
 
 ### RangeMessage (key[, color[, sound[, text[, icon]]]])
 
-Display a range warning message.
+[DEPRECATED] Display a range warning message.
 
 **Parameters:**
 
@@ -1399,4 +1421,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-10-05 11:06:20
+Last Updated 2016-10-16 19:35:30
