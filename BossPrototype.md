@@ -28,20 +28,16 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<th colspan="2" align="left">Core module functionality</th>
 </tr>
 <tr>
+	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
+	<td>Register the module to enable on mob id.</td>
+</tr>
+<tr>
 	<td><a href="#getoption-key">GetOption (key)</a></td>
 	<td>Check if a module option is enabled.</td>
 </tr>
 <tr>
 	<td><a href="#isbossmodule-">IsBossModule ()</a></td>
 	<td>Module type check.</td>
-</tr>
-<tr>
-	<td><a href="#sync-">Sync (...)</a></td>
-	<td>Send an addon sync to other players.</td>
-</tr>
-<tr>
-	<td><a href="#addsynclistener-sync-throttle5">AddSyncListener (sync[, throttle=5])</a></td>
-	<td>Register for a sync message.</td>
 </tr>
 </table>
 
@@ -64,14 +60,6 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 <tr>
 	<td><a href="#othermenu">otherMenu</a></td>
 	<td>The map id the boss should be listed under in the configuration menu, generally used for world bosses.</td>
-</tr>
-<tr>
-	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
-	<td>Register the module to enable on mob id.</td>
-</tr>
-<tr>
-	<td><a href="#registerenableyell-">RegisterEnableYell (...)</a></td>
-	<td>[DEPRECATED] Register the module to enable on mob yell.</td>
 </tr>
 </table>
 
@@ -224,10 +212,6 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Get the full name of a unit.</td>
 </tr>
 <tr>
-	<td><a href="#range-player-otherplayerplayer">Range (player[, otherPlayer="player"])</a></td>
-	<td>[DEPRECATED] Get the distance between two group members.</td>
-</tr>
-<tr>
 	<td><a href="#solo-">Solo ()</a></td>
 	<td>Check if you're the only person inside an instance, despite being in a group or not.</td>
 </tr>
@@ -332,10 +316,6 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Display a colored message.</td>
 </tr>
 <tr>
-	<td><a href="#rangemessage-key-color-sound-text-icon">RangeMessage (key[, color[, sound[, text[, icon]]]])</a></td>
-	<td>[DEPRECATED] Display a range warning message.</td>
-</tr>
-<tr>
 	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
 	<td>Get a table that colors player names based on class.</td>
 </tr>
@@ -418,6 +398,10 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Play a sound.</td>
 </tr>
 <tr>
+	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
+	<td>Send an addon sync to other players.</td>
+</tr>
+<tr>
 	<td><a href="#berserk-seconds-noengagemessage-customboss-customberserk-customfinalmessage">Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])</a></td>
 	<td>Start a "berserk" bar and show an engage message.</td>
 </tr>
@@ -425,6 +409,16 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 
 
 # Core module functionality
+
+### RegisterEnableMob (...)
+
+Register the module to enable on mob id.
+
+**Parameters:**
+
+ - `...`:  Any number of mob ids
+
+---
 
 ### GetOption (key)
 
@@ -450,40 +444,6 @@ Module type check.
 **Returns:**
 
  -  true
-
----
-
-### Sync (...)
-
-Send an addon sync to other players.
-
-**Parameters:**
-
- - `...`:  the sync message/prefix followed by any other values you want to send
-
-**Usage:**
-
-```lua
-self:Sync("abilityPrefix", playerName)
-
-```
-
-```lua
-self:Sync("ability")
-
-```
-
----
-
-### AddSyncListener (sync[, throttle=5])
-
-Register for a sync message.
-
-**Parameters:**
-
- - `sync`: [string]  the sync message/prefix
- - `throttle`: [number]  the time in seconds to throttle the sync
-(*default*: 5)
 
 ---
 
@@ -517,26 +477,6 @@ The NPC/mob id of the world boss.
 
 The map id the boss should be listed under in the configuration menu, generally used for world bosses.
 
-
----
-
-### RegisterEnableMob (...)
-
-Register the module to enable on mob id.
-
-**Parameters:**
-
- - `...`:  Any number of mob ids
-
----
-
-### RegisterEnableYell (...)
-
-[DEPRECATED] Register the module to enable on mob yell.
-
-**Parameters:**
-
- - `...`:  Any number of strings
 
 ---
 
@@ -895,23 +835,6 @@ Get the full name of a unit.
 
 ---
 
-### Range (player[, otherPlayer="player"])
-
-[DEPRECATED] Get the distance between two group members.
- Warning, this API will need to change in according to WoW 7.1 range regulations, do not rely on it.
-
-**Parameters:**
-
- - `player`:  the first player to check
- - `otherPlayer`:  second player to check
-(*default*: "player")
-
-**Returns:**
-
- -  distance
-
----
-
 ### Solo ()
 
 Check if you&apos;re the only person inside an instance, despite being in a group or not.
@@ -1157,24 +1080,6 @@ Display a colored message.
 
 ---
 
-### RangeMessage (key[, color[, sound[, text[, icon]]]])
-
-[DEPRECATED] Display a range warning message.
-
-**Parameters:**
-
- - `key`:  the option key
- - `color`:  the message color category
-(_optional_)
- - `sound`:  the message sound
-(_optional_)
- - `text`:  the message text (if nil, key is used)
-(_optional_)
- - `icon`:  the message icon (spell id or texture name)
-(_optional_)
-
----
-
 ### NewTargetList ()
 
 Get a table that colors player names based on class.
@@ -1402,6 +1307,30 @@ Play a sound.
 
 ---
 
+### Sync (msg[, extra])
+
+Send an addon sync to other players.
+
+**Parameters:**
+
+ - `msg`:  the sync message/prefix
+ - `extra`:  other optional value you want to send
+(_optional_)
+
+**Usage:**
+
+```lua
+self:Sync("abilityPrefix", data)
+
+```
+
+```lua
+self:Sync("ability")
+
+```
+
+---
+
 ### Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])
 
 Start a &quot;berserk&quot; bar and show an engage message.
@@ -1421,4 +1350,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-10-16 19:35:30
+Last Updated 2016-10-24 17:02:47
