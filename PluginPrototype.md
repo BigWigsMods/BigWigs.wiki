@@ -16,6 +16,10 @@
 	<td>Get the full name of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#iterategroup-">IterateGroup ()</a></td>
+	<td>Iterate over your group.</td>
+</tr>
+<tr>
 	<td><a href="#getraidlist-">GetRaidList ()</a></td>
 	<td>Get raid group unit tokens.</td>
 </tr>
@@ -26,6 +30,14 @@
 <tr>
 	<td><a href="#updategui-">UpdateGUI ()</a></td>
 	<td>Force the options panel to update.</td>
+</tr>
+<tr>
+	<td><a href="#getcolorednametable-">GetColoredNameTable ()</a></td>
+	<td>Get a table that colors player names based on class.</td>
+</tr>
+<tr>
+	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
+	<td>Send an addon sync to other players.</td>
 </tr>
 </table>
 
@@ -60,6 +72,18 @@ Get the full name of a unit.
 
 ---
 
+### IterateGroup ()
+
+Iterate over your group.
+ Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
+
+
+**Returns:**
+
+ -  iterator
+
+---
+
 ### GetRaidList ()
 
 Get raid group unit tokens.
@@ -89,5 +113,35 @@ Force the options panel to update.
 
 ---
 
+### GetColoredNameTable ()
 
-Last Updated 2016-08-12 21:31:12
+Get a table that colors player names based on class.
+
+
+**Returns:**
+
+ -  list of names colored by class with server names trimmed
+
+---
+
+### Sync (msg[, extra])
+
+Send an addon sync to other players.
+
+**Parameters:**
+
+ - `msg`:  the sync message/prefix
+ - `extra`:  other optional value you want to send
+(_optional_)
+
+**Usage:**
+
+```lua
+self:Sync("pluginName", data)
+
+```
+
+---
+
+
+Last Updated 2017-04-06 15:48:52

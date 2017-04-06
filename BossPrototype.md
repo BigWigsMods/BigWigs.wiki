@@ -301,6 +301,36 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 
 <table width="100%">
 <tr>
+	<th colspan="2" align="left">Nameplates</th>
+</tr>
+<tr>
+	<td><a href="#showplates-">ShowPlates ()</a></td>
+	<td>Toggle showing hostile nameplates to the enabled state.</td>
+</tr>
+<tr>
+	<td><a href="#hideplates-">HidePlates ()</a></td>
+	<td>Toggle showing hostile nameplates to the disabled state.</td>
+</tr>
+<tr>
+	<td><a href="#addplateicon-spellid-guid-duration-desaturate">AddPlateIcon (spellId, guid[, duration[, desaturate]])</a></td>
+	<td>Add icon to hostile nameplate.</td>
+</tr>
+<tr>
+	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
+	<td>Remove icon from hostile nameplate.</td>
+</tr>
+<tr>
+	<td><a href="#addplate-spellid-playername-duration-ishostile-desaturate">AddPlate (spellId, playerName[, duration[, isHostile[, desaturate]]])</a></td>
+	<td>Add aura to nameplate.</td>
+</tr>
+<tr>
+	<td><a href="#removeplate-spellid-playername-ishostile">RemovePlate (spellId, playerName[, isHostile])</a></td>
+	<td>Remove aura from nameplate.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
 	<th colspan="2" align="left">Messages</th>
 </tr>
 <tr>
@@ -348,6 +378,10 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 <tr>
 	<td><a href="#targetbar-key-length-player-text-icon">TargetBar (key, length, player[, text[, icon]])</a></td>
 	<td>Display a target bar.</td>
+</tr>
+<tr>
+	<td><a href="#castbar-key-length-text-icon">CastBar (key, length[, text[, icon]])</a></td>
+	<td>Display a cast bar.</td>
 </tr>
 <tr>
 	<td><a href="#stopbar-text-player">StopBar (text[, player])</a></td>
@@ -696,7 +730,7 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
 ### RegisterTargetEvents (func)
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
- UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED.
+ UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED, FORBIDDEN_NAME_PLATE_UNIT_ADDED.
 
 **Parameters:**
 
@@ -1031,6 +1065,78 @@ Close the proximity display.
 
 ---
 
+# Nameplates
+
+### ShowPlates ()
+
+Toggle showing hostile nameplates to the enabled state.
+
+
+---
+
+### HidePlates ()
+
+Toggle showing hostile nameplates to the disabled state.
+
+
+---
+
+### AddPlateIcon (spellId, guid[, duration[, desaturate]])
+
+Add icon to hostile nameplate.
+
+**Parameters:**
+
+ - `spellId`:  the associated spell id
+ - `guid`:  the hostile unit guid
+ - `duration`:  the duration of the aura
+(_optional_)
+ - `desaturate`:  true if the texture should be desaturated
+(_optional_)
+
+---
+
+### RemovePlateIcon (spellId, guid)
+
+Remove icon from hostile nameplate.
+
+**Parameters:**
+
+ - `spellId`:  the associated spell id, passing nil removes all icons
+ - `guid`:  the hostile unit guid
+
+---
+
+### AddPlate (spellId, playerName[, duration[, isHostile[, desaturate]]])
+
+Add aura to nameplate.  [DEPRECATED, removed in 7.2]
+
+**Parameters:**
+
+ - `spellId`:  the associated spell id
+ - `playerName`:  the affected player
+ - `duration`:  the duration of the aura
+(_optional_)
+ - `isHostile`:  if the unit is a hostile nameplate, in which case playerName should be treated as a GUID
+(_optional_)
+ - `desaturate`:  true if the texture should be desaturated
+(_optional_)
+
+---
+
+### RemovePlate (spellId, playerName[, isHostile])
+
+Remove aura from nameplate.  [DEPRECATED, removed in 7.2]
+
+**Parameters:**
+
+ - `spellId`:  the associated spell id, passing nil removes all icons
+ - `playerName`:  the affected player
+ - `isHostile`:  if the unit is a hostile nameplate, in which case playerName should be treated as a GUID
+(_optional_)
+
+---
+
 # Messages
 
 ### CancelDelayedMessage (text)
@@ -1186,6 +1292,21 @@ Display a target bar.
  - `key`:  the option key
  - `length`:  the bar duration in seconds
  - `player`:  the player name to show on the bar
+ - `text`:  the bar text (if nil, key is used)
+(_optional_)
+ - `icon`:  the bar icon (spell id or texture name)
+(_optional_)
+
+---
+
+### CastBar (key, length[, text[, icon]])
+
+Display a cast bar.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `length`:  the bar duration in seconds
  - `text`:  the bar text (if nil, key is used)
 (_optional_)
  - `icon`:  the bar icon (spell id or texture name)
@@ -1350,4 +1471,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2016-10-24 17:02:47
+Last Updated 2017-04-06 15:48:50
