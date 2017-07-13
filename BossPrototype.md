@@ -287,6 +287,28 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 
 <table width="100%">
 <tr>
+	<th colspan="2" align="left">InfoBox</th>
+</tr>
+<tr>
+	<td><a href="#setinfo-key-line-text">SetInfo (key, line, text)</a></td>
+	<td>Update a specific line on the "Info Box" display.</td>
+</tr>
+<tr>
+	<td><a href="#setinfobytable-key-tbl">SetInfoByTable (key, tbl)</a></td>
+	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order.</td>
+</tr>
+<tr>
+	<td><a href="#openinfo-key-title">OpenInfo (key, title)</a></td>
+	<td>Open the "Info Box" display.</td>
+</tr>
+<tr>
+	<td><a href="#closeinfo-key">CloseInfo (key)</a></td>
+	<td>Close the "Info Box" display.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
 	<th colspan="2" align="left">Proximity</th>
 </tr>
 <tr>
@@ -318,14 +340,6 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 <tr>
 	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
 	<td>Remove icon from hostile nameplate.</td>
-</tr>
-<tr>
-	<td><a href="#addplate-spellid-playername-duration-ishostile-desaturate">AddPlate (spellId, playerName[, duration[, isHostile[, desaturate]]])</a></td>
-	<td>Add aura to nameplate.</td>
-</tr>
-<tr>
-	<td><a href="#removeplate-spellid-playername-ishostile">RemovePlate (spellId, playerName[, isHostile])</a></td>
-	<td>Remove aura from nameplate.</td>
 </tr>
 </table>
 
@@ -428,6 +442,14 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Send a message in SAY.</td>
 </tr>
 <tr>
+	<td><a href="#saycountdown-key-seconds-icon-startat">SayCountdown (key, seconds[, icon[, startAt]])</a></td>
+	<td>Start a countdown using say messages.</td>
+</tr>
+<tr>
+	<td><a href="#cancelsaycountdown-key">CancelSayCountdown (key)</a></td>
+	<td>Cancel a countdown using say messages.</td>
+</tr>
+<tr>
 	<td><a href="#playsound-key-sound">PlaySound (key, sound)</a></td>
 	<td>Play a sound.</td>
 </tr>
@@ -450,7 +472,7 @@ Register the module to enable on mob id.
 
 **Parameters:**
 
- - `...`:  Any number of mob ids
+ - `...`: [number]  Any number of mob ids
 
 ---
 
@@ -533,11 +555,11 @@ Create a custom marking option
 
 **Parameters:**
 
- - `state`:  Boolean value to represent default state
- - `markType`:  The type of string to return (player, npc)
- - `icon`:  An icon id to be used for the option texture
- - `id`:  The spell id or journal id to be translated into a name for the returned string
- - `...`:  a series of raid icons being used by the marker function e.g. (1, 2, 3)
+ - `state`: [bool]  Boolean value to represent default state
+ - `markType`: [string]  The type of string to return (player, npc)
+ - `icon`: [number]  An icon id to be used for the option texture
+ - `id`: [number]  The spell id or journal id to be translated into a name for the returned string
+ - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
 
 **Returns:**
 
@@ -575,9 +597,9 @@ Register a callback for COMBAT_LOG_EVENT.
 
 **Parameters:**
 
- - `event`:  COMBAT_LOG_EVENT to fire for e.g. SPELL_CAST_START
+ - `event`: [string]  COMBAT_LOG_EVENT to fire for e.g. SPELL_CAST_START
  - `func`:  callback function, passed a keyed table (sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, spellId, spellName, extraSpellId, extraSpellName, amount)
- - `...`:  any number of spell ids
+ - `...`: [number]  any number of spell ids
 
 ---
 
@@ -587,8 +609,8 @@ Remove a callback for COMBAT_LOG_EVENT.
 
 **Parameters:**
 
- - `event`:  COMBAT_LOG_EVENT to register for
- - `...`:  any number of spell ids
+ - `event`: [string]  COMBAT_LOG_EVENT to register for
+ - `...`: [number]  any number of spell ids
 
 ---
 
@@ -599,7 +621,7 @@ Register a callback for UNIT_DIED.
 **Parameters:**
 
  - `func`:  callback function, passed a keyed table (mobId, destGUID, destName, destFlags, destRaidFlags)
- - `...`:  any number of mob ids
+ - `...`: [number]  any number of mob ids
 
 ---
 
@@ -611,9 +633,9 @@ Register a callback for a UNIT_* event for the specified units.
 
 **Parameters:**
 
- - `event`:  the event to register for
+ - `event`: [string]  the event to register for
  - `func`:  callback function, passed (unit, eventargs...)
- - `...`:  Any number of unit tokens
+ - `...`: [string]  Any number of unit tokens
 
 ---
 
@@ -623,8 +645,8 @@ Unregister a callback for unit bound events.
 
 **Parameters:**
 
- - `event`:  the event register for
- - `...`:  Any number of unit tokens
+ - `event`: [string]  the event register for
+ - `...`: [string]  Any number of unit tokens
 
 ---
 
@@ -654,7 +676,7 @@ Update module engage status from querying boss units.
 
 **Parameters:**
 
- - `noEngage`:  if set to &quot;NoEngage&quot;, the module is prevented from engaging if enabling during a boss fight (after a DC)
+ - `noEngage`: [string]  if set to &quot;NoEngage&quot;, the module is prevented from engaging if enabling during a boss fight (after a DC)
 
 ---
 
@@ -694,8 +716,8 @@ Register a callback to get the first non-tank target of a mob.
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
- - `tankCheckExpiry`:  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
- - `guid`:  GUID of the mob to get the target of
+ - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
+ - `guid`: [string]  GUID of the mob to get the target of
 
 ---
 
@@ -722,8 +744,8 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
- - `tankCheckExpiry`:  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
- - `guid`:  GUID of the mob to get the target of
+ - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
+ - `guid`: [string]  GUID of the mob to get the target of
 
 ---
 
@@ -819,7 +841,7 @@ Get the mob/npc id from a GUID.
 
 **Parameters:**
 
- - `guid`:  GUID of a mob/npc
+ - `guid`: [string]  GUID of a mob/npc
 
 **Returns:**
 
@@ -847,7 +869,7 @@ Check if a GUID is you.
 
 **Parameters:**
 
- - `guid`:  player GUID
+ - `guid`: [string]  player GUID
 
 **Returns:**
 
@@ -861,7 +883,7 @@ Get the full name of a unit.
 
 **Parameters:**
 
- - `unit`:  unit token or name
+ - `unit`: [string]  unit token or name
 
 **Returns:**
 
@@ -924,7 +946,7 @@ Check if your talent tree role is TANK.
 
 **Parameters:**
 
- - `unit`:  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames.
+ - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames.
 (*default*: "player")
 
 **Returns:**
@@ -939,7 +961,7 @@ Check if your talent tree role is HEALER.
 
 **Parameters:**
 
- - `unit`:  check if the chosen role of another unit is set to HEALER.
+ - `unit`: [string]  check if the chosen role of another unit is set to HEALER.
 (*default*: "player")
 
 **Returns:**
@@ -954,7 +976,7 @@ Check if your talent tree role is DAMAGER.
 
 **Parameters:**
 
- - `unit`:  check if the chosen role of another unit is set to DAMAGER.
+ - `unit`: [string]  check if the chosen role of another unit is set to DAMAGER.
 (*default*: "player")
 
 **Returns:**
@@ -969,8 +991,8 @@ Check if you can dispel.
 
 **Parameters:**
 
- - `dispelType`:  dispel type (magic, disease, poison, curse)
- - `isOffensive`:  true if dispelling a buff from an enemy (magic), nil if dispelling a friendly
+ - `dispelType`: [string]  dispel type (magic, disease, poison, curse)
+ - `isOffensive`: [bool]  true if dispelling a buff from an enemy (magic), nil if dispelling a friendly
 (_optional_)
  - `key`:  module option key to check
 (_optional_)
@@ -987,7 +1009,7 @@ Check if you can interrupt.
 
 **Parameters:**
 
- - `guid`:  if not nil, will only return true if the GUID matches your target or focus.
+ - `guid`: [string]  if not nil, will only return true if the GUID matches your target or focus.
 (_optional_)
 
 **Returns:**
@@ -1005,7 +1027,7 @@ Check if an option has a flag set.
 **Parameters:**
 
  - `key`:  the option key
- - `flag`:  the option flag
+ - `flag`: [string]  the option flag
 
 ---
 
@@ -1019,9 +1041,9 @@ Open the &quot;Alternate Power&quot; display.
 
  - `key`:  the option key to check
  - `title`:  the title of the window, either a spell id or string
- - `sorting`:  &quot;ZA&quot; for descending sort, &quot;AZ&quot; or nil for ascending sort
+ - `sorting`: [string]  &quot;ZA&quot; for descending sort, &quot;AZ&quot; or nil for ascending sort
 (_optional_)
- - `sync`:  if true, queries values from other players (for use if phasing prevents reliable updates)
+ - `sync`: [bool]  if true, queries values from other players (for use if phasing prevents reliable updates)
 (_optional_)
 
 ---
@@ -1037,6 +1059,52 @@ Close the &quot;Alternate Power&quot; display.
 
 ---
 
+# InfoBox
+
+### SetInfo (key, line, text)
+
+Update a specific line on the &quot;Info Box&quot; display.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `line`: [number]  the line to update
+ - `text`: [string]  the new text to show
+
+---
+
+### SetInfoByTable (key, tbl)
+
+Set the &quot;Info Box&quot; display to show a list of players and their assigned values in ascending order.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `tbl`: [tab]  a table in the format of {player = number}
+
+---
+
+### OpenInfo (key, title)
+
+Open the &quot;Info Box&quot; display.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `title`:  the title of the window, either a spell id or string
+
+---
+
+### CloseInfo (key)
+
+Close the &quot;Info Box&quot; display.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+
+---
+
 # Proximity
 
 ### OpenProximity (key, range[, player[, isReverse]])
@@ -1046,10 +1114,10 @@ Open the proximity display.
 **Parameters:**
 
  - `key`:  the option key to check
- - `range`:  the distance to check
- - `player`:  the player name for a target proximity
+ - `range`: [number]  the distance to check
+ - `player`:  the player name for a target proximity or a table containing multiple players
 (_optional_)
- - `isReverse`:  if true, reverse the logic to warn if not within range
+ - `isReverse`: [bool]  if true, reverse the logic to warn if not within range
 (_optional_)
 
 ---
@@ -1087,11 +1155,11 @@ Add icon to hostile nameplate.
 
 **Parameters:**
 
- - `spellId`:  the associated spell id
- - `guid`:  the hostile unit guid
- - `duration`:  the duration of the aura
+ - `spellId`: [number]  the associated spell id
+ - `guid`: [string]  the hostile unit guid
+ - `duration`: [number]  the duration of the aura
 (_optional_)
- - `desaturate`:  true if the texture should be desaturated
+ - `desaturate`: [bool]  true if the texture should be desaturated
 (_optional_)
 
 ---
@@ -1102,38 +1170,8 @@ Remove icon from hostile nameplate.
 
 **Parameters:**
 
- - `spellId`:  the associated spell id, passing nil removes all icons
- - `guid`:  the hostile unit guid
-
----
-
-### AddPlate (spellId, playerName[, duration[, isHostile[, desaturate]]])
-
-Add aura to nameplate.  [DEPRECATED, removed in 7.2]
-
-**Parameters:**
-
- - `spellId`:  the associated spell id
- - `playerName`:  the affected player
- - `duration`:  the duration of the aura
-(_optional_)
- - `isHostile`:  if the unit is a hostile nameplate, in which case playerName should be treated as a GUID
-(_optional_)
- - `desaturate`:  true if the texture should be desaturated
-(_optional_)
-
----
-
-### RemovePlate (spellId, playerName[, isHostile])
-
-Remove aura from nameplate.  [DEPRECATED, removed in 7.2]
-
-**Parameters:**
-
- - `spellId`:  the associated spell id, passing nil removes all icons
- - `playerName`:  the affected player
- - `isHostile`:  if the unit is a hostile nameplate, in which case playerName should be treated as a GUID
-(_optional_)
+ - `spellId`: [number]  the associated spell id, passing nil removes all icons
+ - `guid`: [string]  the hostile unit guid
 
 ---
 
@@ -1145,7 +1183,7 @@ Cancel a delayed message.
 
 **Parameters:**
 
- - `text`:  the text of the message to cancel
+ - `text`: [string]  the text of the message to cancel
 
 ---
 
@@ -1158,13 +1196,13 @@ Schedule a delayed message.
 **Parameters:**
 
  - `key`:  the option key
- - `delay`:  the delay in seconds
- - `color`:  the message color category
+ - `delay`: [number]  the delay in seconds
+ - `color`: [string]  the message color category
  - `text`:  the message text (if nil, key is used)
 (_optional_)
  - `icon`:  the message icon (spell id or texture name)
 (_optional_)
- - `sound`:  the message sound
+ - `sound`: [string]  the message sound
 (_optional_)
 
 ---
@@ -1176,8 +1214,8 @@ Display a colored message.
 **Parameters:**
 
  - `key`:  the option key
- - `color`:  the message color category
- - `sound`:  the message sound
+ - `color`: [string]  the message color category
+ - `sound`: [string]  the message sound
 (_optional_)
  - `text`:  the message text (if nil, key is used)
 (_optional_)
@@ -1203,11 +1241,11 @@ Color a player name based on class.
 
 **Parameters:**
 
- - `player`:  the player name
+ - `player`:  the player name, or a table containing a list of names
 
 **Returns:**
 
- -  colored player name
+ -  colored player name, or table containing colored names
 
 ---
 
@@ -1218,10 +1256,10 @@ Display a buff/debuff stack warning message.
 **Parameters:**
 
  - `key`:  the option key
- - `player`:  the player to display
- - `stack`:  the stack count
- - `color`:  the message color category
- - `sound`:  the message sound
+ - `player`: [string]  the player to display
+ - `stack`: [number]  the stack count
+ - `color`: [string]  the message color category
+ - `sound`: [string]  the message sound
 (_optional_)
  - `text`:  the message text (if nil, key is used)
 (_optional_)
@@ -1237,15 +1275,15 @@ Display a target message.
 **Parameters:**
 
  - `key`:  the option key
- - `player`:  the player to display
- - `color`:  the message color category
- - `sound`:  the message sound
+ - `player`: [string]  the player to display
+ - `color`: [string]  the message color category
+ - `sound`: [string]  the message sound
 (_optional_)
  - `text`:  the message text (if nil, key is used)
 (_optional_)
  - `icon`:  the message icon (spell id or texture name)
 (_optional_)
- - `alwaysPlaySound`:  if true, play the sound even if player is not you
+ - `alwaysPlaySound`: [bool]  if true, play the sound even if player is not you
 (_optional_)
 
 ---
@@ -1259,7 +1297,7 @@ Display a bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds
+ - `length`: [number]  the bar duration in seconds
  - `text`:  the bar text (if nil, key is used)
 (_optional_)
  - `icon`:  the bar icon (spell id or texture name)
@@ -1275,7 +1313,7 @@ Display a cooldown bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds
+ - `length`: [number]  the bar duration in seconds
  - `text`:  the bar text (if nil, key is used)
 (_optional_)
  - `icon`:  the bar icon (spell id or texture name)
@@ -1290,8 +1328,8 @@ Display a target bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds
- - `player`:  the player name to show on the bar
+ - `length`: [number]  the bar duration in seconds
+ - `player`: [string]  the player name to show on the bar
  - `text`:  the bar text (if nil, key is used)
 (_optional_)
  - `icon`:  the bar icon (spell id or texture name)
@@ -1306,7 +1344,7 @@ Display a cast bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds
+ - `length`: [number]  the bar duration in seconds
  - `text`:  the bar text (if nil, key is used)
 (_optional_)
  - `icon`:  the bar icon (spell id or texture name)
@@ -1320,8 +1358,8 @@ Stop a bar.
 
 **Parameters:**
 
- - `text`:  the bar text
- - `player`:  the player name if stopping a target bar
+ - `text`:  the bar text, or a spellId which is converted into the spell name and used
+ - `player`: [string]  the player name if stopping a target bar
 (_optional_)
 
 ---
@@ -1373,7 +1411,7 @@ Set the primary (skull by default) raid target icon.
 **Parameters:**
 
  - `key`:  the option key
- - `player`:  the player to mark (if nil, the icon is removed)
+ - `player`: [string]  the player to mark (if nil, the icon is removed)
 (_optional_)
 
 ---
@@ -1385,7 +1423,7 @@ Set the secondary (cross by default) raid target icon.
 **Parameters:**
 
  - `key`:  the option key
- - `player`:  the player to mark (if nil, the icon is removed)
+ - `player`: [string]  the player to mark (if nil, the icon is removed)
 (_optional_)
 
 ---
@@ -1412,8 +1450,33 @@ Send a message in SAY.
 
  - `key`:  the option key
  - `msg`:  the message to say (if nil, key is used)
- - `directPrint`:  if true, skip formatting the message and print the string directly to chat.
+ - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat.
 (_optional_)
+
+---
+
+### SayCountdown (key, seconds[, icon[, startAt]])
+
+Start a countdown using say messages.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `seconds`: [number]  the amount of time in seconds until the countdown expires
+ - `icon`: [number]  Add the designated raid icon to the countdown
+(_optional_)
+ - `startAt`: [number]  When to start sending messages in say, default value is at 3 seconds remaining
+(_optional_)
+
+---
+
+### CancelSayCountdown (key)
+
+Cancel a countdown using say messages.
+
+**Parameters:**
+
+ - `key`:  the option key
 
 ---
 
@@ -1424,7 +1487,7 @@ Play a sound.
 **Parameters:**
 
  - `key`:  the option key
- - `sound`:  the sound to play
+ - `sound`: [string]  the sound to play
 
 ---
 
@@ -1471,4 +1534,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2017-04-06 15:48:50
+Last Updated 2017-07-12 20:49:30
