@@ -1080,7 +1080,7 @@ Set the &quot;Info Box&quot; display to show a list of players and their assigne
 **Parameters:**
 
  - `key`:  the option key to check
- - `tbl`: [tab]  a table in the format of {player = number}
+ - `tbl`: [table]  a table in the format of {player = number}
 
 ---
 
@@ -1534,4 +1534,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2017-07-12 20:49:30
+Last Updated 2017-07-12 21:03:28
