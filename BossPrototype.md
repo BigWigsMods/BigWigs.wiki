@@ -298,6 +298,14 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order.</td>
 </tr>
 <tr>
+	<td><a href="#setinfotitle-key-title">SetInfoTitle (key, title)</a></td>
+	<td>Update the title of an already open "Info Box".</td>
+</tr>
+<tr>
+	<td><a href="#setinfobar-key-line-percentage-r-g-b-a">SetInfoBar (key, line, percentage[, r[, g[, b[, a]]]])</a></td>
+	<td>Show a background bar in an already open "Info Box".</td>
+</tr>
+<tr>
 	<td><a href="#openinfo-key-title">OpenInfo (key, title)</a></td>
 	<td>Open the "Info Box" display.</td>
 </tr>
@@ -1084,6 +1092,37 @@ Set the &quot;Info Box&quot; display to show a list of players and their assigne
 
 ---
 
+### SetInfoTitle (key, title)
+
+Update the title of an already open &quot;Info Box&quot;.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `title`: [string]  the title of the window
+
+---
+
+### SetInfoBar (key, line, percentage[, r[, g[, b[, a]]]])
+
+Show a background bar in an already open &quot;Info Box&quot;.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `line`: [number]  the line to update, 1-10
+ - `percentage`: [number]  width of the bar between 0 and 1
+ - `r`: [number]  red part of rgb, 0-1
+(_optional_)
+ - `g`: [number]  green part of rgb, 0-1
+(_optional_)
+ - `b`: [number]  blue part of rgb, 0-1
+(_optional_)
+ - `a`: [number]  alpha, 0-1
+(_optional_)
+
+---
+
 ### OpenInfo (key, title)
 
 Open the &quot;Info Box&quot; display.
@@ -1091,7 +1130,7 @@ Open the &quot;Info Box&quot; display.
 **Parameters:**
 
  - `key`:  the option key to check
- - `title`:  the title of the window, either a spell id or string
+ - `title`: [string]  the title of the window
 
 ---
 
@@ -1534,4 +1573,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2017-07-12 21:03:28
+Last Updated 2017-08-17 16:08:06
