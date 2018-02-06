@@ -46,7 +46,7 @@ have all of the following fields. The load fields are important!
 
 MyBigWigsSkin.toc:
 ```toc
-## Interface: 70000
+## Interface: 70300
 ## Title: MyBigWigsSkin
 ## LoadOnDemand: 1
 ## Dependencies: BigWigs, BigWigs_Core, BigWigs_Plugins
