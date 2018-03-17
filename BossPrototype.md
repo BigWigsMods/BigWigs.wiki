@@ -3,22 +3,22 @@
 
 
 
-### BigWigs:NewBoss (moduleName, mapId[, journalId])
+### BigWigs:NewBoss (moduleName, instanceId[, journalId])
 
 **Parameters:**
   - `moduleName`:  [string] a unique module name, usually the boss name
-  - `mapId`:  [number] the map id for the map the boss is located in, negative ids are used to represent world bosses
+  - `instanceId`:  [number] the instance id for the zone the boss is located in. Negative ids are used to represent map ids using the map API (usually for world bosses)
   - `journalId`:  [number] the journal id for the boss, used to translate the boss name (_optional_)
 
 **Returns:**
   - boss module
-  - [common locale](https://github.com/BigWigsMods/BigWigs/blob/master/Core/Locales/common.enUS.lua) table for the current locale
+  - [common locale](https://github.com/BigWigsMods/BigWigs/blob/master/Core/Locales/common.enUS.lua) table which holds common locale strings
 
 
 
 ### Usage:
 ```lua
-local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
+local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 
 ```
 
@@ -150,7 +150,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Start a repeating timer checking if your group is in combat with a boss.</td>
 </tr>
 <tr>
-	<td><a href="#checkforwipe-">CheckForWipe ()</a></td>
+	<td><a href="#checkforwipe-first">CheckForWipe ([first])</a></td>
 	<td>Start a repeating timer checking if your group has left combat with a boss.</td>
 </tr>
 <tr>
@@ -193,7 +193,11 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 </tr>
 <tr>
 	<td><a href="#mythic-">Mythic ()</a></td>
-	<td>Check if in a Mythic difficulty instance.</td>
+	<td>Check if in a Mythic or Mythic+ difficulty instance.</td>
+</tr>
+<tr>
+	<td><a href="#mythicplus-">MythicPlus ()</a></td>
+	<td>Check if in a Mythic+ difficulty instance.</td>
 </tr>
 <tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
@@ -458,7 +462,7 @@ local mod, CL = BigWigs:NewBoss("Archimonde", 1026, 1438)
 	<td>Cancel a countdown using say messages.</td>
 </tr>
 <tr>
-	<td><a href="#playsound-key-sound">PlaySound (key, sound)</a></td>
+	<td><a href="#playsound-key-sound-voice">PlaySound (key, sound[, voice])</a></td>
 	<td>Play a sound.</td>
 </tr>
 <tr>
@@ -736,10 +740,14 @@ Start a repeating timer checking if your group is in combat with a boss.
 
 ---
 
-### CheckForWipe ()
+### CheckForWipe ([first])
 
 Start a repeating timer checking if your group has left combat with a boss.
 
+**Parameters:**
+
+ - `first`: [string]  The event name when used as a callback
+(_optional_)
 
 ---
 
@@ -834,7 +842,18 @@ Check if in a Heroic difficulty instance.
 
 ### Mythic ()
 
-Check if in a Mythic difficulty instance.
+Check if in a Mythic or Mythic+ difficulty instance.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### MythicPlus ()
+
+Check if in a Mythic+ difficulty instance.
 
 
 **Returns:**
@@ -859,7 +878,7 @@ Get the mob/npc id from a GUID.
 
 ### SpellName (spellId)
 
-Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (EJ_GetSectionInfo).
+Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (C_EncounterJournal.GetSectionInfo).
 
 **Parameters:**
 
@@ -1519,7 +1538,7 @@ Cancel a countdown using say messages.
 
 ---
 
-### PlaySound (key, sound)
+### PlaySound (key, sound[, voice])
 
 Play a sound.
 
@@ -1527,6 +1546,8 @@ Play a sound.
 
  - `key`:  the option key
  - `sound`: [string]  the sound to play
+ - `voice`: [string]  command to play when using a voice pack
+(_optional_)
 
 ---
 
@@ -1573,4 +1594,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2017-08-17 16:08:06
+Last Updated 2018-03-16 23:16:20
