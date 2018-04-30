@@ -5,7 +5,10 @@ locale and you're willing to help but you're not quite sure how? It's easier
 than you think!
 
 It also goes without saying, but if you need any help, feel free to ask on
-Discord.
+[Discord](https://discord.gg/jGveg85).
+
+PS. If you really have some spare time, consider translating for [LittleWigs](https://github.com/BigWigsMods/LittleWigs)
+as well. (Just the current expansion is fine :sweat_smile:)
 
 ## Hacking on files locally
 
@@ -42,9 +45,13 @@ back to the main repository.
 
 ![Fork the repo](fork-repo.gif)
 
-Once you're made your fork, it's a good idea to create a new branch. While you
-can skip this step, it's a good habit to form while working on changes in Git,
-especially if you plan on making a pull request.
+Once you've made your fork, it's a good idea to create a new branch and name it
+something related to what you're going to work on. We'll be using this branch
+to group together our locale changes.
+
+While you can skip creating a branch, it's a good habit to form while working
+on changes in Git. Not creating a branch will save all your changes in the
+default or "master" branch.
 
 Now that you have your personal repository set up, it's time to make some
 changes!
@@ -57,16 +64,29 @@ should list all of the locale files for your locale.
 
 ![File finder](file-finder.gif)
 
-Pick a file then click the edit button to start editing.
+Pick a file, make sure the correct branch is selected in the dropdown to the
+left of the file name then click the edit button to start editing.
 
 ![Edit file](edit-file.gif)
 
-Once you're done, click the green `Commit changes` button to save your changes
-as a commit. Don't worry about changing the commit title or description as they
-ultimately won't be used.
+The lines that need to be translated will be commented out with two hypens (--)
+at the start of the line and the text will be grey. This means the line is
+currently ignored. To start your edit, remove the hypens (uncomment the line)
+then replace the quoted text with your translation.
 
-Keep editing files and making commits until you're happy with everything. Now
-it's time to create a pull request to submit your changes back to us!
+Of course you can also update current translations if you see something that
+could be worded better.
+
+When you're done translating the file, click the green `Commit changes` button
+to save your changes as a commit. Don't worry about changing the commit title
+or description as they ultimately won't be used.
+
+Keep editing files and making commits until you're happy with everything. You
+can go back and edit a file you've already made changes on and make another
+commit if needed. All of your changes will be combined into a single commit at
+the end, so don't worry about making too many.
+
+Now it's time to create a pull request to submit your changes back to us!
 
 ### Creating a pull request
 
@@ -80,7 +100,7 @@ The "open a pull request" page will show you all the commits you've made and
 what their changes are. Review the changes to make sure everything looks
 correct, fix up the title, and hit the `Create pull request` button.
 
-You've done it! **Thank you so much for contributing!**
+You've done it! **Thank you so much for contributing!** :tada:
 
 Someone will eventually review the pull request and either approve it or ask
 you to fix something. Odds are it'll be approved without comment unless the
