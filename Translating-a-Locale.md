@@ -11,7 +11,7 @@ Discord.
 
 You know how to use Git. You may even have the repo forked.
 
-But were are the locale files?
+But where are the locale files?
 
 Here:
 
