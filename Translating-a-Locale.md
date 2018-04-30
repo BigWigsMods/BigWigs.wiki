@@ -64,10 +64,8 @@ should list all of the locale files for your locale.
 
 ![File finder](file-finder.gif)
 
-Pick a file, make sure the correct branch is selected in the dropdown to the
-left of the file name, then click the edit button to start editing.
-
-![Edit file](edit-file.gif)
+After picking a file, make sure the correct branch is selected in the dropdown
+to the left of the file name, then click the edit button to start editing.
 
 The lines that need to be translated will be commented out with two hypens (--)
 at the start of the line and the text will be grey. This means the line is
@@ -76,6 +74,8 @@ then replace the quoted text with your translation.
 
 Of course you can also update current translations if you see something that
 could be worded better.
+
+![Edit file](edit-file.gif)
 
 When you're done translating the file, click the green `Commit changes` button
 to save your changes as a commit. Don't worry about changing the commit title
