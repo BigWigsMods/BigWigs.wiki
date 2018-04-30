@@ -1,5 +1,6 @@
 - [[Home]]
 - [[Custom Bar Styles]]
+- [[Translating a Locale]]
 - API
   - [[BossPrototype]]
   - [[PluginPrototype]]
