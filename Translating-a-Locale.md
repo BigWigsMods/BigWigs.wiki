@@ -1,4 +1,4 @@
-# How to help translate your locale
+# How to help translate to your locale
 
 So you're tired of getting told that BigWigs is missing translations for your
 locale and you're willing to help but you're not quite sure how? It's easier
@@ -65,7 +65,7 @@ should list all of the locale files for your locale.
 ![File finder](file-finder.gif)
 
 Pick a file, make sure the correct branch is selected in the dropdown to the
-left of the file name then click the edit button to start editing.
+left of the file name, then click the edit button to start editing.
 
 ![Edit file](edit-file.gif)
 
@@ -133,7 +133,7 @@ the fork up-to-date with the repository it came from.
 
 To delete the fork, click on the `Settings` tab, scroll all the way down to the
 Danger Zone and click `Delete this repository`. The next time you want
-contribute, you'll just have to make another fork. Easy peasy.
+contribute, you'll just have to fork again. Easy peasy.
 
 If you'd like to learn more about Git, you can check out the [Git and GitHub learning resource](https://help.github.com/articles/git-and-github-learning-resources/)
 on GitHub.
