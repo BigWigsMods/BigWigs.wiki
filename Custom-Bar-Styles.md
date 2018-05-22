@@ -60,7 +60,7 @@ MyBigWigsSkin.lua:
 BigWigs:GetPlugin("Bars"):RegisterBarStyle("MyBigWigsSkin", {
 	apiVersion = 1,
 	version = 1,
-	GetSpacing = function(bar) return 4 end,
+	barSpacing = 4,
 	ApplyStyle = function(bar) end,
 	BarStopped = function(bar) end,
 	GetStyleName = function() return "My BigWigs Skin" end,
