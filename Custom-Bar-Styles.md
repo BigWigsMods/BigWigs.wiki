@@ -80,7 +80,7 @@ local function registerMyStyle()
 	bars:RegisterBarStyle("identifier", {
 		apiVersion = 1,
 		version = 1,
-		GetSpacing = function(bar) return 4 end,
+		barSpacing = 4,
 		ApplyStyle = function(bar) end,
 		BarStopped = function(bar) end,
 		GetStyleName = function() return "My Style Name" end,
