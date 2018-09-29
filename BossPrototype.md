@@ -36,8 +36,8 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if a module option is enabled.</td>
 </tr>
 <tr>
-	<td><a href="#isbossmodule-">IsBossModule ()</a></td>
-	<td>Module type check.</td>
+	<td><a href="#isenabled-">IsEnabled ()</a></td>
+	<td>Module enabled check.</td>
 </tr>
 </table>
 
@@ -114,6 +114,20 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#unregisterunitevent-event-">UnregisterUnitEvent (event, ...)</a></td>
 	<td>Unregister a callback for unit bound events.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Widget-specific event update management</th>
+</tr>
+<tr>
+	<td><a href="#registerwidgetevent-id-func">RegisterWidgetEvent (id, func)</a></td>
+	<td>Register a callback for a widget event for the specified widget id.</td>
+</tr>
+<tr>
+	<td><a href="#unregisterwidgetevent-id">UnregisterWidgetEvent (id)</a></td>
+	<td>Unregister a callback for widget events.</td>
 </tr>
 </table>
 
@@ -214,6 +228,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#unitname-unit">UnitName (unit)</a></td>
 	<td>Get the full name of a unit.</td>
+</tr>
+<tr>
+	<td><a href="#unitbuff-unit-spell">UnitBuff (unit, spell)</a></td>
+	<td>Get the buff info of a unit.</td>
+</tr>
+<tr>
+	<td><a href="#unitdebuff-unit-spell">UnitDebuff (unit, spell)</a></td>
+	<td>Get the debuff info of a unit.</td>
 </tr>
 <tr>
 	<td><a href="#solo-">Solo ()</a></td>
@@ -446,6 +468,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Misc</th>
 </tr>
 <tr>
+	<td><a href="#simpletimer-func-delay">SimpleTimer (func, delay)</a></td>
+	<td>Trigger a function after a specific delay</td>
+</tr>
+<tr>
 	<td><a href="#flash-key-icon">Flash (key[, icon])</a></td>
 	<td>Flash the screen edges.</td>
 </tr>
@@ -503,15 +529,15 @@ Check if a module option is enabled.
 
 ---
 
-### IsBossModule ()
+### IsEnabled ()
 
-Module type check.
- A module is either from BossPrototype or PluginPrototype.
+Module enabled check.
+ A module is either enabled or disabled.
 
 
 **Returns:**
 
- -  true
+ -  true or nil
 
 ---
 
@@ -662,6 +688,29 @@ Unregister a callback for unit bound events.
 
 ---
 
+# Widget-specific event update management
+
+### RegisterWidgetEvent (id, func)
+
+Register a callback for a widget event for the specified widget id.
+
+**Parameters:**
+
+ - `id`: [number]  the id of the widget to listen to
+ - `func`:  callback function, passed (widgetId, widgetText)
+
+---
+
+### UnregisterWidgetEvent (id)
+
+Unregister a callback for widget events.
+
+**Parameters:**
+
+ - `id`: [number]  the widget id to stop listening to
+
+---
+
 # Engage / wipe checking + unit scanning
 
 ### StartWipeCheck ()
@@ -727,7 +776,7 @@ Register a callback to get the first non-tank target of a mob.
 
 **Parameters:**
 
- - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
+ - `func`:  callback function, passed (module, playerName, playerGUID)
  - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`: [string]  GUID of the mob to get the target of
 
@@ -759,7 +808,7 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
 
 **Parameters:**
 
- - `func`:  callback function, passed (module, playerName, playerGUID, timeElapsed)
+ - `func`:  callback function, passed (module, playerName, playerGUID)
  - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`: [string]  GUID of the mob to get the target of
 
@@ -915,6 +964,36 @@ Get the full name of a unit.
 **Returns:**
 
  -  unit name with the server appended if appropriate
+
+---
+
+### UnitBuff (unit, spell)
+
+Get the buff info of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+ - `spell`: [number]  the spell ID of the buff to scan for
+
+**Returns:**
+
+ -  args
+
+---
+
+### UnitDebuff (unit, spell)
+
+Get the debuff info of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+ - `spell`: [number]  the spell ID of the debuff to scan for
+
+**Returns:**
+
+ -  args
 
 ---
 
@@ -1488,6 +1567,17 @@ Set the secondary (cross by default) raid target icon.
 
 # Misc
 
+### SimpleTimer (func, delay)
+
+Trigger a function after a specific delay
+
+**Parameters:**
+
+ - `func`:  callback function to trigger after the delay
+ - `delay`: [number]  how long to wait until triggering the function
+
+---
+
 ### Flash (key[, icon])
 
 Flash the screen edges.
@@ -1594,4 +1684,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2018-03-16 23:16:20
+Last Updated 2018-09-29 03:30:22

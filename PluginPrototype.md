@@ -8,8 +8,8 @@
 	<th colspan="2" align="left">Functions</th>
 </tr>
 <tr>
-	<td><a href="#isbossmodule-">IsBossModule ()</a></td>
-	<td>Module type check.</td>
+	<td><a href="#isenabled-">IsEnabled ()</a></td>
+	<td>Module enabled check.</td>
 </tr>
 <tr>
 	<td><a href="#unitname-unit-trimserver">UnitName (unit[, trimServer])</a></td>
@@ -44,15 +44,15 @@
 
 # Functions
 
-### IsBossModule ()
+### IsEnabled ()
 
-Module type check.
- A module is either from BossPrototype or PluginPrototype.
+Module enabled check.
+ A module is either enabled or disabled.
 
 
 **Returns:**
 
- -  nil
+ -  true or nil
 
 ---
 
@@ -144,4 +144,4 @@ self:Sync("pluginName", data)
 ---
 
 
-Last Updated 2017-04-06 15:48:52
+Last Updated 2018-09-29 03:30:23
