@@ -16,6 +16,7 @@
 
 
 
+
 ### Usage:
 ```lua
 local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
@@ -129,31 +130,13 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#unregisterwidgetevent-id">UnregisterWidgetEvent (id)</a></td>
 	<td>Unregister a callback for widget events.</td>
 </tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Engage / wipe checking + unit scanning</th>
-</tr>
-<tr>
-	<td><a href="#startwipecheck-">StartWipeCheck ()</a></td>
-	<td>Start checking for a wipe.</td>
-</tr>
-<tr>
-	<td><a href="#stopwipecheck-">StopWipeCheck ()</a></td>
-	<td>Stop checking for a wipe.</td>
-</tr>
-<tr>
-	<td><a href="#checkforencounterengage-noengage">CheckForEncounterEngage (noEngage)</a></td>
-	<td>Update module engage status from querying boss units.</td>
-</tr>
-<tr>
-	<td><a href="#checkbossstatus-">CheckBossStatus ()</a></td>
-	<td>Query boss units to update engage status.</td>
-</tr>
 <tr>
 	<td><a href="#getunitidbyguid-id">GetUnitIdByGUID (id)</a></td>
 	<td>Fetches a unit id by scanning available targets.</td>
+</tr>
+<tr>
+	<td><a href="#getbossid-id">GetBossId (id)</a></td>
+	<td>Fetches a unit id by scanning boss units 1 to 5 only.</td>
 </tr>
 <tr>
 	<td><a href="#getunittarget-func-tankcheckexpiry-guid">GetUnitTarget (func, tankCheckExpiry, guid)</a></td>
@@ -324,6 +307,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order.</td>
 </tr>
 <tr>
+	<td><a href="#setinfobarsbytable-key-tbl">SetInfoBarsByTable (key, tbl)</a></td>
+	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order with bars counting down a specified duration.</td>
+</tr>
+<tr>
 	<td><a href="#setinfotitle-key-title">SetInfoTitle (key, title)</a></td>
 	<td>Update the title of an already open "Info Box".</td>
 </tr>
@@ -394,6 +381,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a colored message.</td>
 </tr>
 <tr>
+	<td><a href="#personalmessage-key-localestring-text-icon">PersonalMessage (key, localeString[, text[, icon]])</a></td>
+	<td>Display a personal message in blue.</td>
+</tr>
+<tr>
 	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
 	<td>Get a table that colors player names based on class.</td>
 </tr>
@@ -408,6 +399,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#targetmessage-key-player-color-sound-text-icon-alwaysplaysound">TargetMessage (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])</a></td>
 	<td>Display a target message.</td>
+</tr>
+<tr>
+	<td><a href="#targetsmessage-key-color-playertable-playercount-text-icon-customtime-markers">TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])</a></td>
+	<td>Display a target message of multiple players using a table.</td>
+</tr>
+<tr>
+	<td><a href="#targetmessage2-key-color-player-text-icon">TargetMessage2 (key, color, player[, text[, icon]])</a></td>
+	<td>Display a target message of a single player.</td>
 </tr>
 </table>
 
@@ -488,12 +487,32 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Cancel a countdown using say messages.</td>
 </tr>
 <tr>
-	<td><a href="#playsound-key-sound-voice">PlaySound (key, sound[, voice])</a></td>
+	<td><a href="#yell2-key-msg-directprint">Yell2 (key, msg[, directPrint])</a></td>
+	<td>Send a message in YELL.</td>
+</tr>
+<tr>
+	<td><a href="#yellcountdown-key-seconds-icon-startat">YellCountdown (key, seconds[, icon[, startAt]])</a></td>
+	<td>Start a countdown using yell messages.</td>
+</tr>
+<tr>
+	<td><a href="#cancelyellcountdown-key">CancelYellCountdown (key)</a></td>
+	<td>Cancel a countdown using yell messages.</td>
+</tr>
+<tr>
+	<td><a href="#playsound-key-sound-voice-player">PlaySound (key, sound[, voice[, player]])</a></td>
 	<td>Play a sound.</td>
+</tr>
+<tr>
+	<td><a href="#playvictorysound-">PlayVictorySound ()</a></td>
+	<td>Request to play the victory sound.</td>
 </tr>
 <tr>
 	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
 	<td>Send an addon sync to other players.</td>
+</tr>
+<tr>
+	<td><a href="#abbreviatenumber-amount">AbbreviateNumber (amount)</a></td>
+	<td>Return a string as a formatted abbreviated number.</td>
 </tr>
 <tr>
 	<td><a href="#berserk-seconds-noengagemessage-customboss-customberserk-customfinalmessage">Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])</a></td>
@@ -519,13 +538,14 @@ Register the module to enable on mob id.
 Check if a module option is enabled.
  This is a wrapper around the self.db.profile[key] table.
 
+
 **Parameters:**
 
  - `key`:
 
 **Returns:**
 
- -  boolean
+ -  boolean or number, depending on option type
 
 ---
 
@@ -533,6 +553,7 @@ Check if a module option is enabled.
 
 Module enabled check.
  A module is either enabled or disabled.
+
 
 
 **Returns:**
@@ -549,6 +570,7 @@ The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KIL
  If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
 
 
+
 ---
 
 ### respawnTime
@@ -557,12 +579,14 @@ The time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
 
 
+
 ---
 
 ### worldBoss
 
 The NPC/mob id of the world boss.
  Used to specify that a module is for a world boss, not an instance boss.
+
 
 
 ---
@@ -711,52 +735,12 @@ Unregister a callback for widget events.
 
 ---
 
-# Engage / wipe checking + unit scanning
-
-### StartWipeCheck ()
-
-Start checking for a wipe.
- Starts a repeating timer checking IsEncounterInProgress() and reboots the module if false.
-
-
----
-
-### StopWipeCheck ()
-
-Stop checking for a wipe.
- Stops the repeating timer checking IsEncounterInProgress() if it is running.
-
-
----
-
-### CheckForEncounterEngage (noEngage)
-
-Update module engage status from querying boss units.
- Engages modules if boss1-boss5 matches an registered enabled mob,
- disables the module if set as engaged but has no boss match.
-
-**Parameters:**
-
- - `noEngage`: [string]  if set to &quot;NoEngage&quot;, the module is prevented from engaging if enabling during a boss fight (after a DC)
-
----
-
-### CheckBossStatus ()
-
-Query boss units to update engage status.
-
-
-**See also:**
-
-- [CheckForEncounterEngage](#checkforencounterengage)
-
----
-
 ### GetUnitIdByGUID (id)
 
 Fetches a unit id by scanning available targets.
  Scans through available targets such as bosses, nameplates and player targets
  in an attempt to find a valid unit id to return.
+
 
 **Parameters:**
 
@@ -768,11 +752,28 @@ Fetches a unit id by scanning available targets.
 
 ---
 
+### GetBossId (id)
+
+Fetches a unit id by scanning boss units 1 to 5 only.
+
+**Parameters:**
+
+ - `id`:  Either the GUID or the mob/npc id of the boss unit to find
+
+**Returns:**
+
+ -  unit id if found, nil otherwise
+
+ -  guid if found, nil otherwise
+
+---
+
 ### GetUnitTarget (func, tankCheckExpiry, guid)
 
 Register a callback to get the first non-tank target of a mob.
  Looks for the unit as defined by the GUID and then returns the target of that unit.
  If the target is a tank, it will keep looking until the designated time has elapsed.
+
 
 **Parameters:**
 
@@ -806,6 +807,7 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
  Looks for the boss as defined by the GUID and then returns the target of that boss.
  If the target is a tank, it will keep looking until the designated time has elapsed.
 
+
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID)
@@ -818,6 +820,7 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
  UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED, FORBIDDEN_NAME_PLATE_UNIT_ADDED.
+
 
 **Parameters:**
 
@@ -921,13 +924,14 @@ Get the mob/npc id from a GUID.
 
 **Returns:**
 
- -  mob id
+ -  mob/npc id
 
 ---
 
 ### SpellName (spellId)
 
 Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (C_EncounterJournal.GetSectionInfo).
+
 
 **Parameters:**
 
@@ -1014,6 +1018,7 @@ Check if you&apos;re the only person inside an instance, despite being in a grou
 
 Iterate over your group.
  Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
+
 
 
 **Returns:**
@@ -1120,7 +1125,9 @@ Check if you can interrupt.
 
 **Returns:**
 
- -  boolean
+ -  boolean, if the unit can interrupt
+
+ -  boolean, if the interrupt is off cooldown and ready to use
 
 ---
 
@@ -1134,6 +1141,10 @@ Check if an option has a flag set.
 
  - `key`:  the option key
  - `flag`: [string]  the option flag
+
+**Returns:**
+
+ -  boolean
 
 ---
 
@@ -1187,6 +1198,17 @@ Set the &quot;Info Box&quot; display to show a list of players and their assigne
 
  - `key`:  the option key to check
  - `tbl`: [table]  a table in the format of {player = number}
+
+---
+
+### SetInfoBarsByTable (key, tbl)
+
+Set the &quot;Info Box&quot; display to show a list of players and their assigned values in ascending order with bars counting down a specified duration.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `tbl`: [table]  a table in the format of {player = {amount, barDuration, startAt}}
 
 ---
 
@@ -1330,6 +1352,7 @@ Schedule a delayed message.
  The messages are keyed by their text, so scheduling the same message will
  overwrite the previous message&apos;s delay.
 
+
 **Parameters:**
 
  - `key`:  the option key
@@ -1354,6 +1377,21 @@ Display a colored message.
  - `color`: [string]  the message color category
  - `sound`: [string]  the message sound
 (_optional_)
+ - `text`:  the message text (if nil, key is used)
+(_optional_)
+ - `icon`:  the message icon (spell id or texture name)
+(_optional_)
+
+---
+
+### PersonalMessage (key, localeString[, text[, icon]])
+
+Display a personal message in blue.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `localeString`: [string]  if nil then the &quot;%s on YOU&quot; string will be used, otherwise the common locale will be referenced via CL[localeString]
  - `text`:  the message text (if nil, key is used)
 (_optional_)
  - `icon`:  the message icon (spell id or texture name)
@@ -1425,6 +1463,43 @@ Display a target message.
 
 ---
 
+### TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])
+
+Display a target message of multiple players using a table.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `playerTable`:  a table containing the list of players
+ - `playerCount`: [number]  the max amount of players you expect to be included, message will instantly print when this max is reached
+ - `text`:  the message text (if nil, key is used)
+(_optional_)
+ - `icon`:  the message icon (spell id or texture name, key is used if nil)
+(_optional_)
+ - `customTime`: [number]  how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil)
+(_optional_)
+ - `markers`:  a table containing the markers that should be attached next to the player names e.g. {1, 2, 3}
+(_optional_)
+
+---
+
+### TargetMessage2 (key, color, player[, text[, icon]])
+
+Display a target message of a single player.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `player`: [string]  the player name
+ - `text`:  the message text (if nil, key is used)
+(_optional_)
+ - `icon`:  the message icon (spell id or texture name, key is used if nil)
+(_optional_)
+
+---
+
 # Bars
 
 ### Bar (key, length[, text[, icon]])
@@ -1446,6 +1521,7 @@ Display a bar.
 
 Display a cooldown bar.
  Indicates an unreliable duration by prefixing the time with &quot;~&quot;
+
 
 **Parameters:**
 
@@ -1592,7 +1668,8 @@ Flash the screen edges.
 
 ### Say (key, msg[, directPrint])
 
-Send a message in SAY.
+Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
+
 
 **Parameters:**
 
@@ -1605,7 +1682,8 @@ Send a message in SAY.
 
 ### SayCountdown (key, seconds[, icon[, startAt]])
 
-Start a countdown using say messages.
+Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
+
 
 **Parameters:**
 
@@ -1628,7 +1706,47 @@ Cancel a countdown using say messages.
 
 ---
 
-### PlaySound (key, sound[, voice])
+### Yell2 (key, msg[, directPrint])
+
+Send a message in YELL.  Generally used for abilities where you need to group up.
+
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `msg`:  the message to yell (if nil, key is used)
+ - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat.
+(_optional_)
+
+---
+
+### YellCountdown (key, seconds[, icon[, startAt]])
+
+Start a countdown using yell messages.  Generally used for abilities where you need to group up.
+
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `seconds`: [number]  the amount of time in seconds until the countdown expires
+ - `icon`: [number]  Add the designated raid icon to the countdown
+(_optional_)
+ - `startAt`: [number]  When to start sending messages in yell, default value is at 3 seconds remaining
+(_optional_)
+
+---
+
+### CancelYellCountdown (key)
+
+Cancel a countdown using yell messages.
+
+**Parameters:**
+
+ - `key`:  the option key
+
+---
+
+### PlaySound (key, sound[, voice[, player]])
 
 Play a sound.
 
@@ -1638,6 +1756,15 @@ Play a sound.
  - `sound`: [string]  the sound to play
  - `voice`: [string]  command to play when using a voice pack
 (_optional_)
+ - `player`:  either a string or a table of players to prevent playing a sound if ME_ONLY is enabled
+(_optional_)
+
+---
+
+### PlayVictorySound ()
+
+Request to play the victory sound.
+
 
 ---
 
@@ -1665,6 +1792,20 @@ self:Sync("ability")
 
 ---
 
+### AbbreviateNumber (amount)
+
+Return a string as a formatted abbreviated number.
+
+**Parameters:**
+
+ - `amount`: [number]  the number you wish to abbreviate
+
+**Returns:**
+
+ -  string the formatted string e.g. 10M or 10K
+
+---
+
 ### Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])
 
 Start a &quot;berserk&quot; bar and show an engage message.
@@ -1684,4 +1825,4 @@ Start a &quot;berserk&quot; bar and show an engage message.
 ---
 
 
-Last Updated 2018-09-29 03:30:22
+Last Updated 2019-07-17 18:12:59

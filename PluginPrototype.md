@@ -50,6 +50,7 @@ Module enabled check.
  A module is either enabled or disabled.
 
 
+
 **Returns:**
 
  -  true or nil
@@ -76,6 +77,7 @@ Get the full name of a unit.
 
 Iterate over your group.
  Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
+
 
 
 **Returns:**
@@ -144,4 +146,4 @@ self:Sync("pluginName", data)
 ---
 
 
-Last Updated 2018-09-29 03:30:23
+Last Updated 2019-07-17 18:09:39
