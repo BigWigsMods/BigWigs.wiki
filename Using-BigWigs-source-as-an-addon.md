@@ -48,6 +48,13 @@ echo.
 PAUSE
 ```
 
+#### 4. Install all libraries
+- A packaged version of BigWigs includes all required libs. You now have to install them manually.
+- Check the `externals` section in the `.pkgmeta` [file](https://github.com/BigWigsMods/BigWigs/blob/master/.pkgmeta#L4) in the root of the repository.
+- Install all libraries like they were standalone addons.
+- Note that you only need to install Ace3 once, it includes AceDB, AceGUI, etc.
+
+
 
 
 
