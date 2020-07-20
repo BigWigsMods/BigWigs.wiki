@@ -4,3 +4,6 @@
 - API
   - [[BossPrototype]]
   - [[PluginPrototype]]
+- Development
+  - [[Using BigWigs source as an addon]]
+
