@@ -64,8 +64,7 @@ Get the full name of a unit.
 **Parameters:**
 
  - `unit`: [string]  unit token or name
- - `trimServer`: [bool]  append * instead of the server name
-(_optional_)
+ - `trimServer`: [bool]  append * instead of the server name (_optional_)
 
 **Returns:**
 
@@ -133,8 +132,7 @@ Send an addon sync to other players.
 **Parameters:**
 
  - `msg`:  the sync message/prefix
- - `extra`:  other optional value you want to send
-(_optional_)
+ - `extra`:  other optional value you want to send (_optional_)
 
 **Usage:**
 
@@ -145,5 +143,3 @@ self:Sync("pluginName", data)
 
 ---
 
-
-Last Updated 2019-07-17 18:09:39
