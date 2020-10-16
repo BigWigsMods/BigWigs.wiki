@@ -238,6 +238,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#solo-">Solo ()</a></td>
 	<td>Check if you're the only person inside an instance, despite being in a group or not.</td>
 </tr>
+<tr>
+	<td><a href="#getgossipoptions-">GetGossipOptions ()</a></td>
+	<td>Request the gossip options of the selected NPC</td>
+</tr>
+<tr>
+	<td><a href="#selectgossipoption-optionnumber-skipconfirmdialogbox">SelectGossipOption (optionNumber[, skipConfirmDialogBox])</a></td>
+	<td>Select a specific NPC gossip option</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -1073,6 +1081,32 @@ Check if you&apos;re the only person inside an instance, despite being in a grou
 **Returns:**
 
  -  boolean
+
+---
+
+### GetGossipOptions ()
+
+Request the gossip options of the selected NPC
+
+
+**Returns:**
+
+ -  table
+
+---
+
+### SelectGossipOption (optionNumber[, skipConfirmDialogBox])
+
+Select a specific NPC gossip option
+
+**Parameters:**
+
+ - `optionNumber`: [number]  The number of the specific option to be selected
+ - `skipConfirmDialogBox`: [bool]  If the pop up confirmation dialog box should be skipped (_optional_)
+
+**Returns:**
+
+ -  args
 
 ---
 
