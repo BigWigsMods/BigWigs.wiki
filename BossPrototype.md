@@ -16,7 +16,6 @@
 
 
 
-
 ### Usage:
 ```lua
 local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
@@ -215,8 +214,12 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the mob/npc id from a GUID.</td>
 </tr>
 <tr>
-	<td><a href="#spellname-spellid">SpellName (spellId)</a></td>
+	<td><a href="#spellname-spellidorsectionid">SpellName (spellIdOrSectionId)</a></td>
 	<td>Get a localized name from an id.</td>
+</tr>
+<tr>
+	<td><a href="#bossname-journalencounterid">BossName (journalEncounterId)</a></td>
+	<td>Get a localized boss name from a journal-based encounter id.</td>
 </tr>
 <tr>
 	<td><a href="#me-guid">Me (guid)</a></td>
@@ -584,7 +587,6 @@ Register the module to enable on mob id.
 Check if a module option is enabled.
  This is a wrapper around the self.db.profile[key] table.
 
-
 **Parameters:**
 
  - `key`:
@@ -601,7 +603,6 @@ Module enabled check.
  A module is either enabled or disabled.
 
 
-
 **Returns:**
 
  -  true or nil
@@ -612,7 +613,6 @@ Module enabled check.
 
 Module engaged check.
  A module is either engaged in combat or not.
-
 
 
 **Returns:**
@@ -629,7 +629,6 @@ The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KIL
  If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
 
 
-
 ---
 
 ### respawnTime
@@ -638,14 +637,12 @@ The time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
 
 
-
 ---
 
 ### worldBoss
 
 The NPC/mob id of the world boss.
  Used to specify that a module is for a world boss, not an instance boss.
-
 
 
 ---
@@ -661,7 +658,6 @@ The map id the boss should be listed under in the configuration menu, generally 
 
 Allow a module to activate the &quot;win&quot; functionality of BigWigs.
  When a boss is defeated, this boolean will allow a module to &quot;win&quot; even if it doesn&apos;t have a valid journal ID.
-
 
 **Parameters:**
 
@@ -814,7 +810,6 @@ Fetches a unit id by scanning available targets.
  Scans through available targets such as bosses, nameplates and player targets
  in an attempt to find a valid unit id to return.
 
-
 **Parameters:**
 
  - `id`:  GUID or mob/npc id
@@ -847,7 +842,6 @@ Register a callback to get the first non-tank target of a mob.
  Looks for the unit as defined by the GUID and then returns the target of that unit.
  If the target is a tank, it will keep looking until the designated time has elapsed.
 
-
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID)
@@ -879,7 +873,6 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
  Looks for the boss as defined by the GUID and then returns the target of that boss.
  If the target is a tank, it will keep looking until the designated time has elapsed.
 
-
 **Parameters:**
 
  - `func`:  callback function, passed (module, playerName, playerGUID)
@@ -892,7 +885,6 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
  UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED, FORBIDDEN_NAME_PLATE_UNIT_ADDED.
-
 
 **Parameters:**
 
@@ -1000,18 +992,31 @@ Get the mob/npc id from a GUID.
 
 ---
 
-### SpellName (spellId)
+### SpellName (spellIdOrSectionId)
 
-Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal entries (C_EncounterJournal.GetSectionInfo).
-
+Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
 
 **Parameters:**
 
- - `spellId`:
+ - `spellIdOrSectionId`: [number]  The spell id or the journal-based section id (as a negative number)
 
 **Returns:**
 
  -  spell name
+
+---
+
+### BossName (journalEncounterId)
+
+Get a localized boss name from a journal-based encounter id.  (EJ_GetEncounterInfo)
+
+**Parameters:**
+
+ - `journalEncounterId`: [number]  The journal-based encounter id
+
+**Returns:**
+
+ -  localized boss name
 
 ---
 
@@ -1091,7 +1096,7 @@ Request the gossip options of the selected NPC
 
 **Returns:**
 
- -  table
+ -  a separate string for every selectable text option
 
 ---
 
@@ -1104,10 +1109,6 @@ Select a specific NPC gossip option
  - `optionNumber`: [number]  The number of the specific option to be selected
  - `skipConfirmDialogBox`: [bool]  If the pop up confirmation dialog box should be skipped (_optional_)
 
-**Returns:**
-
- -  args
-
 ---
 
 # Group checking
@@ -1116,7 +1117,6 @@ Select a specific NPC gossip option
 
 Iterate over your group.
  Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
-
 
 
 **Returns:**
@@ -1435,7 +1435,6 @@ Schedule a delayed message.
  The messages are keyed by their text, so scheduling the same message will
  overwrite the previous message&apos;s delay.
 
-
 **Parameters:**
 
  - `key`:  the option key
@@ -1582,7 +1581,6 @@ Display a bar.
 Display a cooldown bar.
  Indicates an unreliable duration by prefixing the time with &quot;~&quot;
 
-
 **Parameters:**
 
  - `key`:  the option key
@@ -1623,7 +1621,6 @@ Display a cast bar.
 
 Display a nameplate bar.
  Indicates an unreliable duration by prefixing the time with &quot;~&quot;
-
 
 **Parameters:**
 
@@ -1798,7 +1795,6 @@ Flash the screen edges.
 
 Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
 
-
 **Parameters:**
 
  - `key`:  the option key
@@ -1810,7 +1806,6 @@ Send a message in SAY.  Generally used for abilities where you need to spread ou
 ### SayCountdown (key, seconds[, icon[, startAt]])
 
 Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
-
 
 **Parameters:**
 
@@ -1835,7 +1830,6 @@ Cancel a countdown using say messages.
 
 Send a message in YELL.  Generally used for abilities where you need to group up.
 
-
 **Parameters:**
 
  - `key`:  the option key
@@ -1847,7 +1841,6 @@ Send a message in YELL.  Generally used for abilities where you need to group up
 ### YellCountdown (key, seconds[, icon[, startAt]])
 
 Start a countdown using yell messages.  Generally used for abilities where you need to group up.
-
 
 **Parameters:**
 

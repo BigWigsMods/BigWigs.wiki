@@ -50,7 +50,6 @@ Module enabled check.
  A module is either enabled or disabled.
 
 
-
 **Returns:**
 
  -  true or nil
@@ -76,7 +75,6 @@ Get the full name of a unit.
 
 Iterate over your group.
  Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
-
 
 
 **Returns:**
