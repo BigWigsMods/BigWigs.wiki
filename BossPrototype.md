@@ -94,7 +94,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>[DEPRECATED] Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.</td>
 </tr>
 <tr>
-	<td><a href="#yell-func-">Yell (func, ...)</a></td>
+	<td><a href="#bossyell-func-">BossYell (func, ...)</a></td>
 	<td>[DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.</td>
 </tr>
 <tr>
@@ -536,7 +536,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Cancel a countdown using say messages.</td>
 </tr>
 <tr>
-	<td><a href="#yell2-key-msg-directprint">Yell2 (key, msg[, directPrint])</a></td>
+	<td><a href="#yell-key-msg-directprint">Yell (key, msg[, directPrint])</a></td>
 	<td>Send a message in YELL.</td>
 </tr>
 <tr>
@@ -709,7 +709,7 @@ Create a custom marking option
 
 ---
 
-### Yell (func, ...)
+### BossYell (func, ...)
 
 [DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.
 
@@ -1826,7 +1826,7 @@ Cancel a countdown using say messages.
 
 ---
 
-### Yell2 (key, msg[, directPrint])
+### Yell (key, msg[, directPrint])
 
 Send a message in YELL.  Generally used for abilities where you need to group up.
 
