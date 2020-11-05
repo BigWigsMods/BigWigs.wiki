@@ -430,7 +430,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a target message of multiple players using a table.</td>
 </tr>
 <tr>
-	<td><a href="#targetmessage2-key-color-player-text-icon">TargetMessage2 (key, color, player[, text[, icon]])</a></td>
+	<td><a href="#targetmessage-key-color-player-text-icon">TargetMessage (key, color, player[, text[, icon]])</a></td>
 	<td>Display a target message of a single player.</td>
 </tr>
 </table>
@@ -1547,7 +1547,7 @@ Display a target message of multiple players using a table.
 
 ---
 
-### TargetMessage2 (key, color, player[, text[, icon]])
+### TargetMessage (key, color, player[, text[, icon]])
 
 Display a target message of a single player.
 
