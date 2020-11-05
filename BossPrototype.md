@@ -422,7 +422,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a buff/debuff stack warning message.</td>
 </tr>
 <tr>
-	<td><a href="#targetmessage-key-player-color-sound-text-icon-alwaysplaysound">TargetMessage (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])</a></td>
+	<td><a href="#targetmessageold-key-player-color-sound-text-icon-alwaysplaysound">TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])</a></td>
 	<td>Display a target message.</td>
 </tr>
 <tr>
@@ -1514,7 +1514,7 @@ Display a buff/debuff stack warning message.
 
 ---
 
-### TargetMessage (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])
+### TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])
 
 Display a target message.
 
