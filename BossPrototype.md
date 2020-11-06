@@ -402,7 +402,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Schedule a delayed message.</td>
 </tr>
 <tr>
-	<td><a href="#message-key-color-sound-text-icon">Message (key, color[, sound[, text[, icon]]])</a></td>
+	<td><a href="#messageold-key-color-sound-text-icon">MessageOld (key, color[, sound[, text[, icon]]])</a></td>
 	<td>Display a colored message.</td>
 </tr>
 <tr>
@@ -1446,7 +1446,7 @@ Schedule a delayed message.
 
 ---
 
-### Message (key, color[, sound[, text[, icon]]])
+### MessageOld (key, color[, sound[, text[, icon]]])
 
 Display a colored message.
 
