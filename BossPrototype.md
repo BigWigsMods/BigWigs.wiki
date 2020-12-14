@@ -278,6 +278,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if your talent tree role is TANK.</td>
 </tr>
 <tr>
+	<td><a href="#tanking-targetunit-sourceunitplayer">Tanking (targetUnit[, sourceUnit="player"])</a></td>
+	<td>Check if you are tanking a unit.</td>
+</tr>
+<tr>
 	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
 	<td>Check if your talent tree role is HEALER.</td>
 </tr>
@@ -1156,6 +1160,21 @@ Check if your talent tree role is TANK.
 **Parameters:**
 
  - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames. (*default*: "player")
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Tanking (targetUnit[, sourceUnit="player"])
+
+Check if you are tanking a unit.
+
+**Parameters:**
+
+ - `targetUnit`: [string]  check if you are currently tanking this unit
+ - `sourceUnit`: [string]  check if a different player is currently tanking the targetUnit (*default*: "player")
 
 **Returns:**
 
