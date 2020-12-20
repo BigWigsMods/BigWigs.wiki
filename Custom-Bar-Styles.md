@@ -97,6 +97,7 @@ Your TOC should list BigWigs as an optional dependency. This will make BigWigs l
 
 # List of known bar style addons
 
-* [RuriWigs](https://www.wowinterface.com/downloads/fileinfo.php?id=25831)
+* [AddonSkins](https://www.curseforge.com/wow/addons/addonskins) (General UI skinning addon with a BigWigs bar style included)
+* [RuriWigs](https://www.wowinterface.com/downloads/fileinfo.php?id=25831) (Dedicated BigWigs bar style addon)
 
 Don't see yours in the list? Let us know!
