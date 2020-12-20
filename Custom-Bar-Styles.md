@@ -19,7 +19,7 @@ when a bar stops and to clear all points and such. Oh, and :Hide it.
 
 ### RegisterBarStyle(identifier, propertyTable)
 
-This is the API call that makes everything work. It part of the "BigWigsAPI" global variable,
+This is the API call that makes everything work. It is part of the "BigWigsAPI" global variable,
 you can access it using `BigWigsAPI:RegisterBarStyle(identifier, propertyTable)`
 
 - **identifier**: [string] This is the internal name used for the style and
@@ -32,10 +32,10 @@ you can access it using `BigWigsAPI:RegisterBarStyle(identifier, propertyTable)`
   - **version**: [number] The version of the style you're registering. If a
     style with the same identifier has already been registered, your attempt to
     re-register it will be ignored if the given version is less than or the same
-  - **barSpacing**: [number] The default bar spacing. When a user chooses this use this style, their default bar spacing will be changed to the one set here. After that, the user will still be free to change the bar spacing. (_optional_)
-  - **barHeight**: [number] The default bar height. When a user chooses this use this style, their default bar height will be changed to the one set here. After that, the user will still be free to change the bar height. (_optional_)
-  - **fontSizeNormal**: [number] The default font size for normal bars. When a user chooses this use this style, their normal bar font size will be changed to the one set here. After that, the user will still be free to change the normal bar font size. (_optional_)
-  - **fontSizeEmphasized**: [number] The default font size for emphasized bars. When a user chooses this use this style, their emphasized bar font size will be changed to the one set here. After that, the user will still be free to change the emphasized bar font size. (_optional_)
+  - **barSpacing**: [number] The default bar spacing. When a user chooses to use this style, their default bar spacing will be changed to the one set here. After that, the user will still be free to change the bar spacing. (_optional_)
+  - **barHeight**: [number] The default bar height. When a user chooses to use this style, their default bar height will be changed to the one set here. After that, the user will still be free to change the bar height. (_optional_)
+  - **fontSizeNormal**: [number] The default font size for normal bars. When a user chooses to use this style, their normal bar font size will be changed to the one set here. After that, the user will still be free to change the normal bar font size. (_optional_)
+  - **fontSizeEmphasized**: [number] The default font size for emphasized bars. When a user chooses to use this style, their emphasized bar font size will be changed to the one set here. After that, the user will still be free to change the emphasized bar font size. (_optional_)
   - **GetSpacing**: [function] This functionality is not recommended as it prevents the user from changing the bar spacing. The function will be invoked every time BigWigs positions a bar to see how far apart it should be from other bars. (_optional_)
   - **ApplyStyle**: [function] Called every time a bar is created. (_optional_)
   - **BarStopped**: [function] Called every time a bar is stopped. (_optional_)
@@ -44,7 +44,7 @@ you can access it using `BigWigsAPI:RegisterBarStyle(identifier, propertyTable)`
 
 ## Creating your own dedicated BigWigs bar style addon
 
-This is an example for creating an addon named MyBigWigsSkin. Your TOC should
+This is an example showing how to create an addon named MyBigWigsSkin. Your TOC should
 have all of the following fields. The load fields are important!
 
 MyBigWigsSkin.toc:
