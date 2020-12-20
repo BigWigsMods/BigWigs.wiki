@@ -19,7 +19,7 @@ when a bar stops and to clear all points and such. Oh, and :Hide it.
 
 ### RegisterBarStyle(identifier, propertyTable)
 
-This is the API call that makes everything work. It is part of the "BigWigsAPI" global variable,
+This is the API call that makes everything work. It is part of the `BigWigsAPI` global variable,
 you can access it using `BigWigsAPI:RegisterBarStyle(identifier, propertyTable)`
 
 - **identifier**: [string] This is the internal name used for the style and
@@ -89,7 +89,7 @@ BigWigsAPI:RegisterBarStyle("MyBigWigsSkin", {
 })
 ```
 
-Your TOC should list BigWigs as an optional dependency.
+Your TOC should list BigWigs as an optional dependency. This will make BigWigs load before your addon does, ensuring the existence of the `BigWigsAPI` global.
 
 ```toc
 ## OptionalDeps: BigWigs
