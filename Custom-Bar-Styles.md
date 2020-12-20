@@ -94,3 +94,9 @@ Your TOC should list BigWigs as an optional dependency. This will make BigWigs l
 ```toc
 ## OptionalDeps: BigWigs
 ```
+
+# List of known bar style addons
+
+* [RuriWigs](https://www.wowinterface.com/downloads/fileinfo.php?id=25831)
+
+Don't see yours in the list? Let us know!
