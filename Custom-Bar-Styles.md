@@ -1,6 +1,6 @@
 # How to register a custom bar styler
 
-For a full working example, look at the [code](https://github.com/BigWigsMods/BigWigs/blob/master/Plugins/Bars.lua#L92-L194) for the "Beauty Case" style.
+For a full working example, look at the [code](https://github.com/BigWigsMods/BigWigs/blob/master/Plugins/Bars.lua#L96-L198) for the "Beauty Case" style.
 
 If you're applying anything custom to a LibCandyBar bar that is not available
 as a function directly on the bar (i.e. :SetIcon), you need to reset that in
@@ -11,7 +11,7 @@ Generally, we recommend asking us to create API to suit you, rather than hacking
 
 You should not be creating new frames every time a bar is spawned - you should
 free up unused frames when a bar is stopped, and reuse those same frames again
-on the next bar. Again, the [code](https://github.com/BigWigsMods/BigWigs/blob/master/Plugins/Bars.lua#L121)
+on the next bar. Again, the [code](https://github.com/BigWigsMods/BigWigs/blob/master/Plugins/Bars.lua#L125)
 for the "Beauty Case" style has an example of how that works.
 
 When reusing a frame it's important to re-parent it to something else
@@ -61,10 +61,10 @@ MyBigWigsSkin.lua:
 BigWigsAPI:RegisterBarStyle("MyBigWigsSkin", {
 	apiVersion = 1,
 	version = 1,
-	--barSpacing = 4, -- optional
-	--barHeight = 20, -- optional
+	--barSpacing = 1, -- optional
+	--barHeight = 16, -- optional
 	--fontSizeNormal = 10, -- optional
-	--fontSizeEmphasized = 11, -- optional
+	--fontSizeEmphasized = 13, -- optional
 	--GetSpacing = function(bar) end, -- optional (not recommended)
 	ApplyStyle = function(bar) end,
 	BarStopped = function(bar) end,
