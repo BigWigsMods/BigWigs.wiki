@@ -84,6 +84,7 @@ BigWigsAPI:RegisterBarStyle("MyBigWigsSkin", {
 	--barHeight = 20, -- optional
 	--fontSizeNormal = 10, -- optional
 	--fontSizeEmphasized = 11, -- optional
+	--fontOutline = "NONE", -- optional
 	--GetSpacing = function(bar) end, -- optional (not recommended)
 	ApplyStyle = function(bar) end,
 	BarStopped = function(bar) end,
