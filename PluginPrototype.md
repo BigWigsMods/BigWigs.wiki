@@ -16,7 +16,7 @@
 	<td>Get the full name of a unit.</td>
 </tr>
 <tr>
-	<td><a href="#bossunitguid-unit">boss:UnitGUID (unit)</a></td>
+	<td><a href="#unitguid-unit">UnitGUID (unit)</a></td>
 	<td>Get the Globally Unique Identifier of a unit.</td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@ Get the full name of a unit.
 
 ---
 
-### boss:UnitGUID (unit)
+### UnitGUID (unit)
 
 Get the Globally Unique Identifier of a unit.
 
