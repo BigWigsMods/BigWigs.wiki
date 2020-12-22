@@ -234,6 +234,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the full name of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#unitguid-unit">UnitGUID (unit)</a></td>
+	<td>Get the Globally Unique Identifier of a unit.</td>
+</tr>
+<tr>
 	<td><a href="#unitbuff-unit-spell">UnitBuff (unit, spell)</a></td>
 	<td>Get the buff info of a unit.</td>
 </tr>
@@ -1067,6 +1071,20 @@ Get the full name of a unit.
 **Returns:**
 
  -  unit name with the server appended if appropriate
+
+---
+
+### UnitGUID (unit)
+
+Get the Globally Unique Identifier of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  guid guid of the unit
 
 ---
 

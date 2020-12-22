@@ -16,6 +16,10 @@
 	<td>Get the full name of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#bossunitguid-unit">boss:UnitGUID (unit)</a></td>
+	<td>Get the Globally Unique Identifier of a unit.</td>
+</tr>
+<tr>
 	<td><a href="#iterategroup-">IterateGroup ()</a></td>
 	<td>Iterate over your group.</td>
 </tr>
@@ -68,6 +72,20 @@ Get the full name of a unit.
 **Returns:**
 
  -  unit name with the server appended if appropriate
+
+---
+
+### boss:UnitGUID (unit)
+
+Get the Globally Unique Identifier of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  guid guid of the unit
 
 ---
 
