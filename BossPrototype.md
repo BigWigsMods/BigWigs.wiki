@@ -32,6 +32,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Register the module to enable on mob id.</td>
 </tr>
 <tr>
+	<td><a href="#isenablemob-mobid">IsEnableMob (mobId)</a></td>
+	<td>Check if a specific mob id would enable this module.</td>
+</tr>
+<tr>
 	<td><a href="#getoption-key">GetOption (key)</a></td>
 	<td>Check if a module option is enabled.</td>
 </tr>
@@ -591,6 +595,20 @@ Register the module to enable on mob id.
 **Parameters:**
 
  - `...`: [number]  Any number of mob ids
+
+---
+
+### IsEnableMob (mobId)
+
+Check if a specific mob id would enable this module.
+
+**Parameters:**
+
+ - `mobId`: [number]  A singular specific mob id
+
+**Returns:**
+
+ -  true or nil
 
 ---
 
