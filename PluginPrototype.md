@@ -32,6 +32,10 @@
 	<td>Get party unit tokens.</td>
 </tr>
 <tr>
+	<td><a href="#simpletimer-func-delay">SimpleTimer (func, delay)</a></td>
+	<td>Trigger a function after a specific delay</td>
+</tr>
+<tr>
 	<td><a href="#updategui-">UpdateGUI ()</a></td>
 	<td>Force the options panel to update.</td>
 </tr>
@@ -120,6 +124,17 @@ Get party unit tokens.
 **Returns:**
 
  -  indexed table of party unit tokens
+
+---
+
+### SimpleTimer (func, delay)
+
+Trigger a function after a specific delay
+
+**Parameters:**
+
+ - `func`:  callback function to trigger after the delay
+ - `delay`: [number]  how long to wait until triggering the function
 
 ---
 
