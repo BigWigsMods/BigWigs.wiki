@@ -20,7 +20,7 @@
 	<td>Get the Globally Unique Identifier of a unit.</td>
 </tr>
 <tr>
-	<td><a href="#iterategroup-">IterateGroup ()</a></td>
+	<td><a href="#iterategroup-noinstancefilter">IterateGroup ([noInstanceFilter])</a></td>
 	<td>Iterate over your group.</td>
 </tr>
 <tr>
@@ -93,11 +93,14 @@ Get the Globally Unique Identifier of a unit.
 
 ---
 
-### IterateGroup ()
+### IterateGroup ([noInstanceFilter])
 
 Iterate over your group.
  Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
 
+**Parameters:**
+
+ - `noInstanceFilter`: [bool]  If true then all group units are returned even if they are not in your instance (_optional_)
 
 **Returns:**
 
