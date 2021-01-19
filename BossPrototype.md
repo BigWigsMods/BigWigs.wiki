@@ -242,6 +242,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the Globally Unique Identifier of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#gethealth-unit">GetHealth (unit)</a></td>
+	<td>Get the health percentage of a unit.</td>
+</tr>
+<tr>
 	<td><a href="#unitbuff-unit-spell">UnitBuff (unit, spell)</a></td>
 	<td>Get the buff info of a unit.</td>
 </tr>
@@ -1092,7 +1096,7 @@ Get the full name of a unit.
 
 **Returns:**
 
- -  unit name with the server appended if appropriate
+ -  name name with the server appended if appropriate
 
 ---
 
@@ -1107,6 +1111,20 @@ Get the Globally Unique Identifier of a unit.
 **Returns:**
 
  -  guid guid of the unit
+
+---
+
+### GetHealth (unit)
+
+Get the health percentage of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  hp health of the unit as a percentage between 0 and 100
 
 ---
 
