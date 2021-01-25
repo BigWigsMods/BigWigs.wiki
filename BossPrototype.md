@@ -295,7 +295,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#tanking-targetunit-sourceunitplayer">Tanking (targetUnit[, sourceUnit="player"])</a></td>
-	<td>Check if you are tanking a unit.</td>
+	<td>Check if you are tanking a specific NPC unit.</td>
+</tr>
+<tr>
+	<td><a href="#topthreat-targetunit-sourceunitplayer">TopThreat (targetUnit[, sourceUnit="player"])</a></td>
+	<td>Check if you have the highest threat on a specific NPC unit.</td>
 </tr>
 <tr>
 	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
@@ -1248,12 +1252,27 @@ Check if your talent tree role is TANK.
 
 ### Tanking (targetUnit[, sourceUnit="player"])
 
-Check if you are tanking a unit.
+Check if you are tanking a specific NPC unit.
 
 **Parameters:**
 
- - `targetUnit`: [string]  check if you are currently tanking this unit
- - `sourceUnit`: [string]  check if a different player is currently tanking the targetUnit (*default*: "player")
+ - `targetUnit`: [string]  the unit token of the NPC you wish to check
+ - `sourceUnit`: [string]  If a player unit is specified, this unit will be checked to see if they are tanking, otherwise use nil to check yourself (*default*: "player")
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### TopThreat (targetUnit[, sourceUnit="player"])
+
+Check if you have the highest threat on a specific NPC unit.
+
+**Parameters:**
+
+ - `targetUnit`: [string]  the unit token of the NPC you wish to check
+ - `sourceUnit`: [string]  the specific unit you want to check the threat level of, otherwise use nil to check yourself (*default*: "player")
 
 **Returns:**
 
