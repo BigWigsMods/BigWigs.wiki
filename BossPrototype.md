@@ -47,6 +47,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#isengaged-">IsEngaged ()</a></td>
 	<td>Module engaged check.</td>
 </tr>
+<tr>
+	<td><a href="#getstage-">GetStage ()</a></td>
+	<td>Check what stage of the encounter the module is set to.</td>
+</tr>
+<tr>
+	<td><a href="#setstage-stage">SetStage (stage)</a></td>
+	<td>Set a module to a specific stage of the encounter</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -660,6 +668,27 @@ Module engaged check.
 **Returns:**
 
  -  true or nil
+
+---
+
+### GetStage ()
+
+Check what stage of the encounter the module is set to.
+
+
+**Returns:**
+
+ -  number
+
+---
+
+### SetStage (stage)
+
+Set a module to a specific stage of the encounter
+
+**Parameters:**
+
+ - `stage`: [number]  the stage to set the module to
 
 ---
 
