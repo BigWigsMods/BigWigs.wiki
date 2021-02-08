@@ -454,6 +454,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a buff/debuff stack warning message.</td>
 </tr>
 <tr>
+	<td><a href="#newstackmessage-key-color-player-stack-emphasizeat-text-icon">NewStackMessage (key, color, player, stack[, emphasizeAt[, text[, icon]]])</a></td>
+	<td>Display a buff/debuff stack warning message.</td>
+</tr>
+<tr>
 	<td><a href="#targetmessageold-key-player-color-sound-text-icon-alwaysplaysound">TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])</a></td>
 	<td>Display a target message.</td>
 </tr>
@@ -1655,6 +1659,22 @@ Display a buff/debuff stack warning message.
  - `stack`: [number]  the stack count
  - `color`: [string]  the message color category
  - `sound`: [string]  the message sound (_optional_)
+ - `text`:  the message text (if nil, key is used) (_optional_)
+ - `icon`:  the message icon (spell id or texture name) (_optional_)
+
+---
+
+### NewStackMessage (key, color, player, stack[, emphasizeAt[, text[, icon]]])
+
+Display a buff/debuff stack warning message.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `player`: [string]  the player to display
+ - `stack`: [number]  the stack count
+ - `emphasizeAt`: [number]  prevent the emphasize function taking effect until this amount of stacks has been reached (_optional_)
  - `text`:  the message text (if nil, key is used) (_optional_)
  - `icon`:  the message icon (spell id or texture name) (_optional_)
 
