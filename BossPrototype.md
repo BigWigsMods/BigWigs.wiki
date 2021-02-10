@@ -446,7 +446,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get a table that colors player names based on class.</td>
 </tr>
 <tr>
-	<td><a href="#colorname-player">ColorName (player)</a></td>
+	<td><a href="#colorname-player-overwrite">ColorName (player[, overwrite])</a></td>
 	<td>Color a player name based on class.</td>
 </tr>
 <tr>
@@ -1634,13 +1634,14 @@ Get a table that colors player names based on class.
 
 ---
 
-### ColorName (player)
+### ColorName (player[, overwrite])
 
 Color a player name based on class.
 
 **Parameters:**
 
- - `player`:  the player name, or a table containing a list of names
+ - `player`:  The player name, or a table containing a list of names
+ - `overwrite`: [bool]  Ignore whatever the &quot;class color message&quot; feature is set to (_optional_)
 
 **Returns:**
 
