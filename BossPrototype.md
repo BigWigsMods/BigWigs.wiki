@@ -62,11 +62,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Enable triggers</th>
 </tr>
 <tr>
-	<td><a href="#engageid">engageId</a></td>
+	<td><a href="#setencounterid-encounterid">SetEncounterID (encounterId)</a></td>
 	<td>The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL.</td>
 </tr>
 <tr>
-	<td><a href="#respawntime">respawnTime</a></td>
+	<td><a href="#setrespawntime-seconds">SetRespawnTime (seconds)</a></td>
 	<td>The time in seconds before the boss respawns after a wipe.</td>
 </tr>
 <tr>
@@ -698,19 +698,25 @@ Set a module to a specific stage of the encounter
 
 # Enable triggers
 
-### engageId
+### SetEncounterID (encounterId)
 
 The encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL.
  If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
 
+**Parameters:**
+
+ - `encounterId`:
 
 ---
 
-### respawnTime
+### SetRespawnTime (seconds)
 
 The time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
 
+**Parameters:**
+
+ - `seconds`:
 
 ---
 
