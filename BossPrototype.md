@@ -1793,7 +1793,6 @@ Display a cast bar.
 ### NameplateBar (key, length, guid[, text[, icon]])
 
 Display a nameplate bar.
- Indicates an unreliable duration by prefixing the time with &quot;~&quot;
 
 **Parameters:**
 
@@ -1808,6 +1807,7 @@ Display a nameplate bar.
 ### NameplateCDBar (key, length, guid[, text[, icon]])
 
 Display a nameplate cooldown bar.
+ Indicates an unreliable duration by prefixing the time with &quot;~&quot;
 
 **Parameters:**
 
