@@ -553,6 +553,36 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 
 <table width="100%">
 <tr>
+	<th colspan="2" align="left">Chat</th>
+</tr>
+<tr>
+	<td><a href="#say-key-msg-directprint">Say (key, msg[, directPrint])</a></td>
+	<td>Send a message in SAY.</td>
+</tr>
+<tr>
+	<td><a href="#yell-key-msg-directprint">Yell (key, msg[, directPrint])</a></td>
+	<td>Send a message in YELL.</td>
+</tr>
+<tr>
+	<td><a href="#cancelsaycountdown-key">CancelSayCountdown (key)</a></td>
+	<td>Cancel a countdown using say messages.</td>
+</tr>
+<tr>
+	<td><a href="#cancelyellcountdown-key">CancelYellCountdown (key)</a></td>
+	<td>Cancel a countdown using yell messages.</td>
+</tr>
+<tr>
+	<td><a href="#saycountdown-key-seconds-textoricon-startat">SayCountdown (key, seconds[, textOrIcon[, startAt]])</a></td>
+	<td>Start a countdown using say messages.</td>
+</tr>
+<tr>
+	<td><a href="#yellcountdown-key-seconds-textoricon-startat">YellCountdown (key, seconds[, textOrIcon[, startAt]])</a></td>
+	<td>Start a countdown using yell messages.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
 	<th colspan="2" align="left">Misc</th>
 </tr>
 <tr>
@@ -562,30 +592,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#flash-key-icon">Flash (key[, icon])</a></td>
 	<td>Flash the screen edges.</td>
-</tr>
-<tr>
-	<td><a href="#say-key-msg-directprint">Say (key, msg[, directPrint])</a></td>
-	<td>Send a message in SAY.</td>
-</tr>
-<tr>
-	<td><a href="#saycountdown-key-seconds-icon-startat">SayCountdown (key, seconds[, icon[, startAt]])</a></td>
-	<td>Start a countdown using say messages.</td>
-</tr>
-<tr>
-	<td><a href="#cancelsaycountdown-key">CancelSayCountdown (key)</a></td>
-	<td>Cancel a countdown using say messages.</td>
-</tr>
-<tr>
-	<td><a href="#yell-key-msg-directprint">Yell (key, msg[, directPrint])</a></td>
-	<td>Send a message in YELL.</td>
-</tr>
-<tr>
-	<td><a href="#yellcountdown-key-seconds-icon-startat">YellCountdown (key, seconds[, icon[, startAt]])</a></td>
-	<td>Start a countdown using yell messages.</td>
-</tr>
-<tr>
-	<td><a href="#cancelyellcountdown-key">CancelYellCountdown (key)</a></td>
-	<td>Cancel a countdown using yell messages.</td>
 </tr>
 <tr>
 	<td><a href="#playsound-key-sound-voice-player">PlaySound (key, sound[, voice[, player]])</a></td>
@@ -1952,6 +1958,78 @@ Directly set any raid target icon on a player based on a custom option key.
 
 ---
 
+# Chat
+
+### Say (key, msg[, directPrint])
+
+Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `msg`:  the message to say (if nil, key is used)
+ - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
+
+---
+
+### Yell (key, msg[, directPrint])
+
+Send a message in YELL.  Generally used for abilities where you need to group up.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `msg`:  the message to yell (if nil, key is used)
+ - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
+
+---
+
+### CancelSayCountdown (key)
+
+Cancel a countdown using say messages.
+
+**Parameters:**
+
+ - `key`:  the option key
+
+---
+
+### CancelYellCountdown (key)
+
+Cancel a countdown using yell messages.
+
+**Parameters:**
+
+ - `key`:  the option key
+
+---
+
+### SayCountdown (key, seconds[, textOrIcon[, startAt]])
+
+Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `seconds`: [number]  the amount of time in seconds until the countdown expires
+ - `textOrIcon`:  Attach additional text to the countdown if passed a text string, attach a raid icon if passed a number [1-8] (_optional_)
+ - `startAt`: [number]  When to start sending messages in say, default value is at 3 seconds remaining (_optional_)
+
+---
+
+### YellCountdown (key, seconds[, textOrIcon[, startAt]])
+
+Start a countdown using yell messages.  Generally used for abilities where you need to group up.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `seconds`: [number]  the amount of time in seconds until the countdown expires
+ - `textOrIcon`:  Attach additional text to the countdown if passed a text string, attach a raid icon if passed a number [1-8] (_optional_)
+ - `startAt`: [number]  When to start sending messages in yell, default value is at 3 seconds remaining (_optional_)
+
+---
+
 # Misc
 
 ### SimpleTimer (func, delay)
@@ -1973,76 +2051,6 @@ Flash the screen edges.
 
  - `key`:  the option key
  - `icon`:  the icon to pulse if PULSE is set (if nil, key is used) (_optional_)
-
----
-
-### Say (key, msg[, directPrint])
-
-Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
-
-**Parameters:**
-
- - `key`:  the option key
- - `msg`:  the message to say (if nil, key is used)
- - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
-
----
-
-### SayCountdown (key, seconds[, icon[, startAt]])
-
-Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
-
-**Parameters:**
-
- - `key`:  the option key
- - `seconds`: [number]  the amount of time in seconds until the countdown expires
- - `icon`: [number]  Add the designated raid icon to the countdown (_optional_)
- - `startAt`: [number]  When to start sending messages in say, default value is at 3 seconds remaining (_optional_)
-
----
-
-### CancelSayCountdown (key)
-
-Cancel a countdown using say messages.
-
-**Parameters:**
-
- - `key`:  the option key
-
----
-
-### Yell (key, msg[, directPrint])
-
-Send a message in YELL.  Generally used for abilities where you need to group up.
-
-**Parameters:**
-
- - `key`:  the option key
- - `msg`:  the message to yell (if nil, key is used)
- - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
-
----
-
-### YellCountdown (key, seconds[, icon[, startAt]])
-
-Start a countdown using yell messages.  Generally used for abilities where you need to group up.
-
-**Parameters:**
-
- - `key`:  the option key
- - `seconds`: [number]  the amount of time in seconds until the countdown expires
- - `icon`: [number]  Add the designated raid icon to the countdown (_optional_)
- - `startAt`: [number]  When to start sending messages in yell, default value is at 3 seconds remaining (_optional_)
-
----
-
-### CancelYellCountdown (key)
-
-Cancel a countdown using yell messages.
-
-**Parameters:**
-
- - `key`:  the option key
 
 ---
 
