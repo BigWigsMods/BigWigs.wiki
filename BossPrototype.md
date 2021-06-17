@@ -546,8 +546,8 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set the secondary (cross by default) raid target icon.</td>
 </tr>
 <tr>
-	<td><a href="#customicon-key-player-icon">CustomIcon (key, player[, icon])</a></td>
-	<td>Directly set any raid target icon on a player based on a custom option key.</td>
+	<td><a href="#customicon-key-unit-icon">CustomIcon (key, unit[, icon])</a></td>
+	<td>Directly set any raid target icon on a unit based on a custom option key.</td>
 </tr>
 </table>
 
@@ -1946,14 +1946,14 @@ Set the secondary (cross by default) raid target icon.  No icon will be set if t
 
 ---
 
-### CustomIcon (key, player[, icon])
+### CustomIcon (key, unit[, icon])
 
-Directly set any raid target icon on a player based on a custom option key.
+Directly set any raid target icon on a unit based on a custom option key.
 
 **Parameters:**
 
  - `key`:  the option key
- - `player`: [string]  the player to mark
+ - `unit`: [string]  the unit (player/npc) to mark
  - `icon`: [number]  the icon to mark the player with, numbering from 1-8 (if nil, the icon is removed) (_optional_)
 
 ---
