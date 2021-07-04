@@ -325,6 +325,18 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#interrupter-guid">Interrupter ([guid])</a></td>
 	<td>Check if you can interrupt.</td>
 </tr>
+<tr>
+	<td><a href="#hostile-flags">Hostile (flags)</a></td>
+	<td>Check if the unit is hostile.</td>
+</tr>
+<tr>
+	<td><a href="#friendly-flags">Friendly (flags)</a></td>
+	<td>Check if the unit is friendly.</td>
+</tr>
+<tr>
+	<td><a href="#player-flags">Player (flags)</a></td>
+	<td>Check if the unit is a player.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -1382,6 +1394,48 @@ Check if you can interrupt.
  -  boolean, if the unit can interrupt
 
  -  boolean, if the interrupt is off cooldown and ready to use
+
+---
+
+### Hostile (flags)
+
+Check if the unit is hostile.
+
+**Parameters:**
+
+ - `flags`: [string]  unit bit flags
+
+**Returns:**
+
+ -  boolean if the unit is hostile
+
+---
+
+### Friendly (flags)
+
+Check if the unit is friendly.
+
+**Parameters:**
+
+ - `flags`: [string]  unit bit flags
+
+**Returns:**
+
+ -  boolean if the unit is friendly
+
+---
+
+### Player (flags)
+
+Check if the unit is a player.
+
+**Parameters:**
+
+ - `flags`: [string]  unit bit flags
+
+**Returns:**
+
+ -  boolean if the unit is a player
 
 ---
 
