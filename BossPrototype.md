@@ -622,7 +622,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Return a string as a formatted abbreviated number.</td>
 </tr>
 <tr>
-	<td><a href="#berserk-seconds-noengagemessage-customboss-customberserk-customfinalmessage">Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])</a></td>
+	<td><a href="#berserk-seconds-nomessages-customboss-customberserk-customfinalmessage-custombartext">Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])</a></td>
 	<td>Start a "berserk" bar and show an engage message.</td>
 </tr>
 </table>
@@ -2165,17 +2165,18 @@ Return a string as a formatted abbreviated number.
 
 ---
 
-### Berserk (seconds[, noEngageMessage[, customBoss[, customBerserk[, customFinalMessage]]]])
+### Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])
 
 Start a &quot;berserk&quot; bar and show an engage message.
 
 **Parameters:**
 
  - `seconds`: [number]  the time before the boss enrages/berserks
- - `noEngageMessage`: [bool]  if true, don&apos;t display an engage message (_optional_)
+ - `noMessages`:  if any value, don&apos;t display an engage message. If set to 0, don&apos;t display any messages (_optional_)
  - `customBoss`: [string]  set a custom boss name (_optional_)
  - `customBerserk`: [string]  set a custom berserk name (and icon if a spell id), defaults to &quot;Berserk&quot; (_optional_)
  - `customFinalMessage`: [string]  set a custom message to display when the berserk timer finishes (_optional_)
+ - `customBarText`: [string]  set a custom text to display on the Berserk bar (_optional_)
 
 ---
 
