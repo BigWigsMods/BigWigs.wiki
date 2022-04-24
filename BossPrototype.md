@@ -891,7 +891,7 @@ Register a callback for a widget event for the specified widget id.
 **Parameters:**
 
  - `id`: [number]  the id of the widget to listen to
- - `func`:  callback function, passed (widgetId, widgetText)
+ - `func`:  callback function, passed (widgetId, widgetValue, widgetInfoTable)
 
 ---
 
