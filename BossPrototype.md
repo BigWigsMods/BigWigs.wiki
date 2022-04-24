@@ -290,12 +290,16 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Role checking</th>
 </tr>
 <tr>
-	<td><a href="#melee-">Melee ()</a></td>
-	<td>Check if your talent tree role is TANK or MELEE.</td>
+	<td><a href="#updaterolepositions-channelchannel">UpdateRolePositions ([channel="channel"])</a></td>
+	<td>Ask LibSpecialization to update the role positions of everyone in your group.</td>
 </tr>
 <tr>
-	<td><a href="#ranged-">Ranged ()</a></td>
-	<td>Check if your talent tree role is HEALER or RANGED.</td>
+	<td><a href="#melee-playernameplayername">Melee ([playerName="playerName"])</a></td>
+	<td>Check if your talent tree role is MELEE.</td>
+</tr>
+<tr>
+	<td><a href="#ranged-playernameplayername">Ranged ([playerName="playerName"])</a></td>
+	<td>Check if your talent tree role is RANGED.</td>
 </tr>
 <tr>
 	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
@@ -1271,10 +1275,23 @@ Iterate over your group.
 
 # Role checking
 
-### Melee ()
+### UpdateRolePositions ([channel="channel"])
 
-Check if your talent tree role is TANK or MELEE.
+Ask LibSpecialization to update the role positions of everyone in your group.
 
+**Parameters:**
+
+ - `channel`: [string]  the specific addon comm channel to use, empty for automatic (recommended). (*default*: "channel")
+
+---
+
+### Melee ([playerName="playerName"])
+
+Check if your talent tree role is MELEE.
+
+**Parameters:**
+
+ - `playerName`: [string]  check if another player is MELEE. (*default*: "playerName")
 
 **Returns:**
 
@@ -1282,10 +1299,13 @@ Check if your talent tree role is TANK or MELEE.
 
 ---
 
-### Ranged ()
+### Ranged ([playerName="playerName"])
 
-Check if your talent tree role is HEALER or RANGED.
+Check if your talent tree role is RANGED.
 
+**Parameters:**
+
+ - `playerName`: [string]  check if another player is RANGED. (*default*: "playerName")
 
 **Returns:**
 
