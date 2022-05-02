@@ -1241,7 +1241,7 @@ Request the gossip options of the selected NPC
 
 **Returns:**
 
- -  a separate string for every selectable text option
+ -  table A table result of all text strings in the form of { result1, result2, result3 }
 
 ---
 
