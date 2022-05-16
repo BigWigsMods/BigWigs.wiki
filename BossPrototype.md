@@ -1391,7 +1391,7 @@ Check if you can dispel.
 
 **Parameters:**
 
- - `dispelType`: [string]  dispel type (magic, disease, poison, curse)
+ - `dispelType`: [string]  dispel type (magic, disease, poison, curse, movement)
  - `isOffensive`: [bool]  true if dispelling a buff from an enemy (magic), nil if dispelling a friendly (_optional_)
  - `key`:  module option key to check (_optional_)
 
