@@ -226,6 +226,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if in a Mythic+ difficulty instance.</td>
 </tr>
 <tr>
+	<td><a href="#retail-">Retail ()</a></td>
+	<td>Check if on a retail server.</td>
+</tr>
+<tr>
+	<td><a href="#classic-">Classic ()</a></td>
+	<td>Check if on a classic server.</td>
+</tr>
+<tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
 	<td>Get the mob/npc id from a GUID.</td>
 </tr>
@@ -1092,6 +1100,28 @@ Check if in a Mythic+ difficulty instance.
 **Returns:**
 
  -  boolean
+
+---
+
+### Retail ()
+
+Check if on a retail server.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Classic ()
+
+Check if on a classic server.
+
+
+**Returns:**
+
+ -  number 2 = classic era, 5 = classic, nil if retail
 
 ---
 
