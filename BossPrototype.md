@@ -474,11 +474,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Color a player name based on class.</td>
 </tr>
 <tr>
-	<td><a href="#stackmessage-key-player-stack-color-sound-text-icon">StackMessage (key, player, stack, color[, sound[, text[, icon]]])</a></td>
+	<td><a href="#stackmessageold-key-player-stack-color-sound-text-icon">StackMessageOld (key, player, stack, color[, sound[, text[, icon]]])</a></td>
 	<td>Display a buff/debuff stack warning message.</td>
 </tr>
 <tr>
-	<td><a href="#newstackmessage-key-color-player-stack-noemphuntil-text-icon">NewStackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])</a></td>
+	<td><a href="#stackmessage-key-color-player-stack-noemphuntil-text-icon">StackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])</a></td>
 	<td>Display a buff/debuff stack warning message.</td>
 </tr>
 <tr>
@@ -486,7 +486,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a target message.</td>
 </tr>
 <tr>
-	<td><a href="#targetsmessage-key-color-playertable-playercount-text-icon-customtime-markers">TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])</a></td>
+	<td><a href="#targetsmessageold-key-color-playertable-playercount-text-icon-customtime-markers">TargetsMessageOld (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])</a></td>
+	<td>Display a target message of multiple players using a table.</td>
+</tr>
+<tr>
+	<td><a href="#targetsmessage-key-color-playertable-playercount-text-icon-customtime">TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime]]])</a></td>
 	<td>Display a target message of multiple players using a table.</td>
 </tr>
 <tr>
@@ -1714,7 +1718,7 @@ Schedule a delayed message.
 
 ### MessageOld (key, color[, sound[, text[, icon]]])
 
-Display a colored message.
+Display a colored message.  [DEPRECATED]
 
 **Parameters:**
 
@@ -1765,9 +1769,9 @@ Color a player name based on class.
 
 ---
 
-### StackMessage (key, player, stack, color[, sound[, text[, icon]]])
+### StackMessageOld (key, player, stack, color[, sound[, text[, icon]]])
 
-Display a buff/debuff stack warning message.
+Display a buff/debuff stack warning message.  [DEPRECATED]
 
 **Parameters:**
 
@@ -1781,7 +1785,7 @@ Display a buff/debuff stack warning message.
 
 ---
 
-### NewStackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])
+### StackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])
 
 Display a buff/debuff stack warning message.
 
@@ -1799,7 +1803,7 @@ Display a buff/debuff stack warning message.
 
 ### TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])
 
-Display a target message.
+Display a target message.  [DEPRECATED]
 
 **Parameters:**
 
@@ -1813,7 +1817,24 @@ Display a target message.
 
 ---
 
-### TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])
+### TargetsMessageOld (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])
+
+Display a target message of multiple players using a table.  [DEPRECATED]
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `playerTable`:  a table containing the list of players
+ - `playerCount`: [number]  the max amount of players you expect to be included, message will instantly print when this max is reached
+ - `text`:  the message text (if nil, key is used) (_optional_)
+ - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
+ - `customTime`: [number]  how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil) (_optional_)
+ - `markers`:  a table containing the markers that should be attached next to the player names e.g. {1, 2, 3} (_optional_)
+
+---
+
+### TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime]]])
 
 Display a target message of multiple players using a table.
 
@@ -1826,7 +1847,6 @@ Display a target message of multiple players using a table.
  - `text`:  the message text (if nil, key is used) (_optional_)
  - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
  - `customTime`: [number]  how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil) (_optional_)
- - `markers`:  a table containing the markers that should be attached next to the player names e.g. {1, 2, 3} (_optional_)
 
 ---
 
