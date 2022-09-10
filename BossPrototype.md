@@ -1873,7 +1873,7 @@ Display a bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
+ - `length`:  the bar duration in seconds, or a table containing {remaining duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
 
@@ -1887,7 +1887,7 @@ Display a cooldown bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
+ - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
 
@@ -1900,7 +1900,7 @@ Display a target bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
+ - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
  - `player`: [string]  the player name to show on the bar
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
@@ -1914,7 +1914,7 @@ Display a cast bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
+ - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
 
