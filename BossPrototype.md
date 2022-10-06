@@ -156,6 +156,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Engage/wipe checking and unit scanning</th>
 </tr>
 <tr>
+	<td><a href="#unittokenfromguid-guid">UnitTokenFromGUID (guid)</a></td>
+	<td>Fetches a unit id by scanning available targets.</td>
+</tr>
+<tr>
 	<td><a href="#getunitidbyguid-id">GetUnitIdByGUID (id)</a></td>
 	<td>Fetches a unit id by scanning available targets.</td>
 </tr>
@@ -918,6 +922,20 @@ Unregister a callback for widget events.
 ---
 
 # Engage/wipe checking and unit scanning
+
+### UnitTokenFromGUID (guid)
+
+Fetches a unit id by scanning available targets.
+
+**Parameters:**
+
+ - `guid`: [string]  The GUID of the unit to find
+
+**Returns:**
+
+ -  unit id if found, nil otherwise
+
+---
 
 ### GetUnitIdByGUID (id)
 
