@@ -63,11 +63,23 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#setencounterid-encounterid">SetEncounterID (encounterId)</a></td>
-	<td>Set the encounter id as used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL.</td>
+	<td>Set the encounter id for this module.</td>
+</tr>
+<tr>
+	<td><a href="#getencounterid-">GetEncounterID ()</a></td>
+	<td>Get the encounter id used for this module.</td>
+</tr>
+<tr>
+	<td><a href="#getjournalid-">GetJournalID ()</a></td>
+	<td>Get the journal id used for this module.</td>
 </tr>
 <tr>
 	<td><a href="#setrespawntime-seconds">SetRespawnTime (seconds)</a></td>
 	<td>Set the time in seconds before the boss respawns after a wipe.</td>
+</tr>
+<tr>
+	<td><a href="#getrespawntime-">GetRespawnTime ()</a></td>
+	<td>Get the time in seconds before the boss respawns after a wipe.</td>
 </tr>
 <tr>
 	<td><a href="#worldboss">worldBoss</a></td>
@@ -738,12 +750,34 @@ Set a module to a specific stage of the encounter
 
 ### SetEncounterID (encounterId)
 
-Set the encounter id as used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL.
+Set the encounter id for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL)
  If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
 
 **Parameters:**
 
  - `encounterId`: [number]  The encounter id
+
+---
+
+### GetEncounterID ()
+
+Get the encounter id used for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL)
+
+
+**Returns:**
+
+ -  number
+
+---
+
+### GetJournalID ()
+
+Get the journal id used for this module.  (As used by the dungeon journal)
+
+
+**Returns:**
+
+ -  number
 
 ---
 
@@ -755,6 +789,17 @@ Set the time in seconds before the boss respawns after a wipe.
 **Parameters:**
 
  - `seconds`: [number]  The respawn time
+
+---
+
+### GetRespawnTime ()
+
+Get the time in seconds before the boss respawns after a wipe.
+
+
+**Returns:**
+
+ -  number
 
 ---
 
