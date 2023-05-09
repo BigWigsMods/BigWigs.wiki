@@ -1,990 +1,129 @@
-# Boss Prototype
- The API of a module created from `BigWigs:NewBoss`.
-
-
-
-### BigWigs:NewBoss (moduleName, instanceId[, journalId])
-
-**Parameters:**
-  - `moduleName`:  [string] a unique module name, usually the boss name
-  - `instanceId`:  [number] the instance id for the zone the boss is located in. Negative ids are used to represent map ids using the map API (usually for world bosses)
-  - `journalId`:  [number] the journal id for the boss, used to translate the boss name (_optional_)
-
-**Returns:**
-  - boss module
-  - [common locale](https://github.com/BigWigsMods/BigWigs/blob/master/Core/Locales/common.enUS.lua) table which holds common locale strings
-
-
-
-### Usage:
-```lua
-local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
-
-```
-
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Core module functionality</th>
-</tr>
-<tr>
-	<td><a href="#registerenablemob-">RegisterEnableMob (...)</a></td>
-	<td>Register the module to enable on mob id.</td>
-</tr>
-<tr>
-	<td><a href="#isenablemob-mobid">IsEnableMob (mobId)</a></td>
-	<td>Check if a specific mob id would enable this module.</td>
-</tr>
-<tr>
-	<td><a href="#getoption-key">GetOption (key)</a></td>
-	<td>Check if a module option is enabled.</td>
-</tr>
-<tr>
-	<td><a href="#isenabled-">IsEnabled ()</a></td>
-	<td>Module enabled check.</td>
-</tr>
-<tr>
-	<td><a href="#isengaged-">IsEngaged ()</a></td>
-	<td>Module engaged check.</td>
-</tr>
-<tr>
-	<td><a href="#getstage-">GetStage ()</a></td>
-	<td>Check what stage of the encounter the module is set to.</td>
-</tr>
-<tr>
-	<td><a href="#setstage-stage">SetStage (stage)</a></td>
-	<td>Set a module to a specific stage of the encounter</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Enable triggers</th>
-</tr>
-<tr>
-	<td><a href="#setencounterid-encounterid">SetEncounterID (encounterId)</a></td>
-	<td>Set the encounter id for this module.</td>
-</tr>
-<tr>
-	<td><a href="#getencounterid-">GetEncounterID ()</a></td>
-	<td>Get the encounter id used for this module.</td>
-</tr>
-<tr>
-	<td><a href="#getjournalid-">GetJournalID ()</a></td>
-	<td>Get the journal id used for this module.</td>
-</tr>
-<tr>
-	<td><a href="#setrespawntime-seconds">SetRespawnTime (seconds)</a></td>
-	<td>Set the time in seconds before the boss respawns after a wipe.</td>
-</tr>
-<tr>
-	<td><a href="#getrespawntime-">GetRespawnTime ()</a></td>
-	<td>Get the time in seconds before the boss respawns after a wipe.</td>
-</tr>
-<tr>
-	<td><a href="#worldboss">worldBoss</a></td>
-	<td>The NPC/mob id of the world boss.</td>
-</tr>
-<tr>
-	<td><a href="#othermenu">otherMenu</a></td>
-	<td>The map id the boss should be listed under in the configuration menu, generally used for world bosses.</td>
-</tr>
-<tr>
-	<td><a href="#setallowwin-bool">SetAllowWin (bool)</a></td>
-	<td>Allow a module to activate the "win" functionality of BigWigs.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Localization</th>
-</tr>
-<tr>
-	<td><a href="#getlocale-">GetLocale ()</a></td>
-	<td>Get the current localization strings.</td>
-</tr>
-<tr>
-	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
-	<td>Create a custom marking option</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Combat log functions</th>
-</tr>
-<tr>
-	<td><a href="#emote-func-">Emote (func, ...)</a></td>
-	<td>[DEPRECATED] Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.</td>
-</tr>
-<tr>
-	<td><a href="#bossyell-func-">BossYell (func, ...)</a></td>
-	<td>[DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.</td>
-</tr>
-<tr>
-	<td><a href="#log-event-func-">Log (event, func, ...)</a></td>
-	<td>Register a callback for COMBAT_LOG_EVENT.</td>
-</tr>
-<tr>
-	<td><a href="#removelog-event-">RemoveLog (event, ...)</a></td>
-	<td>Remove a callback for COMBAT_LOG_EVENT.</td>
-</tr>
-<tr>
-	<td><a href="#death-func-">Death (func, ...)</a></td>
-	<td>Register a callback for UNIT_DIED.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Unit-specific event update management</th>
-</tr>
-<tr>
-	<td><a href="#registerunitevent-event-func-">RegisterUnitEvent (event, func, ...)</a></td>
-	<td>Register a callback for a UNIT_* event for the specified units.</td>
-</tr>
-<tr>
-	<td><a href="#unregisterunitevent-event-">UnregisterUnitEvent (event, ...)</a></td>
-	<td>Unregister a callback for unit bound events.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Widget-specific event update management</th>
-</tr>
-<tr>
-	<td><a href="#registerwidgetevent-id-func">RegisterWidgetEvent (id, func)</a></td>
-	<td>Register a callback for a widget event for the specified widget id.</td>
-</tr>
-<tr>
-	<td><a href="#unregisterwidgetevent-id">UnregisterWidgetEvent (id)</a></td>
-	<td>Unregister a callback for widget events.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Engage/wipe checking and unit scanning</th>
-</tr>
-<tr>
-	<td><a href="#unittokenfromguid-guid">UnitTokenFromGUID (guid)</a></td>
-	<td>Fetches a unit id by scanning available targets.</td>
-</tr>
-<tr>
-	<td><a href="#getunitidbyguid-id">GetUnitIdByGUID (id)</a></td>
-	<td>Fetches a unit id by scanning available targets.</td>
-</tr>
-<tr>
-	<td><a href="#getbossid-id">GetBossId (id)</a></td>
-	<td>Fetches a unit id by scanning boss units 1 to 5 only.</td>
-</tr>
-<tr>
-	<td><a href="#getunittarget-func-tankcheckexpiry-guid">GetUnitTarget (func, tankCheckExpiry, guid)</a></td>
-	<td>Register a callback to get the first non-tank target of a mob.</td>
-</tr>
-<tr>
-	<td><a href="#checkforengage-">CheckForEngage ()</a></td>
-	<td>Start a repeating timer checking if your group is in combat with a boss.</td>
-</tr>
-<tr>
-	<td><a href="#checkforwipe-first">CheckForWipe ([first])</a></td>
-	<td>Start a repeating timer checking if your group has left combat with a boss.</td>
-</tr>
-<tr>
-	<td><a href="#getbosstarget-func-tankcheckexpiry-guid">GetBossTarget (func, tankCheckExpiry, guid)</a></td>
-	<td>Register a callback to get the first non-tank target of a boss (boss1 - boss5).</td>
-</tr>
-<tr>
-	<td><a href="#getnextbosstarget-func-guid-timetowait">GetNextBossTarget (func, guid[, timeToWait])</a></td>
-	<td>Register a callback to get the next target a boss swaps to (boss1 - boss5).</td>
-</tr>
-<tr>
-	<td><a href="#registertargetevents-func">RegisterTargetEvents (func)</a></td>
-	<td>Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.</td>
-</tr>
-<tr>
-	<td><a href="#unregistertargetevents-">UnregisterTargetEvents ()</a></td>
-	<td>Unregister the events registered by `RegisterTargetEvents`.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Misc utility functions</th>
-</tr>
-<tr>
-	<td><a href="#difficulty-">Difficulty ()</a></td>
-	<td>Get the current instance difficulty.</td>
-</tr>
-<tr>
-	<td><a href="#lfr-">LFR ()</a></td>
-	<td>Check if in a Looking for Raid instance.</td>
-</tr>
-<tr>
-	<td><a href="#normal-">Normal ()</a></td>
-	<td>Check if in a Normal difficulty instance.</td>
-</tr>
-<tr>
-	<td><a href="#easy-">Easy ()</a></td>
-	<td>Check if in a Looking for Raid or Normal difficulty instance.</td>
-</tr>
-<tr>
-	<td><a href="#heroic-">Heroic ()</a></td>
-	<td>Check if in a Heroic difficulty instance.</td>
-</tr>
-<tr>
-	<td><a href="#mythic-">Mythic ()</a></td>
-	<td>Check if in a Mythic or Mythic+ difficulty instance.</td>
-</tr>
-<tr>
-	<td><a href="#mythicplus-">MythicPlus ()</a></td>
-	<td>Check if in a Mythic+ difficulty instance.</td>
-</tr>
-<tr>
-	<td><a href="#retail-">Retail ()</a></td>
-	<td>Check if on a retail server.</td>
-</tr>
-<tr>
-	<td><a href="#classic-">Classic ()</a></td>
-	<td>Check if on a classic server.</td>
-</tr>
-<tr>
-	<td><a href="#mobid-guid">MobId (guid)</a></td>
-	<td>Get the mob/npc id from a GUID.</td>
-</tr>
-<tr>
-	<td><a href="#spellname-spellidorsectionid">SpellName (spellIdOrSectionId)</a></td>
-	<td>Get a localized name from an id.</td>
-</tr>
-<tr>
-	<td><a href="#bossname-journalencounterid">BossName (journalEncounterId)</a></td>
-	<td>Get a localized boss name from a journal-based encounter id.</td>
-</tr>
-<tr>
-	<td><a href="#me-guid">Me (guid)</a></td>
-	<td>Check if a GUID is you.</td>
-</tr>
-<tr>
-	<td><a href="#unitname-unit">UnitName (unit)</a></td>
-	<td>Get the full name of a unit.</td>
-</tr>
-<tr>
-	<td><a href="#unitguid-unit">UnitGUID (unit)</a></td>
-	<td>Get the Globally Unique Identifier of a unit.</td>
-</tr>
-<tr>
-	<td><a href="#gethealth-unit">GetHealth (unit)</a></td>
-	<td>Get the health percentage of a unit.</td>
-</tr>
-<tr>
-	<td><a href="#unitbuff-unit-spell">UnitBuff (unit, spell)</a></td>
-	<td>Get the buff info of a unit.</td>
-</tr>
-<tr>
-	<td><a href="#unitdebuff-unit-spell">UnitDebuff (unit, spell)</a></td>
-	<td>Get the debuff info of a unit.</td>
-</tr>
-<tr>
-	<td><a href="#solo-">Solo ()</a></td>
-	<td>Check if you're the only person inside an instance, despite being in a group or not.</td>
-</tr>
-<tr>
-	<td><a href="#getgossipoptions-">GetGossipOptions ()</a></td>
-	<td>Request the gossip options of the selected NPC</td>
-</tr>
-<tr>
-	<td><a href="#getgossipid-id">GetGossipID (id)</a></td>
-	<td>Request the gossip options of a specific gossip ID</td>
-</tr>
-<tr>
-	<td><a href="#selectgossipid-id-skipconfirmdialogbox">SelectGossipID (id[, skipConfirmDialogBox])</a></td>
-	<td>Select a specific NPC gossip entry by ID</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Group checking</th>
-</tr>
-<tr>
-	<td><a href="#iterategroup-noinstancefilter">IterateGroup ([noInstanceFilter])</a></td>
-	<td>Iterate over your group.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Role checking</th>
-</tr>
-<tr>
-	<td><a href="#updaterolepositions-channelchannel">UpdateRolePositions ([channel="channel"])</a></td>
-	<td>Ask LibSpecialization to update the role positions of everyone in your group.</td>
-</tr>
-<tr>
-	<td><a href="#melee-playernameplayername">Melee ([playerName="playerName"])</a></td>
-	<td>Check if your talent tree role is MELEE.</td>
-</tr>
-<tr>
-	<td><a href="#ranged-playernameplayername">Ranged ([playerName="playerName"])</a></td>
-	<td>Check if your talent tree role is RANGED.</td>
-</tr>
-<tr>
-	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
-	<td>Check if your talent tree role is TANK.</td>
-</tr>
-<tr>
-	<td><a href="#tanking-targetunit-sourceunitplayer">Tanking (targetUnit[, sourceUnit="player"])</a></td>
-	<td>Check if you are tanking a specific NPC unit.</td>
-</tr>
-<tr>
-	<td><a href="#topthreat-targetunit-sourceunitplayer">TopThreat (targetUnit[, sourceUnit="player"])</a></td>
-	<td>Check if you have the highest threat on a specific NPC unit.</td>
-</tr>
-<tr>
-	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
-	<td>Check if your talent tree role is HEALER.</td>
-</tr>
-<tr>
-	<td><a href="#damager-unitplayer">Damager ([unit="player"])</a></td>
-	<td>Check if your talent tree role is DAMAGER.</td>
-</tr>
-<tr>
-	<td><a href="#dispeller-dispeltype-isoffensive-key">Dispeller (dispelType[, isOffensive[, key]])</a></td>
-	<td>Check if you can dispel.</td>
-</tr>
-<tr>
-	<td><a href="#interrupter-guid">Interrupter ([guid])</a></td>
-	<td>Check if you can interrupt.</td>
-</tr>
-<tr>
-	<td><a href="#hostile-flags">Hostile (flags)</a></td>
-	<td>Check if the unit is hostile.</td>
-</tr>
-<tr>
-	<td><a href="#friendly-flags">Friendly (flags)</a></td>
-	<td>Check if the unit is friendly.</td>
-</tr>
-<tr>
-	<td><a href="#player-flags">Player (flags)</a></td>
-	<td>Check if the unit is a player.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Option flag check</th>
-</tr>
-<tr>
-	<td><a href="#checkoption-key-flag">CheckOption (key, flag)</a></td>
-	<td>Check if an option has a flag set.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">AltPower</th>
-</tr>
-<tr>
-	<td><a href="#openaltpower-key-title-sorting-sync">OpenAltPower (key, title[, sorting[, sync]])</a></td>
-	<td>Open the "Alternate Power" display.</td>
-</tr>
-<tr>
-	<td><a href="#closealtpower-key">CloseAltPower ([key])</a></td>
-	<td>Close the "Alternate Power" display.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">InfoBox</th>
-</tr>
-<tr>
-	<td><a href="#setinfo-key-line-text">SetInfo (key, line, text)</a></td>
-	<td>Update a specific line on the "Info Box" display.</td>
-</tr>
-<tr>
-	<td><a href="#setinfobytable-key-tbl-reverseorder">SetInfoByTable (key, tbl, reverseOrder)</a></td>
-	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order.</td>
-</tr>
-<tr>
-	<td><a href="#setinfobarsbytable-key-tbl-reverseorder">SetInfoBarsByTable (key, tbl, reverseOrder)</a></td>
-	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order with bars counting down a specified duration.</td>
-</tr>
-<tr>
-	<td><a href="#setinfotitle-key-title">SetInfoTitle (key, title)</a></td>
-	<td>Update the title of an already open "Info Box".</td>
-</tr>
-<tr>
-	<td><a href="#setinfobar-key-line-percentage-r-g-b-a">SetInfoBar (key, line, percentage[, r[, g[, b[, a]]]])</a></td>
-	<td>Show a background bar in an already open "Info Box".</td>
-</tr>
-<tr>
-	<td><a href="#openinfo-key-title-temp">OpenInfo (key, title[, TEMP])</a></td>
-	<td>Open the "Info Box" display.</td>
-</tr>
-<tr>
-	<td><a href="#closeinfo-key">CloseInfo (key)</a></td>
-	<td>Close the "Info Box" display.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Proximity</th>
-</tr>
-<tr>
-	<td><a href="#openproximity-key-range-player-isreverse">OpenProximity (key, range[, player[, isReverse]])</a></td>
-	<td>Open the proximity display.</td>
-</tr>
-<tr>
-	<td><a href="#closeproximity-key">CloseProximity ([key])</a></td>
-	<td>Close the proximity display.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Nameplates</th>
-</tr>
-<tr>
-	<td><a href="#showplates-">ShowPlates ()</a></td>
-	<td>Toggle showing hostile nameplates to the enabled state.</td>
-</tr>
-<tr>
-	<td><a href="#hideplates-">HidePlates ()</a></td>
-	<td>Toggle showing hostile nameplates to the disabled state.</td>
-</tr>
-<tr>
-	<td><a href="#addplateicon-spellid-guid-duration-desaturate">AddPlateIcon (spellId, guid[, duration[, desaturate]])</a></td>
-	<td>Add icon to hostile nameplate.</td>
-</tr>
-<tr>
-	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
-	<td>Remove icon from hostile nameplate.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Messages</th>
-</tr>
-<tr>
-	<td><a href="#canceldelayedmessage-text">CancelDelayedMessage (text)</a></td>
-	<td>Cancel a delayed message.</td>
-</tr>
-<tr>
-	<td><a href="#delayedmessage-key-delay-color-text-icon-sound">DelayedMessage (key, delay, color[, text[, icon[, sound]]])</a></td>
-	<td>Schedule a delayed message.</td>
-</tr>
-<tr>
-	<td><a href="#messageold-key-color-sound-text-icon">MessageOld (key, color[, sound[, text[, icon]]])</a></td>
-	<td>Display a colored message.</td>
-</tr>
-<tr>
-	<td><a href="#personalmessage-key-localestring-text-icon">PersonalMessage (key[, localeString[, text[, icon]]])</a></td>
-	<td>Display a personal message in blue.</td>
-</tr>
-<tr>
-	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
-	<td>Get a table that colors player names based on class.</td>
-</tr>
-<tr>
-	<td><a href="#colorname-player-overwrite">ColorName (player[, overwrite])</a></td>
-	<td>Color a player name based on class.</td>
-</tr>
-<tr>
-	<td><a href="#stackmessageold-key-player-stack-color-sound-text-icon">StackMessageOld (key, player, stack, color[, sound[, text[, icon]]])</a></td>
-	<td>Display a buff/debuff stack warning message.</td>
-</tr>
-<tr>
-	<td><a href="#stackmessage-key-color-player-stack-noemphuntil-text-icon">StackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])</a></td>
-	<td>Display a buff/debuff stack warning message.</td>
-</tr>
-<tr>
-	<td><a href="#targetmessageold-key-player-color-sound-text-icon-alwaysplaysound">TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])</a></td>
-	<td>Display a target message.</td>
-</tr>
-<tr>
-	<td><a href="#targetsmessageold-key-color-playertable-playercount-text-icon-customtime-markers">TargetsMessageOld (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])</a></td>
-	<td>Display a target message of multiple players using a table.</td>
-</tr>
-<tr>
-	<td><a href="#targetsmessage-key-color-playertable-playercount-text-icon-customtime">TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime]]])</a></td>
-	<td>Display a target message of multiple players using a table.</td>
-</tr>
-<tr>
-	<td><a href="#targetmessage-key-color-player-text-icon">TargetMessage (key, color, player[, text[, icon]])</a></td>
-	<td>Display a target message of a single player.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Bars</th>
-</tr>
-<tr>
-	<td><a href="#bar-key-length-text-icon">Bar (key, length[, text[, icon]])</a></td>
-	<td>Display a bar.</td>
-</tr>
-<tr>
-	<td><a href="#cdbar-key-length-text-icon">CDBar (key, length[, text[, icon]])</a></td>
-	<td>Display a cooldown bar.</td>
-</tr>
-<tr>
-	<td><a href="#targetbar-key-length-player-text-icon">TargetBar (key, length, player[, text[, icon]])</a></td>
-	<td>Display a target bar.</td>
-</tr>
-<tr>
-	<td><a href="#castbar-key-length-text-icon">CastBar (key, length[, text[, icon]])</a></td>
-	<td>Display a cast bar.</td>
-</tr>
-<tr>
-	<td><a href="#nameplatebar-key-length-guid-text-icon">NameplateBar (key, length, guid[, text[, icon]])</a></td>
-	<td>Display a nameplate bar.</td>
-</tr>
-<tr>
-	<td><a href="#nameplatecdbar-key-length-guid-text-icon">NameplateCDBar (key, length, guid[, text[, icon]])</a></td>
-	<td>Display a nameplate cooldown bar.</td>
-</tr>
-<tr>
-	<td><a href="#pausenameplatebar-key-guid-text">PauseNameplateBar (key, guid[, text])</a></td>
-	<td>Pause a nameplate bar.</td>
-</tr>
-<tr>
-	<td><a href="#resumenameplatebar-key-guid-text">ResumeNameplateBar (key, guid[, text])</a></td>
-	<td>Resume a paused nameplate bar.</td>
-</tr>
-<tr>
-	<td><a href="#nameplatebartimeleft-text-guid">NameplateBarTimeLeft (text, guid)</a></td>
-	<td>Get the time left for a running nameplate bar.</td>
-</tr>
-<tr>
-	<td><a href="#stopnameplatebar-text-guid">StopNameplateBar (text, guid)</a></td>
-	<td>Stop a nameplate bar.</td>
-</tr>
-<tr>
-	<td><a href="#stopbar-text-player">StopBar (text[, player])</a></td>
-	<td>Stop a bar.</td>
-</tr>
-<tr>
-	<td><a href="#pausebar-key-text">PauseBar (key[, text])</a></td>
-	<td>Pause a bar.</td>
-</tr>
-<tr>
-	<td><a href="#resumebar-key-text">ResumeBar (key[, text])</a></td>
-	<td>Resume a paused bar.</td>
-</tr>
-<tr>
-	<td><a href="#bartimeleft-text">BarTimeLeft (text)</a></td>
-	<td>Get the time left for a running bar.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Icons</th>
-</tr>
-<tr>
-	<td><a href="#primaryicon-key-player">PrimaryIcon (key[, player])</a></td>
-	<td>Set the primary (skull by default) raid target icon.</td>
-</tr>
-<tr>
-	<td><a href="#secondaryicon-key-player">SecondaryIcon (key[, player])</a></td>
-	<td>Set the secondary (cross by default) raid target icon.</td>
-</tr>
-<tr>
-	<td><a href="#customicon-key-unit-icon">CustomIcon (key, unit[, icon])</a></td>
-	<td>Directly set any raid target icon on a unit based on a custom option key.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Chat</th>
-</tr>
-<tr>
-	<td><a href="#say-key-msg-directprint">Say (key, msg[, directPrint])</a></td>
-	<td>Send a message in SAY.</td>
-</tr>
-<tr>
-	<td><a href="#yell-key-msg-directprint">Yell (key, msg[, directPrint])</a></td>
-	<td>Send a message in YELL.</td>
-</tr>
-<tr>
-	<td><a href="#cancelsaycountdown-key">CancelSayCountdown (key)</a></td>
-	<td>Cancel a countdown using say messages.</td>
-</tr>
-<tr>
-	<td><a href="#cancelyellcountdown-key">CancelYellCountdown (key)</a></td>
-	<td>Cancel a countdown using yell messages.</td>
-</tr>
-<tr>
-	<td><a href="#saycountdown-key-seconds-textoricon-startat">SayCountdown (key, seconds[, textOrIcon[, startAt]])</a></td>
-	<td>Start a countdown using say messages.</td>
-</tr>
-<tr>
-	<td><a href="#yellcountdown-key-seconds-textoricon-startat">YellCountdown (key, seconds[, textOrIcon[, startAt]])</a></td>
-	<td>Start a countdown using yell messages.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-	<th colspan="2" align="left">Misc</th>
-</tr>
-<tr>
-	<td><a href="#simpletimer-func-delay">SimpleTimer (func, delay)</a></td>
-	<td>Trigger a function after a specific delay</td>
-</tr>
-<tr>
-	<td><a href="#flash-key-icon">Flash (key[, icon])</a></td>
-	<td>Flash the screen edges.</td>
-</tr>
-<tr>
-	<td><a href="#playsound-key-sound-voice-player">PlaySound (key, sound[, voice[, player]])</a></td>
-	<td>Play a sound.</td>
-</tr>
-<tr>
-	<td><a href="#playvictorysound-">PlayVictorySound ()</a></td>
-	<td>Request to play the victory sound.</td>
-</tr>
-<tr>
-	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
-	<td>Send an addon sync to other players.</td>
-</tr>
-<tr>
-	<td><a href="#abbreviatenumber-amount">AbbreviateNumber (amount)</a></td>
-	<td>Return a string as a formatted abbreviated number.</td>
-</tr>
-<tr>
-	<td><a href="#berserk-seconds-nomessages-customboss-customberserk-customfinalmessage-custombartext">Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])</a></td>
-	<td>Start a "berserk" bar and show an engage message.</td>
-</tr>
-</table>
-
-
-# Core module functionality
+##
 
 ### RegisterEnableMob (...)
 
 Register the module to enable on mob id.
 
-**Parameters:**
-
- - `...`: [number]  Any number of mob ids
-
----
-
 ### IsEnableMob (mobId)
 
 Check if a specific mob id would enable this module.
-
-**Parameters:**
-
- - `mobId`: [number]  A singular specific mob id
-
-**Returns:**
-
- -  true or nil
-
----
 
 ### GetOption (key)
 
 Check if a module option is enabled.
  This is a wrapper around the self.db.profile[key] table.
 
-**Parameters:**
-
- - `key`
-
-**Returns:**
-
- -  boolean or number, depending on option type
-
----
-
 ### IsEnabled ()
 
 Module enabled check.
  A module is either enabled or disabled.
-
-
-**Returns:**
-
- -  true or nil
-
----
 
 ### IsEngaged ()
 
 Module engaged check.
  A module is either engaged in combat or not.
 
-
-**Returns:**
-
- -  true or nil
-
----
-
 ### GetStage ()
 
 Check what stage of the encounter the module is set to.
-
-
-**Returns:**
-
- -  number
-
----
 
 ### SetStage (stage)
 
 Set a module to a specific stage of the encounter
 
-**Parameters:**
-
- - `stage`: [number]  the stage to set the module to
-
----
-
-# Enable triggers
-
 ### SetEncounterID (encounterId)
 
-Set the encounter id for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL)
+Set the encounter id for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL)
  If this is set, no engage or wipe checking is required. The module will use this id and all engage/wipe checking will be handled automatically.
-
-**Parameters:**
-
- - `encounterId`: [number]  The encounter id
-
----
 
 ### GetEncounterID ()
 
-Get the encounter id used for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END &amp; BOSS_KILL)
-
-
-**Returns:**
-
- -  number
-
----
+Get the encounter id used for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL)
 
 ### GetJournalID ()
 
 Get the journal id used for this module.  (As used by the dungeon journal)
-
-
-**Returns:**
-
- -  number
-
----
 
 ### SetRespawnTime (seconds)
 
 Set the time in seconds before the boss respawns after a wipe.
  Used by the `Respawn` plugin to show a bar for the respawn time.
 
-**Parameters:**
-
- - `seconds`: [number]  The respawn time
-
----
-
 ### GetRespawnTime ()
 
 Get the time in seconds before the boss respawns after a wipe.
-
-
-**Returns:**
-
- -  number
-
----
 
 ### worldBoss
 
 The NPC/mob id of the world boss.
  Used to specify that a module is for a world boss, not an instance boss.
 
-
----
-
 ### otherMenu
 
 The map id the boss should be listed under in the configuration menu, generally used for world bosses.
 
-
----
-
 ### SetAllowWin (bool)
 
-Allow a module to activate the &quot;win&quot; functionality of BigWigs.
- When a boss is defeated, this boolean will allow a module to &quot;win&quot; even if it doesn&apos;t have a valid journal ID.
+Allow a module to activate the "win" functionality of BigWigs.
+ When a boss is defeated, this boolean will allow a module to "win" even if it doesn't have a valid journal ID.
 
-**Parameters:**
-
- - `bool`
-
----
-
-# Localization
+##
 
 ### GetLocale ()
 
 Get the current localization strings.
 
-
-**Returns:**
-
- -  keyed table of localized strings
-
----
-
 ### AddMarkerOption (state, markType, icon, id, ...)
 
 Create a custom marking option
 
-**Parameters:**
-
- - `state`: [bool]  Boolean value to represent default state
- - `markType`: [string]  The type of string to return (player, npc)
- - `icon`: [number]  An icon id to be used for the option texture
- - `id`: [number]  The spell id or journal id to be translated into a name for the returned string
- - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
-
-**Returns:**
-
- -  an option string to be used in conjuction with :GetOption
-
----
-
-# Combat log functions
+##
 
 ### Emote (func, ...)
 
 [DEPRECATED] Register a callback for CHAT_MSG_RAID_BOSS_EMOTE that matches text.
 
-**Parameters:**
-
- - `func`:  callback function, passed (module, message, sender, language, channel, target, [standard CHAT_MSG args]...)
- - `...`:  any number of strings to match
-
----
-
 ### BossYell (func, ...)
 
 [DEPRECATED] Register a callback for CHAT_MSG_MONSTER_YELL that matches text.
-
-**Parameters:**
-
- - `func`:  callback function, passed (module, message, sender, language, channel, target, [standard CHAT_MSG args]...)
- - `...`:  any number of strings to match
-
----
 
 ### Log (event, func, ...)
 
 Register a callback for COMBAT_LOG_EVENT.
 
-**Parameters:**
-
- - `event`: [string]  COMBAT_LOG_EVENT to fire for e.g. SPELL_CAST_START
- - `func`:  callback function, passed a keyed table (sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, spellId, spellName, extraSpellId, extraSpellName, amount)
- - `...`: [number]  any number of spell ids
-
----
-
 ### RemoveLog (event, ...)
 
 Remove a callback for COMBAT_LOG_EVENT.
-
-**Parameters:**
-
- - `event`: [string]  COMBAT_LOG_EVENT to register for
- - `...`: [number]  any number of spell ids
-
----
 
 ### Death (func, ...)
 
 Register a callback for UNIT_DIED.
 
-**Parameters:**
-
- - `func`:  callback function, passed a keyed table (mobId, destGUID, destName, destFlags, destRaidFlags)
- - `...`: [number]  any number of mob ids
-
----
-
-# Unit-specific event update management
+##
 
 ### RegisterUnitEvent (event, func, ...)
 
 Register a callback for a UNIT_* event for the specified units.
 
-**Parameters:**
-
- - `event`: [string]  the event to register for
- - `func`:  callback function, passed (unit, eventargs...)
- - `...`: [string]  Any number of unit tokens
-
----
-
 ### UnregisterUnitEvent (event, ...)
 
 Unregister a callback for unit bound events.
 
-**Parameters:**
-
- - `event`: [string]  the event register for
- - `...`: [string]  Any number of unit tokens
-
----
-
-# Widget-specific event update management
+##
 
 ### RegisterWidgetEvent (id, func)
 
 Register a callback for a widget event for the specified widget id.
 
-**Parameters:**
-
- - `id`: [number]  the id of the widget to listen to
- - `func`:  callback function, passed (widgetId, widgetValue, widgetInfoTable)
-
----
-
 ### UnregisterWidgetEvent (id)
 
 Unregister a callback for widget events.
 
-**Parameters:**
-
- - `id`: [number]  the widget id to stop listening to
-
----
-
-# Engage/wipe checking and unit scanning
+##
 
 ### UnitTokenFromGUID (guid)
 
 Fetches a unit id by scanning available targets.
-
-**Parameters:**
-
- - `guid`: [string]  The GUID of the unit to find
-
-**Returns:**
-
- -  unit id if found, nil otherwise
-
----
 
 ### GetUnitIdByGUID (id)
 
@@ -992,31 +131,9 @@ Fetches a unit id by scanning available targets.
  Scans through available targets such as bosses, nameplates and player targets
  in an attempt to find a valid unit id to return.
 
-**Parameters:**
-
- - `id`:  GUID or mob/npc id
-
-**Returns:**
-
- -  unit id if found, nil otherwise
-
----
-
 ### GetBossId (id)
 
 Fetches a unit id by scanning boss units 1 to 5 only.
-
-**Parameters:**
-
- - `id`:  Either the GUID or the mob/npc id of the boss unit to find
-
-**Returns:**
-
- -  unit id if found, nil otherwise
-
- -  guid if found, nil otherwise
-
----
 
 ### GetUnitTarget (func, tankCheckExpiry, guid)
 
@@ -1024,30 +141,13 @@ Register a callback to get the first non-tank target of a mob.
  Looks for the unit as defined by the GUID and then returns the target of that unit.
  If the target is a tank, it will keep looking until the designated time has elapsed.
 
-**Parameters:**
-
- - `func`:  callback function, passed (module, playerName, playerGUID)
- - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
- - `guid`: [string]  GUID of the mob to get the target of
-
----
-
 ### CheckForEngage ()
 
 Start a repeating timer checking if your group is in combat with a boss.
 
-
----
-
 ### CheckForWipe ([first])
 
 Start a repeating timer checking if your group has left combat with a boss.
-
-**Parameters:**
-
- - `first`: [string]  The event name when used as a callback (_optional_)
-
----
 
 ### GetBossTarget (func, tankCheckExpiry, guid)
 
@@ -1055,1279 +155,429 @@ Register a callback to get the first non-tank target of a boss (boss1 - boss5).
  Looks for the boss as defined by the GUID and then returns the target of that boss.
  If the target is a tank, it will keep looking until the designated time has elapsed.
 
-**Parameters:**
-
- - `func`:  callback function, passed (module, playerName, playerGUID)
- - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
- - `guid`: [string]  GUID of the mob to get the target of
-
----
-
 ### GetNextBossTarget (func, guid[, timeToWait])
 
 Register a callback to get the next target a boss swaps to (boss1 - boss5).
  Looks for the boss as defined by the GUID and then returns the next target selected by that boss.
- Unlike the :GetBossTarget functionality, :GetNextBossTarget doesn&apos;t care what the target is, it will just fire the callback with whatever unit the boss targets next
-
-**Parameters:**
-
- - `func`:  callback function, passed (module, playerName, playerGUID)
- - `guid`: [string]  GUID of the mob to get the target of
- - `timeToWait`: [number]  seconds to wait for the boss to change target until giving up, if nil the default time of 0.3s is used (_optional_)
-
----
+ Unlike the :GetBossTarget functionality, :GetNextBossTarget doesn't care what the target is, it will just fire the callback with whatever unit the boss targets next
 
 ### RegisterTargetEvents (func)
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
  UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED, FORBIDDEN_NAME_PLATE_UNIT_ADDED.
 
-**Parameters:**
-
- - `func`:  callback function, passed (event, unit)
-
----
-
 ### UnregisterTargetEvents ()
 
 Unregister the events registered by `RegisterTargetEvents`.
 
-
----
-
-# Misc utility functions
+##
 
 ### Difficulty ()
 
 Get the current instance difficulty.
 
-
-**Returns:**
-
- -  difficulty id
-
----
-
 ### LFR ()
 
 Check if in a Looking for Raid instance.
-
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Normal ()
 
 Check if in a Normal difficulty instance.
 
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Easy ()
 
 Check if in a Looking for Raid or Normal difficulty instance.
-
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Heroic ()
 
 Check if in a Heroic difficulty instance.
 
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Mythic ()
 
 Check if in a Mythic or Mythic+ difficulty instance.
-
-
-**Returns:**
-
- -  boolean
-
----
 
 ### MythicPlus ()
 
 Check if in a Mythic+ difficulty instance.
 
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Retail ()
 
 Check if on a retail server.
-
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Classic ()
 
 Check if on a classic server.
 
-
-**Returns:**
-
- -  number 2 = classic era, 5 = classic, nil if retail
-
----
-
 ### MobId (guid)
 
 Get the mob/npc id from a GUID.
-
-**Parameters:**
-
- - `guid`: [string]  GUID of a mob/npc
-
-**Returns:**
-
- -  mob/npc id
-
----
 
 ### SpellName (spellIdOrSectionId)
 
 Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
 
-**Parameters:**
-
- - `spellIdOrSectionId`: [number]  The spell id or the journal-based section id (as a negative number)
-
-**Returns:**
-
- -  spell name
-
----
-
 ### BossName (journalEncounterId)
 
 Get a localized boss name from a journal-based encounter id.  (EJ_GetEncounterInfo)
-
-**Parameters:**
-
- - `journalEncounterId`: [number]  The journal-based encounter id
-
-**Returns:**
-
- -  localized boss name
-
----
 
 ### Me (guid)
 
 Check if a GUID is you.
 
-**Parameters:**
-
- - `guid`: [string]  player GUID
-
-**Returns:**
-
- -  boolean
-
----
-
 ### UnitName (unit)
 
 Get the full name of a unit.
-
-**Parameters:**
-
- - `unit`: [string]  unit token or name
-
-**Returns:**
-
- -  name name with the server appended if appropriate
-
----
 
 ### UnitGUID (unit)
 
 Get the Globally Unique Identifier of a unit.
 
-**Parameters:**
-
- - `unit`: [string]  unit token or name
-
-**Returns:**
-
- -  guid guid of the unit
-
----
-
 ### GetHealth (unit)
 
 Get the health percentage of a unit.
-
-**Parameters:**
-
- - `unit`: [string]  unit token or name
-
-**Returns:**
-
- -  hp health of the unit as a percentage between 0 and 100
-
----
 
 ### UnitBuff (unit, spell)
 
 Get the buff info of a unit.
 
-**Parameters:**
-
- - `unit`: [string]  unit token or name
- - `spell`: [number]  the spell ID of the buff to scan for
-
-**Returns:**
-
- -  args
-
----
-
 ### UnitDebuff (unit, spell)
 
 Get the debuff info of a unit.
 
-**Parameters:**
-
- - `unit`: [string]  unit token or name
- - `spell`: [number]  the spell ID of the debuff to scan for
-
-**Returns:**
-
- -  args
-
----
-
 ### Solo ()
 
-Check if you&apos;re the only person inside an instance, despite being in a group or not.
-
-
-**Returns:**
-
- -  boolean
-
----
+Check if you're the only person inside an instance, despite being in a group or not.
 
 ### GetGossipOptions ()
 
 Request the gossip options of the selected NPC
 
-
-**Returns:**
-
- -  table A table result of all text strings in the form of { result1, result2, result3 }
-
----
-
 ### GetGossipID (id)
 
 Request the gossip options of a specific gossip ID
-
-**Parameters:**
-
- - `id`
-
-**Returns:**
-
- -  table A table result for the specific gossip ID, or nil if not found
-
----
 
 ### SelectGossipID (id[, skipConfirmDialogBox])
 
 Select a specific NPC gossip entry by ID
 
-**Parameters:**
-
- - `id`: [number]  The ID of the specific gossip option to be selected
- - `skipConfirmDialogBox`: [bool]  If the pop up confirmation dialog box should be skipped (_optional_)
-
----
-
-# Group checking
+##
 
 ### IterateGroup ([noInstanceFilter])
 
 Iterate over your group.
- Automatically uses &quot;party&quot; or &quot;raid&quot; tokens depending on your group type.
+ Automatically uses "party" or "raid" tokens depending on your group type.
 
-**Parameters:**
-
- - `noInstanceFilter`: [bool]  If true then all group units are returned even if they are not in your instance (_optional_)
-
-**Returns:**
-
- -  iterator
-
----
-
-# Role checking
+##
 
 ### UpdateRolePositions ([channel="channel"])
 
 Ask LibSpecialization to update the role positions of everyone in your group.
 
-**Parameters:**
-
- - `channel`: [string]  the specific addon comm channel to use, empty for automatic (recommended). (*default*: "channel")
-
----
-
 ### Melee ([playerName="playerName"])
 
 Check if your talent tree role is MELEE.
-
-**Parameters:**
-
- - `playerName`: [string]  check if another player is MELEE. (*default*: "playerName")
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Ranged ([playerName="playerName"])
 
 Check if your talent tree role is RANGED.
 
-**Parameters:**
-
- - `playerName`: [string]  check if another player is RANGED. (*default*: "playerName")
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Tank ([unit="player"])
 
 Check if your talent tree role is TANK.
-
-**Parameters:**
-
- - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames. (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Tanking (targetUnit[, sourceUnit="player"])
 
 Check if you are tanking a specific NPC unit.
 
-**Parameters:**
-
- - `targetUnit`: [string]  the unit token of the NPC you wish to check
- - `sourceUnit`: [string]  If a player unit is specified, this unit will be checked to see if they are tanking, otherwise use nil to check yourself (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
-
 ### TopThreat (targetUnit[, sourceUnit="player"])
 
 Check if you have the highest threat on a specific NPC unit.
-
-**Parameters:**
-
- - `targetUnit`: [string]  the unit token of the NPC you wish to check
- - `sourceUnit`: [string]  the specific unit you want to check the threat level of, otherwise use nil to check yourself (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Healer ([unit="player"])
 
 Check if your talent tree role is HEALER.
 
-**Parameters:**
-
- - `unit`: [string]  check if the chosen role of another unit is set to HEALER. (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Damager ([unit="player"])
 
 Check if your talent tree role is DAMAGER.
-
-**Parameters:**
-
- - `unit`: [string]  check if the chosen role of another unit is set to DAMAGER. (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
 
 ### Dispeller (dispelType[, isOffensive[, key]])
 
 Check if you can dispel.
 
-**Parameters:**
-
- - `dispelType`: [string]  dispel type (magic, disease, poison, curse, movement)
- - `isOffensive`: [bool]  true if dispelling a buff from an enemy (magic), nil if dispelling a friendly (_optional_)
- - `key`:  module option key to check (_optional_)
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Interrupter ([guid])
 
 Check if you can interrupt.
-
-**Parameters:**
-
- - `guid`: [string]  if not nil, will only return true if the GUID matches your target or focus. (_optional_)
-
-**Returns:**
-
- -  boolean, if the unit can interrupt
-
- -  boolean, if the interrupt is off cooldown and ready to use
-
----
 
 ### Hostile (flags)
 
 Check if the unit is hostile.
 
-**Parameters:**
-
- - `flags`: [string]  unit bit flags
-
-**Returns:**
-
- -  boolean if the unit is hostile
-
----
-
 ### Friendly (flags)
 
 Check if the unit is friendly.
-
-**Parameters:**
-
- - `flags`: [string]  unit bit flags
-
-**Returns:**
-
- -  boolean if the unit is friendly
-
----
 
 ### Player (flags)
 
 Check if the unit is a player.
 
-**Parameters:**
-
- - `flags`: [string]  unit bit flags
-
-**Returns:**
-
- -  boolean if the unit is a player
-
----
-
-# Option flag check
+##
 
 ### CheckOption (key, flag)
 
 Check if an option has a flag set.
 
-**Parameters:**
-
- - `key`:  the option key
- - `flag`: [string]  the option flag
-
-**Returns:**
-
- -  boolean
-
----
-
-# AltPower
+##
 
 ### OpenAltPower (key, title[, sorting[, sync]])
 
-Open the &quot;Alternate Power&quot; display.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `title`:  the title of the window, either a spell id or string
- - `sorting`: [string]  &quot;ZA&quot; for descending sort, &quot;AZ&quot; or nil for ascending sort (_optional_)
- - `sync`: [bool]  if true, queries values from other players (for use if phasing prevents reliable updates) (_optional_)
-
----
+Open the "Alternate Power" display.
 
 ### CloseAltPower ([key])
 
-Close the &quot;Alternate Power&quot; display.
+Close the "Alternate Power" display.
 
-**Parameters:**
-
- - `key`:  the option key to check (&quot;altpower&quot; if nil) (_optional_)
-
----
-
-# InfoBox
+##
 
 ### SetInfo (key, line, text)
 
-Update a specific line on the &quot;Info Box&quot; display.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `line`: [number]  the line to update
- - `text`: [string]  the new text to show
-
----
+Update a specific line on the "Info Box" display.
 
 ### SetInfoByTable (key, tbl, reverseOrder)
 
-Set the &quot;Info Box&quot; display to show a list of players and their assigned values in ascending order.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `tbl`: [table]  a table in the format of {player = number}
- - `reverseOrder`: [bool]  Set as true to sort in reverse (0 before 1)
-
----
+Set the "Info Box" display to show a list of players and their assigned values in ascending order.
 
 ### SetInfoBarsByTable (key, tbl, reverseOrder)
 
-Set the &quot;Info Box&quot; display to show a list of players and their assigned values in ascending order with bars counting down a specified duration.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `tbl`: [table]  a table in the format of {player = {amount, barDuration, startAt}}
- - `reverseOrder`: [bool]  Set as true to sort in reverse (0 before 1, then by lowest time to expire)
-
----
+Set the "Info Box" display to show a list of players and their assigned values in ascending order with bars counting down a specified duration.
 
 ### SetInfoTitle (key, title)
 
-Update the title of an already open &quot;Info Box&quot;.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `title`: [string]  the title of the window
-
----
+Update the title of an already open "Info Box".
 
 ### SetInfoBar (key, line, percentage[, r[, g[, b[, a]]]])
 
-Show a background bar in an already open &quot;Info Box&quot;.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `line`: [number]  the line to update, 1-10
- - `percentage`: [number]  width of the bar between 0 and 1
- - `r`: [number]  red part of rgb, 0-1 (_optional_)
- - `g`: [number]  green part of rgb, 0-1 (_optional_)
- - `b`: [number]  blue part of rgb, 0-1 (_optional_)
- - `a`: [number]  alpha, 0-1 (_optional_)
-
----
+Show a background bar in an already open "Info Box".
 
 ### OpenInfo (key, title[, TEMP])
 
-Open the &quot;Info Box&quot; display.
-
-**Parameters:**
-
- - `key`:  the option key to check
- - `title`: [string]  the title of the window
- - `TEMP`: [bool]  (_optional_)
-
----
+Open the "Info Box" display.
 
 ### CloseInfo (key)
 
-Close the &quot;Info Box&quot; display.
+Close the "Info Box" display.
 
-**Parameters:**
-
- - `key`:  the option key to check
-
----
-
-# Proximity
+##
 
 ### OpenProximity (key, range[, player[, isReverse]])
 
 Open the proximity display.
 
-**Parameters:**
-
- - `key`:  the option key to check
- - `range`: [number]  the distance to check
- - `player`:  the player name for a target proximity or a table containing multiple players (_optional_)
- - `isReverse`: [bool]  if true, reverse the logic to warn if not within range (_optional_)
-
----
-
 ### CloseProximity ([key])
 
 Close the proximity display.
 
-**Parameters:**
-
- - `key`:  the option key to check (&quot;proximity&quot; if nil) (_optional_)
-
----
-
-# Nameplates
+##
 
 ### ShowPlates ()
 
 Toggle showing hostile nameplates to the enabled state.
 
-
----
-
 ### HidePlates ()
 
 Toggle showing hostile nameplates to the disabled state.
-
-
----
 
 ### AddPlateIcon (spellId, guid[, duration[, desaturate]])
 
 Add icon to hostile nameplate.
 
-**Parameters:**
-
- - `spellId`: [number]  the associated spell id
- - `guid`: [string]  the hostile unit guid
- - `duration`: [number]  the duration of the aura (_optional_)
- - `desaturate`: [bool]  true if the texture should be desaturated (_optional_)
-
----
-
 ### RemovePlateIcon (spellId, guid)
 
 Remove icon from hostile nameplate.
 
-**Parameters:**
-
- - `spellId`: [number]  the associated spell id, passing nil removes all icons
- - `guid`: [string]  the hostile unit guid
-
----
-
-# Messages
+##
 
 ### CancelDelayedMessage (text)
 
 Cancel a delayed message.
 
-**Parameters:**
-
- - `text`: [string]  the text of the message to cancel
-
----
-
 ### DelayedMessage (key, delay, color[, text[, icon[, sound]]])
 
 Schedule a delayed message.
  The messages are keyed by their text, so scheduling the same message will
- overwrite the previous message&apos;s delay.
-
-**Parameters:**
-
- - `key`:  the option key
- - `delay`: [number]  the delay in seconds
- - `color`: [string]  the message color category
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
- - `sound`: [string]  the message sound (_optional_)
-
----
+ overwrite the previous message's delay.
 
 ### MessageOld (key, color[, sound[, text[, icon]]])
 
 Display a colored message.  [DEPRECATED]
 
-**Parameters:**
-
- - `key`:  the option key
- - `color`: [string]  the message color category
- - `sound`: [string]  the message sound (_optional_)
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
-
----
-
 ### PersonalMessage (key[, localeString[, text[, icon]]])
 
 Display a personal message in blue.
-
-**Parameters:**
-
- - `key`:  the option key
- - `localeString`:  if nil then the &quot;%s on YOU&quot; string will be used, if false then the text field will be printed directly, otherwise the common locale will be referenced via CL[localeString] (_optional_)
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
-
----
 
 ### NewTargetList ()
 
 Get a table that colors player names based on class.
 
-
-**Returns:**
-
- -  an empty table
-
----
-
 ### ColorName (player[, overwrite])
 
 Color a player name based on class.
-
-**Parameters:**
-
- - `player`:  The player name, or a table containing a list of names
- - `overwrite`: [bool]  Ignore whatever the &quot;class color message&quot; feature is set to (_optional_)
-
-**Returns:**
-
- -  colored player name, or table containing colored names
-
----
 
 ### StackMessageOld (key, player, stack, color[, sound[, text[, icon]]])
 
 Display a buff/debuff stack warning message.  [DEPRECATED]
 
-**Parameters:**
-
- - `key`:  the option key
- - `player`: [string]  the player to display
- - `stack`: [number]  the stack count
- - `color`: [string]  the message color category
- - `sound`: [string]  the message sound (_optional_)
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
-
----
-
 ### StackMessage (key, color, player, stack, noEmphUntil[, text[, icon]])
 
 Display a buff/debuff stack warning message.
-
-**Parameters:**
-
- - `key`:  the option key
- - `color`: [string]  the message color category
- - `player`: [string]  the player to display
- - `stack`: [number]  the stack count
- - `noEmphUntil`: [number]  prevent the emphasize function taking effect until this amount of stacks has been reached
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
-
----
 
 ### TargetMessageOld (key, player, color[, sound[, text[, icon[, alwaysPlaySound]]]])
 
 Display a target message.  [DEPRECATED]
 
-**Parameters:**
-
- - `key`:  the option key
- - `player`: [string]  the player to display
- - `color`: [string]  the message color category
- - `sound`: [string]  the message sound (_optional_)
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name) (_optional_)
- - `alwaysPlaySound`: [bool]  if true, play the sound even if player is not you (_optional_)
-
----
-
 ### TargetsMessageOld (key, color, playerTable, playerCount[, text[, icon[, customTime[, markers]]]])
 
 Display a target message of multiple players using a table.  [DEPRECATED]
-
-**Parameters:**
-
- - `key`:  the option key
- - `color`: [string]  the message color category
- - `playerTable`:  a table containing the list of players
- - `playerCount`: [number]  the max amount of players you expect to be included, message will instantly print when this max is reached
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
- - `customTime`: [number]  how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil) (_optional_)
- - `markers`:  a table containing the markers that should be attached next to the player names e.g. {1, 2, 3} (_optional_)
-
----
 
 ### TargetsMessage (key, color, playerTable, playerCount[, text[, icon[, customTime]]])
 
 Display a target message of multiple players using a table.
 
-**Parameters:**
-
- - `key`:  the option key
- - `color`: [string]  the message color category
- - `playerTable`:  a table containing the list of players
- - `playerCount`: [number]  the max amount of players you expect to be included, message will instantly print when this max is reached
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
- - `customTime`: [number]  how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil) (_optional_)
-
----
-
 ### TargetMessage (key, color, player[, text[, icon]])
 
 Display a target message of a single player.
 
-**Parameters:**
-
- - `key`:  the option key
- - `color`: [string]  the message color category
- - `player`: [string]  the player name
- - `text`:  the message text (if nil, key is used) (_optional_)
- - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
-
----
-
-# Bars
+##
 
 ### Bar (key, length[, text[, icon]])
 
 Display a bar.
 
-**Parameters:**
-
- - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {remaining duration, max duration}
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
-
 ### CDBar (key, length[, text[, icon]])
 
 Display a cooldown bar.
- Indicates an unreliable duration by prefixing the time with &quot;~&quot;
-
-**Parameters:**
-
- - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
+ Indicates an unreliable duration by prefixing the time with "~"
 
 ### TargetBar (key, length, player[, text[, icon]])
 
 Display a target bar.
 
-**Parameters:**
-
- - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
- - `player`: [string]  the player name to show on the bar
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
-
 ### CastBar (key, length[, text[, icon]])
 
 Display a cast bar.
-
-**Parameters:**
-
- - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
 
 ### NameplateBar (key, length, guid[, text[, icon]])
 
 Display a nameplate bar.
 
-**Parameters:**
-
- - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
- - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
-
 ### NameplateCDBar (key, length, guid[, text[, icon]])
 
 Display a nameplate cooldown bar.
- Indicates an unreliable duration by prefixing the time with &quot;~&quot;
-
-**Parameters:**
-
- - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
- - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
+ Indicates an unreliable duration by prefixing the time with "~"
 
 ### PauseNameplateBar (key, guid[, text])
 
 Pause a nameplate bar.
 
-**Parameters:**
-
- - `key`:  the option key
- - `guid`:  nameplate unit&apos;s guid
- - `text`:  the bar text (_optional_)
-
----
-
 ### ResumeNameplateBar (key, guid[, text])
 
 Resume a paused nameplate bar.
-
-**Parameters:**
-
- - `key`:  the option key
- - `guid`:  nameplate unit&apos;s guid
- - `text`:  the bar text (_optional_)
-
----
 
 ### NameplateBarTimeLeft (text, guid)
 
 Get the time left for a running nameplate bar.
 
-**Parameters:**
-
- - `text`:  the bar text
- - `guid`:  nameplate unit&apos;s guid
-
-**Returns:**
-
- -  the remaining duration in seconds or 0
-
----
-
 ### StopNameplateBar (text, guid)
 
 Stop a nameplate bar.
-
-**Parameters:**
-
- - `text`:  the bar text, or a spellId which is converted into the spell name and used
- - `guid`: [string]  nameplate unit&apos;s guid
-
----
 
 ### StopBar (text[, player])
 
 Stop a bar.
 
-**Parameters:**
-
- - `text`:  the bar text, or a spellId which is converted into the spell name and used
- - `player`: [string]  the player name if stopping a target bar (_optional_)
-
----
-
 ### PauseBar (key[, text])
 
 Pause a bar.
-
-**Parameters:**
-
- - `key`:  the option key
- - `text`:  the bar text (_optional_)
-
----
 
 ### ResumeBar (key[, text])
 
 Resume a paused bar.
 
-**Parameters:**
-
- - `key`:  the option key
- - `text`:  the bar text (_optional_)
-
----
-
 ### BarTimeLeft (text)
 
 Get the time left for a running bar.
 
-**Parameters:**
-
- - `text`:  the bar text
-
-**Returns:**
-
- -  the remaining duration in seconds or 0
-
----
-
-# Icons
+##
 
 ### PrimaryIcon (key[, player])
 
 Set the primary (skull by default) raid target icon.  No icon will be set if the player already has one on them.
 
-**Parameters:**
-
- - `key`:  the option key
- - `player`: [string]  the player to mark (if nil, the icon is removed) (_optional_)
-
----
-
 ### SecondaryIcon (key[, player])
 
 Set the secondary (cross by default) raid target icon.  No icon will be set if the player already has one on them.
-
-**Parameters:**
-
- - `key`:  the option key
- - `player`: [string]  the player to mark (if nil, the icon is removed) (_optional_)
-
----
 
 ### CustomIcon (key, unit[, icon])
 
 Directly set any raid target icon on a unit based on a custom option key.
 
-**Parameters:**
-
- - `key`:  the option key
- - `unit`: [string]  the unit (player/npc) to mark
- - `icon`: [number]  the icon to mark the player with, numbering from 1-8 (if nil, the icon is removed) (_optional_)
-
----
-
-# Chat
+##
 
 ### Say (key, msg[, directPrint])
 
 Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
 
-**Parameters:**
-
- - `key`:  the option key
- - `msg`:  the message to say (if nil, key is used)
- - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
-
----
-
 ### Yell (key, msg[, directPrint])
 
 Send a message in YELL.  Generally used for abilities where you need to group up.
-
-**Parameters:**
-
- - `key`:  the option key
- - `msg`:  the message to yell (if nil, key is used)
- - `directPrint`: [bool]  if true, skip formatting the message and print the string directly to chat. (_optional_)
-
----
 
 ### CancelSayCountdown (key)
 
 Cancel a countdown using say messages.
 
-**Parameters:**
-
- - `key`:  the option key
-
----
-
 ### CancelYellCountdown (key)
 
 Cancel a countdown using yell messages.
-
-**Parameters:**
-
- - `key`:  the option key
-
----
 
 ### SayCountdown (key, seconds[, textOrIcon[, startAt]])
 
 Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
 
-**Parameters:**
-
- - `key`:  the option key
- - `seconds`: [number]  the amount of time in seconds until the countdown expires
- - `textOrIcon`:  Attach additional text to the countdown if passed a text string, attach a raid icon if passed a number [1-8] (_optional_)
- - `startAt`: [number]  When to start sending messages in say, default value is at 3 seconds remaining (_optional_)
-
----
-
 ### YellCountdown (key, seconds[, textOrIcon[, startAt]])
 
 Start a countdown using yell messages.  Generally used for abilities where you need to group up.
 
-**Parameters:**
-
- - `key`:  the option key
- - `seconds`: [number]  the amount of time in seconds until the countdown expires
- - `textOrIcon`:  Attach additional text to the countdown if passed a text string, attach a raid icon if passed a number [1-8] (_optional_)
- - `startAt`: [number]  When to start sending messages in yell, default value is at 3 seconds remaining (_optional_)
-
----
-
-# Misc
+##
 
 ### SimpleTimer (func, delay)
 
 Trigger a function after a specific delay
 
-**Parameters:**
-
- - `func`:  callback function to trigger after the delay
- - `delay`: [number]  how long to wait until triggering the function
-
----
-
 ### Flash (key[, icon])
 
 Flash the screen edges.
-
-**Parameters:**
-
- - `key`:  the option key
- - `icon`:  the icon to pulse if PULSE is set (if nil, key is used) (_optional_)
-
----
 
 ### PlaySound (key, sound[, voice[, player]])
 
 Play a sound.
 
-**Parameters:**
-
- - `key`:  the option key
- - `sound`: [string]  the sound to play
- - `voice`: [string]  command to play when using a voice pack (_optional_)
- - `player`:  either a string or a table of players to prevent playing a sound if ME_ONLY is enabled (_optional_)
-
----
-
 ### PlayVictorySound ()
 
 Request to play the victory sound.
 
+### SetPrivateAuraSound (key[, spellId[, sound]])
 
----
+Register a sound to be played when a Private Aura is applied to you.
 
 ### Sync (msg[, extra])
 
 Send an addon sync to other players.
 
-**Parameters:**
-
- - `msg`:  the sync message/prefix
- - `extra`:  other optional value you want to send (_optional_)
-
-**Usage:**
-
-```lua
-self:Sync("abilityPrefix", data)
-
-```
-
-```lua
-self:Sync("ability")
-
-```
-
----
-
 ### AbbreviateNumber (amount)
 
 Return a string as a formatted abbreviated number.
 
-**Parameters:**
-
- - `amount`: [number]  the number you wish to abbreviate
-
-**Returns:**
-
- -  string the formatted string e.g. 10M or 10K
-
----
-
 ### Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])
 
-Start a &quot;berserk&quot; bar and show an engage message.
-
-**Parameters:**
-
- - `seconds`: [number]  the time before the boss enrages/berserks
- - `noMessages`:  if any value, don&apos;t display an engage message. If set to 0, don&apos;t display any messages (_optional_)
- - `customBoss`: [string]  set a custom boss name (_optional_)
- - `customBerserk`: [string]  set a custom berserk name (and icon if a spell id), defaults to &quot;Berserk&quot; (_optional_)
- - `customFinalMessage`: [string]  set a custom message to display when the berserk timer finishes (_optional_)
- - `customBarText`: [string]  set a custom text to display on the Berserk bar (_optional_)
-
----
+Start a "berserk" bar and show an engage message.
 
