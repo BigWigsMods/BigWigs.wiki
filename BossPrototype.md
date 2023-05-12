@@ -521,6 +521,10 @@ Set the secondary (cross by default) raid target icon.  No icon will be set if t
 
 Directly set any raid target icon on a unit based on a custom option key.
 
+### GetIcon (flags)
+
+Get the raid target icon currently set on a unit based on its combat log flags.
+
 ##
 
 ### Say (key, msg[, directPrint])
