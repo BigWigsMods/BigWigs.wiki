@@ -475,18 +475,6 @@ Display a nameplate bar.
 Display a nameplate cooldown bar.
  Indicates an unreliable duration by prefixing the time with "~"
 
-### PauseNameplateBar (key, guid[, text])
-
-Pause a nameplate bar.
-
-### ResumeNameplateBar (key, guid[, text])
-
-Resume a paused nameplate bar.
-
-### NameplateBarTimeLeft (text, guid)
-
-Get the time left for a running nameplate bar.
-
 ### StopNameplateBar (text, guid)
 
 Stop a nameplate bar.
