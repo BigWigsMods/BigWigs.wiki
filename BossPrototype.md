@@ -35,6 +35,10 @@ Set a module to a specific stage of the encounter
 
 Create a log entry in the Transcriptor addon if it is running
 
+### Error (message)
+
+Show an error after the encounter has ended
+
 ### SetEncounterID (encounterId)
 
 Set the encounter id for this module.  (As used by events ENCOUNTER_START, ENCOUNTER_END & BOSS_KILL)
