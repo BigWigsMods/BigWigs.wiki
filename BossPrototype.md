@@ -256,6 +256,12 @@ Get the debuff info of a unit.
 
 Check if you're the only person inside an instance, despite being in a group or not.
 
+### RegisterWhisperEmoteComms (func)
+
+Register a wrapper around the CHAT_MSG_ADDON event that listens to Transcriptor comms sent by the core on every RAID_BOSS_WHISPER.
+
+##
+
 ### GetGossipOptions ()
 
 Request the gossip options of the selected NPC
