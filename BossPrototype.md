@@ -529,11 +529,11 @@ Get the raid target icon currently set on a unit based on its combat log flags.
 
 ##
 
-### Say (key, msg[, directPrint])
+### Say (key, msg[, directPrint[, englishText]])
 
 Send a message in SAY.  Generally used for abilities where you need to spread out or run away.
 
-### Yell (key, msg[, directPrint])
+### Yell (key, msg[, directPrint[, englishText]])
 
 Send a message in YELL.  Generally used for abilities where you need to group up.
 
@@ -545,11 +545,11 @@ Cancel a countdown using say messages.
 
 Cancel a countdown using yell messages.
 
-### SayCountdown (key, seconds[, textOrIcon[, startAt]])
+### SayCountdown (key, seconds[, textOrIcon[, startAt[, englishText]]])
 
 Start a countdown using say messages.  Generally used for abilities where you need to spread out or run away.
 
-### YellCountdown (key, seconds[, textOrIcon[, startAt]])
+### YellCountdown (key, seconds[, textOrIcon[, startAt[, englishText]]])
 
 Start a countdown using yell messages.  Generally used for abilities where you need to group up.
 
