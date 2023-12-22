@@ -119,7 +119,7 @@ Unregister a callback for unit bound events.
 
 ##
 
-### RegisterWidgetEvent (id, func)
+### RegisterWidgetEvent (id, func[, allUpdates])
 
 Register a callback for a widget event for the specified widget id.
 
