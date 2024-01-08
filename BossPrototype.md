@@ -571,6 +571,10 @@ Play a sound.
 
 Request to play the victory sound.
 
+### PlaySoundFile (sound[, channel])
+
+Play a sound file.
+
 ### SetPrivateAuraSound (key[, spellId[, soundCategory]])
 
 Register a sound to be played when a Private Aura is applied to you.
