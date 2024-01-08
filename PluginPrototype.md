@@ -24,6 +24,10 @@ Get raid group unit tokens.
 
 Get party unit tokens.
 
+### PlaySoundFile (sound[, channel])
+
+Play a sound file.
+
 ### SimpleTimer (func, delay)
 
 Trigger a function after a specific delay
