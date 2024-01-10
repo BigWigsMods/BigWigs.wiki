@@ -527,6 +527,10 @@ Directly set any raid target icon on a unit based on a custom option key.
 
 Get the raid target icon currently set on a unit based on its combat log flags.
 
+### GetIconTexture (position)
+
+Get the raid target icon texture from a number ranging from 1-8
+
 ##
 
 ### Say (key, msg[, directPrint[, englishText]])
