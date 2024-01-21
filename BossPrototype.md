@@ -240,6 +240,11 @@ Get the full name of a unit.
 
 Get the Globally Unique Identifier of a unit.
 
+### UnitWithinRange (unit, range)
+
+Check whether a hostile unit is within a specific range, check is performed based on specific item ranges.
+ Available Ranges: 10, 20, 30, 35, (TBC+: 40, 45, 60), (WotlK+: 100)
+
 ### GetHealth (unit)
 
 Get the health percentage of a unit.
