@@ -180,6 +180,10 @@ Unregister the events registered by `RegisterTargetEvents`.
 
 ##
 
+### DeleteFromTable (table, item)
+
+Delete a specific item from a table.
+
 ### Difficulty ()
 
 Get the current instance difficulty.
