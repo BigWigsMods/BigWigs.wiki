@@ -262,6 +262,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if on a classic server.</td>
 </tr>
 <tr>
+	<td><a href="#vanilla-">Vanilla ()</a></td>
+	<td>Check if on a vanilla server.</td>
+</tr>
+<tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
 	<td>Get the mob/npc id from a GUID.</td>
 </tr>
@@ -1254,7 +1258,18 @@ Check if on a classic server.
 
 **Returns:**
 
- -  number 2 = classic era, 5 = classic, nil if retail
+ -  boolean
+
+---
+
+### Vanilla ()
+
+Check if on a vanilla server.
+
+
+**Returns:**
+
+ -  boolean
 
 ---
 
