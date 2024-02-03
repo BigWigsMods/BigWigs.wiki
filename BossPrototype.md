@@ -226,6 +226,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Delete a specific item from a table.</td>
 </tr>
 <tr>
+	<td><a href="#tabletostring-table-entries">TableToString (table, entries)</a></td>
+	<td>Concatenate all the entries from a table into a string separated with commas.</td>
+</tr>
+<tr>
 	<td><a href="#difficulty-">Difficulty ()</a></td>
 	<td>Get the current instance difficulty.</td>
 </tr>
@@ -693,7 +697,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#berserk-seconds-nomessages-customboss-customberserk-customfinalmessage-custombartext">Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])</a></td>
-	<td>Start a "berserk" bar and show an engage message.</td>
+	<td>Start a "berserk" bar, and optionally also show an engage message, and multiple reminder messages.</td>
+</tr>
+<tr>
+	<td><a href="#stopberserk-bartext-customboss-customfinalmessage">StopBerserk (barText[, customBoss[, customFinalMessage]])</a></td>
+	<td>Stop a "berserk" bar, and any related messages.</td>
 </tr>
 </table>
 
@@ -1160,6 +1168,21 @@ Delete a specific item from a table.
 
  - `table`: [table]  The table to remove the item from
  - `item`:  The item to remove from the table
+
+---
+
+### TableToString (table, entries)
+
+Concatenate all the entries from a table into a string separated with commas.
+
+**Parameters:**
+
+ - `table`: [table]  The table to concatenate
+ - `entries`: [number]  The amount of entries in the table to concatenate
+
+**Returns:**
+
+ -  string
 
 ---
 
@@ -2439,7 +2462,7 @@ Return a string as a formatted abbreviated number.
 
 ### Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])
 
-Start a &quot;berserk&quot; bar and show an engage message.
+Start a &quot;berserk&quot; bar, and optionally also show an engage message, and multiple reminder messages.
 
 **Parameters:**
 
@@ -2449,6 +2472,18 @@ Start a &quot;berserk&quot; bar and show an engage message.
  - `customBerserk`: [string]  set a custom berserk name (and icon if a spell id), defaults to &quot;Berserk&quot; (_optional_)
  - `customFinalMessage`: [string]  set a custom message to display when the berserk timer finishes (_optional_)
  - `customBarText`: [string]  set a custom text to display on the Berserk bar (_optional_)
+
+---
+
+### StopBerserk (barText[, customBoss[, customFinalMessage]])
+
+Stop a &quot;berserk&quot; bar, and any related messages.
+
+**Parameters:**
+
+ - `barText`: [string]  The text the bar is using
+ - `customBoss`: [string]  the text that was set as a custom boss name (_optional_)
+ - `customFinalMessage`: [string]  the text that was set for the final message (_optional_)
 
 ---
 
