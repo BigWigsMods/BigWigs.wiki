@@ -620,8 +620,8 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Directly set any raid target icon on a unit based on a custom option key.</td>
 </tr>
 <tr>
-	<td><a href="#geticon-flags">GetIcon (flags)</a></td>
-	<td>Get the raid target icon currently set on a unit based on its combat log flags.</td>
+	<td><a href="#geticon-unitorflags">GetIcon (unitOrFlags)</a></td>
+	<td>Get the raid target icon currently set on a unit based on a unit token (string) or combat log flags (number).</td>
 </tr>
 <tr>
 	<td><a href="#geticontexture-position">GetIconTexture (position)</a></td>
@@ -2252,13 +2252,13 @@ Directly set any raid target icon on a unit based on a custom option key.
 
 ---
 
-### GetIcon (flags)
+### GetIcon (unitOrFlags)
 
-Get the raid target icon currently set on a unit based on its combat log flags.
+Get the raid target icon currently set on a unit based on a unit token (string) or combat log flags (number).
 
 **Parameters:**
 
- - `flags`: [string]  unit bit flags
+ - `unitOrFlags`:  unit token or combat log flags
 
 **Returns:**
 
