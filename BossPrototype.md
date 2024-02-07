@@ -298,6 +298,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check whether a hostile unit is within a specific range, check is performed based on specific item ranges.</td>
 </tr>
 <tr>
+	<td><a href="#unitisinteractable-unit">UnitIsInteractable (unit)</a></td>
+	<td>Check if a unit is interactable</td>
+</tr>
+<tr>
 	<td><a href="#gethealth-unit">GetHealth (unit)</a></td>
 	<td>Get the health percentage of a unit.</td>
 </tr>
@@ -1389,6 +1393,20 @@ Check whether a hostile unit is within a specific range, check is performed base
 
  - `unit`: [string]  unit token or name
  - `range`: [number]  the range to check
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### UnitIsInteractable (unit)
+
+Check if a unit is interactable
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
 
 **Returns:**
 
