@@ -458,7 +458,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Show a background bar in an already open "Info Box".</td>
 </tr>
 <tr>
-	<td><a href="#openinfo-key-title-temp">OpenInfo (key, title[, TEMP])</a></td>
+	<td><a href="#openinfo-key-title-lines">OpenInfo (key, title[, lines])</a></td>
 	<td>Open the "Info Box" display.</td>
 </tr>
 <tr>
@@ -1827,7 +1827,7 @@ Show a background bar in an already open &quot;Info Box&quot;.
 
 ---
 
-### OpenInfo (key, title[, TEMP])
+### OpenInfo (key, title[, lines])
 
 Open the &quot;Info Box&quot; display.
 
@@ -1835,7 +1835,7 @@ Open the &quot;Info Box&quot; display.
 
  - `key`:  the option key to check
  - `title`: [string]  the title of the window
- - `TEMP`: [bool]  (_optional_)
+ - `lines`: [number]  the number of lines to show (_optional_)
 
 ---
 
