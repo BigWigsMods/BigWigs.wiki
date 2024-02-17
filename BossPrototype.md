@@ -442,7 +442,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Update a specific line on the "Info Box" display.</td>
 </tr>
 <tr>
-	<td><a href="#setinfobytable-key-tbl-reverseorder">SetInfoByTable (key, tbl, reverseOrder)</a></td>
+	<td><a href="#setinfobytable-key-tbl-tableentries-linestart-reverseorder">SetInfoByTable (key, tbl[, tableEntries[, lineStart[, reverseOrder]]])</a></td>
 	<td>Set the "Info Box" display to show a list of players and their assigned values in ascending order.</td>
 </tr>
 <tr>
@@ -1776,7 +1776,7 @@ Update a specific line on the &quot;Info Box&quot; display.
 
 ---
 
-### SetInfoByTable (key, tbl, reverseOrder)
+### SetInfoByTable (key, tbl[, tableEntries[, lineStart[, reverseOrder]]])
 
 Set the &quot;Info Box&quot; display to show a list of players and their assigned values in ascending order.
 
@@ -1784,7 +1784,9 @@ Set the &quot;Info Box&quot; display to show a list of players and their assigne
 
  - `key`:  the option key to check
  - `tbl`: [table]  a table in the format of {player = number}
- - `reverseOrder`: [bool]  Set as true to sort in reverse (0 before 1)
+ - `tableEntries`: [number]  how many table entries should be displayed (_optional_)
+ - `lineStart`: [number]  what specific line to start displaying names at (_optional_)
+ - `reverseOrder`: [bool]  Set as true to sort in reverse (0 before 1) (_optional_)
 
 ---
 
