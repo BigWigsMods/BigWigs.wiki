@@ -208,7 +208,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Register a callback to get the next target a boss swaps to (boss1 - boss5).</td>
 </tr>
 <tr>
-	<td><a href="#registertargetevents-func">RegisterTargetEvents (func)</a></td>
+	<td><a href="#registertargetevents-func-scandelay">RegisterTargetEvents (func[, scanDelay])</a></td>
 	<td>Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.</td>
 </tr>
 <tr>
@@ -1144,14 +1144,15 @@ Register a callback to get the next target a boss swaps to (boss1 - boss5).
 
 ---
 
-### RegisterTargetEvents (func)
+### RegisterTargetEvents (func[, scanDelay])
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
- UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED, FORBIDDEN_NAME_PLATE_UNIT_ADDED.
+ UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED
 
 **Parameters:**
 
  - `func`:  callback function, passed (event, unit)
+ - `scanDelay`: [number]  seconds to wait until sending all nameplate units to the function, for situations where the nameplate will show before registering your function (_optional_)
 
 ---
 
