@@ -200,15 +200,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Start a repeating timer checking if your group has left combat with a boss.</td>
 </tr>
 <tr>
-	<td><a href="#getbosstarget-func-tankcheckexpiry-guid">GetBossTarget (func, tankCheckExpiry, guid)</a></td>
-	<td>Register a callback to get the first non-tank target of a boss (boss1 - boss5).</td>
-</tr>
-<tr>
 	<td><a href="#getnextbosstarget-func-guid-timetowait">GetNextBossTarget (func, guid[, timeToWait])</a></td>
 	<td>Register a callback to get the next target a boss swaps to (boss1 - boss5).</td>
 </tr>
 <tr>
-	<td><a href="#registertargetevents-func-scandelay">RegisterTargetEvents (func[, scanDelay])</a></td>
+	<td><a href="#registertargetevents-func">RegisterTargetEvents (func)</a></td>
 	<td>Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.</td>
 </tr>
 <tr>
@@ -1116,20 +1112,6 @@ Start a repeating timer checking if your group has left combat with a boss.
 
 ---
 
-### GetBossTarget (func, tankCheckExpiry, guid)
-
-Register a callback to get the first non-tank target of a boss (boss1 - boss5).
- Looks for the boss as defined by the GUID and then returns the target of that boss.
- If the target is a tank, it will keep looking until the designated time has elapsed.
-
-**Parameters:**
-
- - `func`:  callback function, passed (module, playerName, playerGUID)
- - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
- - `guid`: [string]  GUID of the mob to get the target of
-
----
-
 ### GetNextBossTarget (func, guid[, timeToWait])
 
 Register a callback to get the next target a boss swaps to (boss1 - boss5).
@@ -1144,7 +1126,7 @@ Register a callback to get the next target a boss swaps to (boss1 - boss5).
 
 ---
 
-### RegisterTargetEvents (func[, scanDelay])
+### RegisterTargetEvents (func)
 
 Register a set of events commonly used for raid marking functionality and pass the unit to a designated function.
  UPDATE_MOUSEOVER_UNIT, UNIT_TARGET, NAME_PLATE_UNIT_ADDED
@@ -1152,7 +1134,6 @@ Register a set of events commonly used for raid marking functionality and pass t
 **Parameters:**
 
  - `func`:  callback function, passed (event, unit)
- - `scanDelay`: [number]  seconds to wait until sending all nameplate units to the function, for situations where the nameplate will show before registering your function (_optional_)
 
 ---
 
