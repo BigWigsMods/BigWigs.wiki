@@ -434,7 +434,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">InfoBox</th>
 </tr>
 <tr>
-	<td><a href="#setinfo-key-line-text">SetInfo (key, line, text)</a></td>
+	<td><a href="#setinfo-key-line-text-r-g-b">SetInfo (key, line, text[, r[, g[, b]]])</a></td>
 	<td>Update a specific line on the "Info Box" display.</td>
 </tr>
 <tr>
@@ -1746,7 +1746,7 @@ Close the &quot;Alternate Power&quot; display.
 
 # InfoBox
 
-### SetInfo (key, line, text)
+### SetInfo (key, line, text[, r[, g[, b]]])
 
 Update a specific line on the &quot;Info Box&quot; display.
 
@@ -1755,6 +1755,9 @@ Update a specific line on the &quot;Info Box&quot; display.
  - `key`:  the option key to check
  - `line`: [number]  the line to update
  - `text`: [string]  the new text to show
+ - `r`: [number]  red part of rgb, 0-1 (_optional_)
+ - `g`: [number]  green part of rgb, 0-1 (_optional_)
+ - `b`: [number]  blue part of rgb, 0-1 (_optional_)
 
 ---
 
