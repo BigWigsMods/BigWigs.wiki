@@ -915,7 +915,7 @@ Create a custom marking option
 **Parameters:**
 
  - `state`: [bool]  Boolean value to represent default state
- - `markType`: [string]  The type of string to return (player, npc)
+ - `markType`: [string]  The type of string to return (player, npc, npc_aura)
  - `icon`: [number]  An icon id to be used for the option texture
  - `id`:  The spell id or journal id to be translated into a name, or a string to represent an entry in the boss module locale table. &quot;test&quot; would look up L.test
  - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
