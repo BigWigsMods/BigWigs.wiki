@@ -1298,7 +1298,7 @@ Get the mob/npc id from a GUID.
 
 ### SpellName (spellIdOrSectionId)
 
-Get a localized name from an id.  Positive ids for spells (GetSpellInfo) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
+Get a localized name from an id.  Positive ids for spells (C_Spell.GetSpellName) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
 
 **Parameters:**
 
