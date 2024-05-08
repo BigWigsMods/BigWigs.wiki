@@ -271,7 +271,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#spellname-spellidorsectionid">SpellName (spellIdOrSectionId)</a></td>
-	<td>Get a localized name from an id.</td>
+	<td>Get a localized spell name from an id.</td>
+</tr>
+<tr>
+	<td><a href="#spelltexture-spellidorsectionid">SpellTexture (spellIdOrSectionId)</a></td>
+	<td>Get a spell texture from an id.</td>
 </tr>
 <tr>
 	<td><a href="#bossname-journalencounterid">BossName (journalEncounterId)</a></td>
@@ -1298,7 +1302,7 @@ Get the mob/npc id from a GUID.
 
 ### SpellName (spellIdOrSectionId)
 
-Get a localized name from an id.  Positive ids for spells (C_Spell.GetSpellName) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
+Get a localized spell name from an id.  Positive ids for spells (C_Spell.GetSpellName) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
 
 **Parameters:**
 
@@ -1307,6 +1311,20 @@ Get a localized name from an id.  Positive ids for spells (C_Spell.GetSpellName)
 **Returns:**
 
  -  spell name
+
+---
+
+### SpellTexture (spellIdOrSectionId)
+
+Get a spell texture from an id.  Positive ids for spells (C_Spell.GetSpellTexture) and negative ids for journal-based section entries (C_EncounterJournal.GetSectionInfo).
+
+**Parameters:**
+
+ - `spellIdOrSectionId`: [number]  The spell id or the journal-based section id (as a negative number)
+
+**Returns:**
+
+ -  spell texture
 
 ---
 
