@@ -356,7 +356,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Role checking</th>
 </tr>
 <tr>
-	<td><a href="#updaterolepositions-channelchannel">UpdateRolePositions ([channel="channel"])</a></td>
+	<td><a href="#updaterolepositions-">UpdateRolePositions ()</a></td>
 	<td>Ask LibSpecialization to update the role positions of everyone in your group.</td>
 </tr>
 <tr>
@@ -1536,13 +1536,10 @@ Iterate over your group.
 
 # Role checking
 
-### UpdateRolePositions ([channel="channel"])
+### UpdateRolePositions ()
 
 Ask LibSpecialization to update the role positions of everyone in your group.
 
-**Parameters:**
-
- - `channel`: [string]  the specific addon comm channel to use, empty for automatic (recommended). (*default*: "channel")
 
 ---
 
