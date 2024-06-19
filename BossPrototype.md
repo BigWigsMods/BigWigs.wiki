@@ -692,10 +692,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Play a sound file.</td>
 </tr>
 <tr>
-	<td><a href="#setprivateaurasound-key-spellid-soundcategory">SetPrivateAuraSound (key[, spellId[, soundCategory]])</a></td>
-	<td>Register a sound to be played when a Private Aura is applied to you.</td>
-</tr>
-<tr>
 	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
 	<td>Send an addon sync to other players.</td>
 </tr>
@@ -2448,18 +2444,6 @@ Play a sound file.
 
  - `sound`:  Either a FileID (number), or the path to a sound file (string)
  - `channel`: [string]  the channel the sound should play on, defaults to &quot;Master&quot; (_optional_)
-
----
-
-### SetPrivateAuraSound (key[, spellId[, soundCategory]])
-
-Register a sound to be played when a Private Aura is applied to you.
-
-**Parameters:**
-
- - `key`:  the option key
- - `spellId`: [number]  the spell id of the Private Aura if different from the key (_optional_)
- - `soundCategory`: [string]  the sound to play, defaults to &quot;warning&quot; (_optional_)
 
 ---
 
