@@ -101,6 +101,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#setallowwin-bool">SetAllowWin (bool)</a></td>
 	<td>Allow a module to activate the "win" functionality of BigWigs.</td>
 </tr>
+<tr>
+	<td><a href="#getallowwin-">GetAllowWin ()</a></td>
+	<td>Check if a module has a "win" condition.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -896,6 +900,17 @@ Allow a module to activate the &quot;win&quot; functionality of BigWigs.
 **Parameters:**
 
  - `bool`
+
+---
+
+### GetAllowWin ()
+
+Check if a module has a &quot;win&quot; condition.
+
+
+**Returns:**
+
+ -  boolean
 
 ---
 
