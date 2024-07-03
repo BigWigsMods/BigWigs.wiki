@@ -388,6 +388,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if you have the highest threat on a specific NPC unit.</td>
 </tr>
 <tr>
+	<td><a href="#threattarget-sourceunit-targetunit">ThreatTarget (sourceUnit[, targetUnit])</a></td>
+	<td>Check if a player is the current threat target of a specific NPC, or any available NPC.</td>
+</tr>
+<tr>
 	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
 	<td>Check if your talent tree role is HEALER.</td>
 </tr>
@@ -1639,6 +1643,21 @@ Check if you have the highest threat on a specific NPC unit.
 
  - `targetUnit`: [string]  the unit token of the NPC you wish to check
  - `sourceUnit`: [string]  the specific unit you want to check the threat level of, otherwise use nil to check yourself (*default*: "player")
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### ThreatTarget (sourceUnit[, targetUnit])
+
+Check if a player is the current threat target of a specific NPC, or any available NPC.
+
+**Parameters:**
+
+ - `sourceUnit`: [string]  the unit token of the player you want the threat target status of
+ - `targetUnit`: [string]  the unit token of the specific NPC you want to check against, otherwise use nil to check all available NPCs (_optional_)
 
 **Returns:**
 
