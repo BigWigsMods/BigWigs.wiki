@@ -234,6 +234,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Concatenate all the entries from a table into a string separated with commas.</td>
 </tr>
 <tr>
+	<td><a href="#getmaxplayers-">GetMaxPlayers ()</a></td>
+	<td>Get the max player count of the current instance.</td>
+</tr>
+<tr>
 	<td><a href="#difficulty-">Difficulty ()</a></td>
 	<td>Get the current instance difficulty.</td>
 </tr>
@@ -1211,6 +1215,17 @@ Concatenate all the entries from a table into a string separated with commas.
 
 ---
 
+### GetMaxPlayers ()
+
+Get the max player count of the current instance.
+
+
+**Returns:**
+
+ -  number
+
+---
+
 ### Difficulty ()
 
 Get the current instance difficulty.
@@ -2024,7 +2039,7 @@ Display a personal message in blue.
 
 ### NewTargetList ()
 
-Get a table that colors player names based on class.
+Get a table that colors player names based on class.  [DEPRECATED]
 
 
 **Returns:**
