@@ -298,8 +298,16 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if a GUID is you.</td>
 </tr>
 <tr>
+	<td><a href="#ambiguate-name-context">Ambiguate (name, context)</a></td>
+	<td>Returns a version of a character-realm string suitable for use in a given context.</td>
+</tr>
+<tr>
 	<td><a href="#unitname-unit">UnitName (unit)</a></td>
 	<td>Get the full name of a unit.</td>
+</tr>
+<tr>
+	<td><a href="#unitsex-unit">UnitSex (unit)</a></td>
+	<td>Get the sex of a unit.</td>
 </tr>
 <tr>
 	<td><a href="#unitguid-unit">UnitGUID (unit)</a></td>
@@ -1406,6 +1414,21 @@ Check if a GUID is you.
 
 ---
 
+### Ambiguate (name, context)
+
+Returns a version of a character-realm string suitable for use in a given context.
+
+**Parameters:**
+
+ - `name`: [string]  character-realm for a character
+ - `context`: [string]  the context the name will be used in, one of: &quot;all&quot;, &quot;guild&quot;, &quot;mail&quot;, &quot;none&quot;, or &quot;short&quot;
+
+**Returns:**
+
+ -  newName the character name with the server appended if appropriate
+
+---
+
 ### UnitName (unit)
 
 Get the full name of a unit.
@@ -1417,6 +1440,20 @@ Get the full name of a unit.
 **Returns:**
 
  -  name name with the server appended if appropriate
+
+---
+
+### UnitSex (unit)
+
+Get the sex of a unit.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  sex the sex of the unit
 
 ---
 
