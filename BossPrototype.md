@@ -278,6 +278,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if on a vanilla server.</td>
 </tr>
 <tr>
+	<td><a href="#getseason-">GetSeason ()</a></td>
+	<td>Get the current season.</td>
+</tr>
+<tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
 	<td>Get the mob/npc id from a GUID.</td>
 </tr>
@@ -1345,6 +1349,17 @@ Check if on a vanilla server.
 **Returns:**
 
  -  boolean
+
+---
+
+### GetSeason ()
+
+Get the current season.
+
+
+**Returns:**
+
+ -  number
 
 ---
 
