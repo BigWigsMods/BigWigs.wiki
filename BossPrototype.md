@@ -56,6 +56,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set a module to a specific stage of the encounter</td>
 </tr>
 <tr>
+	<td><a href="#getmenuicon-menuicon">GetMenuIcon (menuIcon)</a></td>
+	<td>Fetch the path to a specific menu icon</td>
+</tr>
+<tr>
 	<td><a href="#debug-">Debug (...)</a></td>
 	<td>Create a log entry in the Transcriptor addon if it is running</td>
 </tr>
@@ -821,6 +825,20 @@ Set a module to a specific stage of the encounter
 **Parameters:**
 
  - `stage`: [number]  the stage to set the module to
+
+---
+
+### GetMenuIcon (menuIcon)
+
+Fetch the path to a specific menu icon
+
+**Parameters:**
+
+ - `menuIcon`: [string]  the specific menu icon to fetch the path for
+
+**Returns:**
+
+ -  string
 
 ---
 
