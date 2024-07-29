@@ -250,6 +250,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if in a Looking for Raid instance.</td>
 </tr>
 <tr>
+	<td><a href="#story-">Story ()</a></td>
+	<td>Check if in a Follower, Quest, or Story instance.</td>
+</tr>
+<tr>
 	<td><a href="#normal-">Normal ()</a></td>
 	<td>Check if in a Normal difficulty instance.</td>
 </tr>
@@ -1274,6 +1278,17 @@ Get the current instance difficulty.
 ### LFR ()
 
 Check if in a Looking for Raid instance.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Story ()
+
+Check if in a Follower, Quest, or Story instance.
 
 
 **Returns:**
