@@ -541,6 +541,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
 	<td>Remove icon from hostile nameplate.</td>
 </tr>
+<tr>
+	<td><a href="#nameplate-key-length-guid-hideonexpire-icon">Nameplate (key, length, guid[, hideOnExpire[, icon]])</a></td>
+	<td>Start showing a nameplate icon.</td>
+</tr>
+<tr>
+	<td><a href="#stopnameplate-key-guid">StopNameplate (key, guid)</a></td>
+	<td>Stop showing a nameplate icon.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -618,16 +626,16 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a cast bar.</td>
 </tr>
 <tr>
-	<td><a href="#nameplatebar-key-length-guid-text-icon">NameplateBar (key, length, guid[, text[, icon]])</a></td>
-	<td>Display a nameplate bar.</td>
+	<td><a href="#nameplatebar-">NameplateBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
 </tr>
 <tr>
-	<td><a href="#nameplatecdbar-key-length-guid-text-icon">NameplateCDBar (key, length, guid[, text[, icon]])</a></td>
-	<td>Display a nameplate cooldown bar.</td>
+	<td><a href="#nameplatecdbar-">NameplateCDBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
 </tr>
 <tr>
-	<td><a href="#stopnameplatebar-text-guid">StopNameplateBar (text, guid)</a></td>
-	<td>Stop a nameplate bar.</td>
+	<td><a href="#stopnameplatebar-">StopNameplateBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
 </tr>
 <tr>
 	<td><a href="#stopbar-text-player">StopBar (text[, player])</a></td>
@@ -2084,6 +2092,31 @@ Remove icon from hostile nameplate.
 
 ---
 
+### Nameplate (key, length, guid[, hideOnExpire[, icon]])
+
+Start showing a nameplate icon.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `length`: [number]  the duration in seconds
+ - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
+ - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
+ - `icon`:  the bar icon (spell id or texture name) (_optional_)
+
+---
+
+### StopNameplate (key, guid)
+
+Stop showing a nameplate icon.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `guid`: [string]  nameplate unit&apos;s guid
+
+---
+
 # Messages
 
 ### CancelDelayedMessage (text)
@@ -2317,43 +2350,24 @@ Display a cast bar.
 
 ---
 
-### NameplateBar (key, length, guid[, text[, icon]])
+### NameplateBar ()
 
-Display a nameplate bar.
+[DEPRECATED] Does nothing
 
-**Parameters:**
-
- - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
- - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
 
 ---
 
-### NameplateCDBar (key, length, guid[, text[, icon]])
+### NameplateCDBar ()
 
-Display a nameplate cooldown bar.
- Indicates an unreliable duration by prefixing the time with &quot;~&quot;
+[DEPRECATED] Does nothing
 
-**Parameters:**
-
- - `key`:  the option key
- - `length`: [number]  the bar duration in seconds
- - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `text`:  the bar text (if nil, key is used) (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
 
 ---
 
-### StopNameplateBar (text, guid)
+### StopNameplateBar ()
 
-Stop a nameplate bar.
+[DEPRECATED] Does nothing
 
-**Parameters:**
-
- - `text`:  the bar text, or a spellId which is converted into the spell name and used
- - `guid`: [string]  nameplate unit&apos;s guid
 
 ---
 
