@@ -523,36 +523,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 
 <table width="100%">
 <tr>
-	<th colspan="2" align="left">Nameplates</th>
-</tr>
-<tr>
-	<td><a href="#showplates-">ShowPlates ()</a></td>
-	<td>Toggle showing hostile nameplates to the enabled state.</td>
-</tr>
-<tr>
-	<td><a href="#hideplates-">HidePlates ()</a></td>
-	<td>Toggle showing hostile nameplates to the disabled state.</td>
-</tr>
-<tr>
-	<td><a href="#addplateicon-spellid-guid-duration-desaturate">AddPlateIcon (spellId, guid[, duration[, desaturate]])</a></td>
-	<td>Add icon to hostile nameplate.</td>
-</tr>
-<tr>
-	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
-	<td>Remove icon from hostile nameplate.</td>
-</tr>
-<tr>
-	<td><a href="#nameplate-key-length-guid-hideonexpire-icon">Nameplate (key, length, guid[, hideOnExpire[, icon]])</a></td>
-	<td>Start showing a nameplate icon.</td>
-</tr>
-<tr>
-	<td><a href="#stopnameplate-key-guid">StopNameplate (key, guid)</a></td>
-	<td>Stop showing a nameplate icon.</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
 	<th colspan="2" align="left">Messages</th>
 </tr>
 <tr>
@@ -652,6 +622,36 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#bartimeleft-text">BarTimeLeft (text)</a></td>
 	<td>Get the time left for a running bar.</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Nameplates</th>
+</tr>
+<tr>
+	<td><a href="#nameplate-key-length-guid-hideonexpire-icon">Nameplate (key, length, guid[, hideOnExpire[, icon]])</a></td>
+	<td>Start showing a nameplate icon.</td>
+</tr>
+<tr>
+	<td><a href="#stopnameplate-key-guid">StopNameplate (key, guid)</a></td>
+	<td>Stop showing a nameplate icon.</td>
+</tr>
+<tr>
+	<td><a href="#showplates-">ShowPlates ()</a></td>
+	<td>[DEPRECATED] Toggle showing hostile nameplates to the enabled state.</td>
+</tr>
+<tr>
+	<td><a href="#hideplates-">HidePlates ()</a></td>
+	<td>[DEPRECATED] Toggle showing hostile nameplates to the disabled state.</td>
+</tr>
+<tr>
+	<td><a href="#addplateicon-spellid-guid-duration-desaturate">AddPlateIcon (spellId, guid[, duration[, desaturate]])</a></td>
+	<td>[DEPRECATED] Add icon to hostile nameplate.</td>
+</tr>
+<tr>
+	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
+	<td>[DEPRECATED] Remove icon from hostile nameplate.</td>
 </tr>
 </table>
 
@@ -2052,71 +2052,6 @@ Close the proximity display.
 
 ---
 
-# Nameplates
-
-### ShowPlates ()
-
-Toggle showing hostile nameplates to the enabled state.
-
-
----
-
-### HidePlates ()
-
-Toggle showing hostile nameplates to the disabled state.
-
-
----
-
-### AddPlateIcon (spellId, guid[, duration[, desaturate]])
-
-Add icon to hostile nameplate.
-
-**Parameters:**
-
- - `spellId`: [number]  the associated spell id
- - `guid`: [string]  the hostile unit guid
- - `duration`: [number]  the duration of the aura (_optional_)
- - `desaturate`: [bool]  true if the texture should be desaturated (_optional_)
-
----
-
-### RemovePlateIcon (spellId, guid)
-
-Remove icon from hostile nameplate.
-
-**Parameters:**
-
- - `spellId`: [number]  the associated spell id, passing nil removes all icons
- - `guid`: [string]  the hostile unit guid
-
----
-
-### Nameplate (key, length, guid[, hideOnExpire[, icon]])
-
-Start showing a nameplate icon.
-
-**Parameters:**
-
- - `key`:  the option key
- - `length`: [number]  the duration in seconds
- - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
-
----
-
-### StopNameplate (key, guid)
-
-Stop showing a nameplate icon.
-
-**Parameters:**
-
- - `key`:  the option key
- - `guid`: [string]  nameplate unit&apos;s guid
-
----
-
 # Messages
 
 ### CancelDelayedMessage (text)
@@ -2415,6 +2350,71 @@ Get the time left for a running bar.
 **Returns:**
 
  -  the remaining duration in seconds or 0
+
+---
+
+# Nameplates
+
+### Nameplate (key, length, guid[, hideOnExpire[, icon]])
+
+Start showing a nameplate icon.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `length`: [number]  the duration in seconds
+ - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
+ - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
+ - `icon`:  the bar icon (spell id or texture name) (_optional_)
+
+---
+
+### StopNameplate (key, guid)
+
+Stop showing a nameplate icon.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `guid`: [string]  nameplate unit&apos;s guid
+
+---
+
+### ShowPlates ()
+
+[DEPRECATED] Toggle showing hostile nameplates to the enabled state.
+
+
+---
+
+### HidePlates ()
+
+[DEPRECATED] Toggle showing hostile nameplates to the disabled state.
+
+
+---
+
+### AddPlateIcon (spellId, guid[, duration[, desaturate]])
+
+[DEPRECATED] Add icon to hostile nameplate.
+
+**Parameters:**
+
+ - `spellId`: [number]  the associated spell id
+ - `guid`: [string]  the hostile unit guid
+ - `duration`: [number]  the duration of the aura (_optional_)
+ - `desaturate`: [bool]  true if the texture should be desaturated (_optional_)
+
+---
+
+### RemovePlateIcon (spellId, guid)
+
+[DEPRECATED] Remove icon from hostile nameplate.
+
+**Parameters:**
+
+ - `spellId`: [number]  the associated spell id, passing nil removes all icons
+ - `guid`: [string]  the hostile unit guid
 
 ---
 
