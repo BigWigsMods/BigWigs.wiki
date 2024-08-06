@@ -596,18 +596,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a cast bar.</td>
 </tr>
 <tr>
-	<td><a href="#nameplatebar-">NameplateBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
-<tr>
-	<td><a href="#nameplatecdbar-">NameplateCDBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
-<tr>
-	<td><a href="#stopnameplatebar-">StopNameplateBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
-<tr>
 	<td><a href="#stopbar-text-player">StopBar (text[, player])</a></td>
 	<td>Stop a bar.</td>
 </tr>
@@ -630,12 +618,16 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Nameplates</th>
 </tr>
 <tr>
-	<td><a href="#nameplate-key-length-guid-hideonexpire-icon">Nameplate (key, length, guid[, hideOnExpire[, icon]])</a></td>
+	<td><a href="#nameplate-key-length-guid-icon-hideonexpire">Nameplate (key, length, guid[, icon[, hideOnExpire]])</a></td>
 	<td>Start showing a nameplate icon.</td>
 </tr>
 <tr>
 	<td><a href="#stopnameplate-key-guid">StopNameplate (key, guid)</a></td>
 	<td>Stop showing a nameplate icon.</td>
+</tr>
+<tr>
+	<td><a href="#clearnameplate-guid">ClearNameplate (guid)</a></td>
+	<td>Clear everything on a nameplate.</td>
 </tr>
 <tr>
 	<td><a href="#showplates-">ShowPlates ()</a></td>
@@ -652,6 +644,18 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
 	<td>[DEPRECATED] Remove icon from hostile nameplate.</td>
+</tr>
+<tr>
+	<td><a href="#nameplatebar-">NameplateBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
+</tr>
+<tr>
+	<td><a href="#nameplatecdbar-">NameplateCDBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
+</tr>
+<tr>
+	<td><a href="#stopnameplatebar-">StopNameplateBar ()</a></td>
+	<td>[DEPRECATED] Does nothing</td>
 </tr>
 </table>
 
@@ -2285,27 +2289,6 @@ Display a cast bar.
 
 ---
 
-### NameplateBar ()
-
-[DEPRECATED] Does nothing
-
-
----
-
-### NameplateCDBar ()
-
-[DEPRECATED] Does nothing
-
-
----
-
-### StopNameplateBar ()
-
-[DEPRECATED] Does nothing
-
-
----
-
 ### StopBar (text[, player])
 
 Stop a bar.
@@ -2355,7 +2338,7 @@ Get the time left for a running bar.
 
 # Nameplates
 
-### Nameplate (key, length, guid[, hideOnExpire[, icon]])
+### Nameplate (key, length, guid[, icon[, hideOnExpire]])
 
 Start showing a nameplate icon.
 
@@ -2364,8 +2347,8 @@ Start showing a nameplate icon.
  - `key`:  the option key
  - `length`: [number]  the duration in seconds
  - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
+ - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
 
 ---
 
@@ -2376,6 +2359,16 @@ Stop showing a nameplate icon.
 **Parameters:**
 
  - `key`:  the option key
+ - `guid`: [string]  nameplate unit&apos;s guid
+
+---
+
+### ClearNameplate (guid)
+
+Clear everything on a nameplate.
+
+**Parameters:**
+
  - `guid`: [string]  nameplate unit&apos;s guid
 
 ---
@@ -2415,6 +2408,27 @@ Stop showing a nameplate icon.
 
  - `spellId`: [number]  the associated spell id, passing nil removes all icons
  - `guid`: [string]  the hostile unit guid
+
+---
+
+### NameplateBar ()
+
+[DEPRECATED] Does nothing
+
+
+---
+
+### NameplateCDBar ()
+
+[DEPRECATED] Does nothing
+
+
+---
+
+### StopNameplateBar ()
+
+[DEPRECATED] Does nothing
+
 
 ---
 
