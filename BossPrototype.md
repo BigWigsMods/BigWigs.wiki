@@ -618,11 +618,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Nameplates</th>
 </tr>
 <tr>
-	<td><a href="#nameplate-key-length-guid-icon-hideonexpire">Nameplate (key, length, guid[, icon[, hideOnExpire]])</a></td>
+	<td><a href="#nameplate-key-length-guid-customiconortext-hideonexpire">Nameplate (key, length, guid[, customIconOrText[, hideOnExpire]])</a></td>
 	<td>Start showing a nameplate icon.</td>
 </tr>
 <tr>
-	<td><a href="#stopnameplate-key-guid">StopNameplate (key, guid)</a></td>
+	<td><a href="#stopnameplate-key-guid-text">StopNameplate (key, guid[, text])</a></td>
 	<td>Stop showing a nameplate icon.</td>
 </tr>
 <tr>
@@ -2338,7 +2338,7 @@ Get the time left for a running bar.
 
 # Nameplates
 
-### Nameplate (key, length, guid[, icon[, hideOnExpire]])
+### Nameplate (key, length, guid[, customIconOrText[, hideOnExpire]])
 
 Start showing a nameplate icon.
 
@@ -2347,12 +2347,12 @@ Start showing a nameplate icon.
  - `key`:  the option key
  - `length`: [number]  the duration in seconds
  - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
- - `icon`:  the bar icon (spell id or texture name) (_optional_)
+ - `customIconOrText`:  a custom icon (File ID as a number) or text to show text instead (_optional_)
  - `hideOnExpire`: [bool]  Removes the icon when the duration expires instead of keeping it on screen (_optional_)
 
 ---
 
-### StopNameplate (key, guid)
+### StopNameplate (key, guid[, text])
 
 Stop showing a nameplate icon.
 
@@ -2360,6 +2360,7 @@ Stop showing a nameplate icon.
 
  - `key`:  the option key
  - `guid`: [string]  nameplate unit&apos;s guid
+ - `text`: [string]  the specific text to clear, if clearing text instead of an icon (_optional_)
 
 ---
 
