@@ -645,18 +645,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#removeplateicon-spellid-guid">RemovePlateIcon (spellId, guid)</a></td>
 	<td>[DEPRECATED] Remove icon from hostile nameplate.</td>
 </tr>
-<tr>
-	<td><a href="#nameplatebar-">NameplateBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
-<tr>
-	<td><a href="#nameplatecdbar-">NameplateCDBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
-<tr>
-	<td><a href="#stopnameplatebar-">StopNameplateBar ()</a></td>
-	<td>[DEPRECATED] Does nothing</td>
-</tr>
 </table>
 
 <table width="100%">
@@ -2409,27 +2397,6 @@ Clear everything on a nameplate.
 
  - `spellId`: [number]  the associated spell id, passing nil removes all icons
  - `guid`: [string]  the hostile unit guid
-
----
-
-### NameplateBar ()
-
-[DEPRECATED] Does nothing
-
-
----
-
-### NameplateCDBar ()
-
-[DEPRECATED] Does nothing
-
-
----
-
-### StopNameplateBar ()
-
-[DEPRECATED] Does nothing
-
 
 ---
 
