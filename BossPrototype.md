@@ -314,6 +314,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Returns a version of a character-realm string suitable for use in a given context.</td>
 </tr>
 <tr>
+	<td><a href="#unitisdeadorghost-unit">UnitIsDeadOrGhost (unit)</a></td>
+	<td>Returns true if the unit is dead or in ghost form.</td>
+</tr>
+<tr>
 	<td><a href="#unitname-unit">UnitName (unit)</a></td>
 	<td>Get the full name of a unit.</td>
 </tr>
@@ -1478,6 +1482,20 @@ Returns a version of a character-realm string suitable for use in a given contex
 **Returns:**
 
  -  newName the character name with the server appended if appropriate
+
+---
+
+### UnitIsDeadOrGhost (unit)
+
+Returns true if the unit is dead or in ghost form.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  boolean
 
 ---
 
