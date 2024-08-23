@@ -174,6 +174,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Widget-specific event update management</th>
 </tr>
 <tr>
+	<td><a href="#getwidgetinfo-widgettype-id">GetWidgetInfo (widgetType, id)</a></td>
+	<td>Get a widget info table by widget type</td>
+</tr>
+<tr>
 	<td><a href="#registerwidgetevent-id-func-allupdates">RegisterWidgetEvent (id, func[, allUpdates])</a></td>
 	<td>Register a callback for a widget event for the specified widget id.</td>
 </tr>
@@ -1095,6 +1099,21 @@ Unregister a callback for unit bound events.
 ---
 
 # Widget-specific event update management
+
+### GetWidgetInfo (widgetType, id)
+
+Get a widget info table by widget type
+
+**Parameters:**
+
+ - `widgetType`: [string]  Choices are &quot;bar&quot;, &quot;text&quot; or &quot;delve&quot;
+ - `id`: [number]  The id of the widget
+
+**Returns:**
+
+ -  table The widget info table
+
+---
 
 ### RegisterWidgetEvent (id, func[, allUpdates])
 
