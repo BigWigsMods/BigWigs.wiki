@@ -1193,7 +1193,7 @@ Register a callback to get the first non-tank target of a mob.
 
 **Parameters:**
 
- - `func`:  callback function, passed (module, playerName, playerGUID)
+ - `func`:  callback function, passed (module, playerName, playerGUID, elapsed)
  - `tankCheckExpiry`: [number]  seconds to wait, if a tank is still the target after this time, it will return the tank as the target (max 0.8)
  - `guid`: [string]  GUID of the mob to get the target of
 
