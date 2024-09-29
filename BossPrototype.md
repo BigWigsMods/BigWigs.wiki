@@ -212,7 +212,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Start a repeating timer checking if your group is in combat with a boss.</td>
 </tr>
 <tr>
-	<td><a href="#checkforwipe-first">CheckForWipe ([first])</a></td>
+	<td><a href="#checkforwipe-">CheckForWipe ()</a></td>
 	<td>Start a repeating timer checking if your group has left combat with a boss.</td>
 </tr>
 <tr>
@@ -1206,13 +1206,10 @@ Start a repeating timer checking if your group is in combat with a boss.
 
 ---
 
-### CheckForWipe ([first])
+### CheckForWipe ()
 
 Start a repeating timer checking if your group has left combat with a boss.
 
-**Parameters:**
-
- - `first`: [string]  The event name when used as a callback (_optional_)
 
 ---
 
