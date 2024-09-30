@@ -608,6 +608,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Stop a bar.</td>
 </tr>
 <tr>
+	<td><a href="#stopcastbar-text">StopCastBar (text)</a></td>
+	<td>Stop a cast bar.</td>
+</tr>
+<tr>
 	<td><a href="#pausebar-key-text">PauseBar (key[, text])</a></td>
 	<td>Pause a bar.</td>
 </tr>
@@ -2319,6 +2323,16 @@ Stop a bar.
 
  - `text`:  the bar text, or a spellId which is converted into the spell name and used
  - `player`: [string]  the player name if stopping a target bar (_optional_)
+
+---
+
+### StopCastBar (text)
+
+Stop a cast bar.
+
+**Parameters:**
+
+ - `text`:  the bar text, or a spellId which is converted into the spell name and used
 
 ---
 
