@@ -153,6 +153,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#death-func-">Death (func, ...)</a></td>
 	<td>Register a callback for UNIT_DIED.</td>
 </tr>
+<tr>
+	<td><a href="#registerengagemob-func-">RegisterEngageMob (func, ...)</a></td>
+	<td>Register a callback for a unit nameplate entering combat.</td>
+</tr>
+<tr>
+	<td><a href="#ismobengaged-guid">IsMobEngaged (guid)</a></td>
+	<td>Checks if a mob is engaged.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -1074,6 +1082,31 @@ Register a callback for UNIT_DIED.
 
  - `func`:  callback function, passed a keyed table (mobId, destGUID, destName, destFlags, destRaidFlags)
  - `...`: [number]  any number of mob ids
+
+---
+
+### RegisterEngageMob (func, ...)
+
+Register a callback for a unit nameplate entering combat.
+
+**Parameters:**
+
+ - `func`:  callback function, passed (guid, mobId)
+ - `...`: [number]  any number of mob ids
+
+---
+
+### IsMobEngaged (guid)
+
+Checks if a mob is engaged.
+
+**Parameters:**
+
+ - `guid`:  a mob to check
+
+**Returns:**
+
+ -  boolean
 
 ---
 
