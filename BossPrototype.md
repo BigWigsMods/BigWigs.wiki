@@ -82,6 +82,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the encounter id used for this module.</td>
 </tr>
 <tr>
+	<td><a href="#setjournalid-journalid">SetJournalID (journalId)</a></td>
+	<td>Set the journal id used for this module.</td>
+</tr>
+<tr>
 	<td><a href="#getjournalid-">GetJournalID ()</a></td>
 	<td>Get the journal id used for this module.</td>
 </tr>
@@ -907,6 +911,17 @@ Get the encounter id used for this module.  (As used by events ENCOUNTER_START, 
 **Returns:**
 
  -  number
+
+---
+
+### SetJournalID (journalId)
+
+Set the journal id used for this module.  (As used by the dungeon journal)
+ Usually not set directly, but via the :NewBoss API
+
+**Parameters:**
+
+ - `journalId`: [number]  The journal id
 
 ---
 
