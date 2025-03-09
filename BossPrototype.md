@@ -86,6 +86,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the encounter id used for this module.</td>
 </tr>
 <tr>
+	<td><a href="#isencounterid-encounterid">IsEncounterID (encounterId)</a></td>
+	<td>Check if a specific encounter ID is registered this module.</td>
+</tr>
+<tr>
 	<td><a href="#setjournalid-journalid">SetJournalID (journalId)</a></td>
 	<td>Set the journal id used for this module.</td>
 </tr>
@@ -925,6 +929,20 @@ Get the encounter id used for this module.  (As used by events ENCOUNTER_START, 
 **Returns:**
 
  -  number
+
+---
+
+### IsEncounterID (encounterId)
+
+Check if a specific encounter ID is registered this module.
+
+**Parameters:**
+
+ - `encounterId`: [number]  A singular specific encounter ID
+
+**Returns:**
+
+ -  boolean
 
 ---
 
