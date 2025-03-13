@@ -254,6 +254,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Misc utility functions</th>
 </tr>
 <tr>
+	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
+	<td>Get a table that colors player names based on class.</td>
+</tr>
+<tr>
+	<td><a href="#colorname-player-overwrite-disablebarcolors">ColorName (player[, overwrite[, disableBarColors]])</a></td>
+	<td>Color a player name based on class.</td>
+</tr>
+<tr>
 	<td><a href="#deletefromtable-table-item">DeleteFromTable (table, item)</a></td>
 	<td>Delete a specific item from a table.</td>
 </tr>
@@ -566,16 +574,12 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a colored message.</td>
 </tr>
 <tr>
+	<td><a href="#message-key-color-text-icon-disableemphasize-customdisplaytime">Message (key, color[, text[, icon[, disableEmphasize[, customDisplayTime]]]])</a></td>
+	<td>Display a colored message.</td>
+</tr>
+<tr>
 	<td><a href="#personalmessage-key-localestring-text-icon">PersonalMessage (key[, localeString[, text[, icon]]])</a></td>
 	<td>Display a personal message in blue.</td>
-</tr>
-<tr>
-	<td><a href="#newtargetlist-">NewTargetList ()</a></td>
-	<td>Get a table that colors player names based on class.</td>
-</tr>
-<tr>
-	<td><a href="#colorname-player-overwrite-disablebarcolors">ColorName (player[, overwrite[, disableBarColors]])</a></td>
-	<td>Color a player name based on class.</td>
 </tr>
 <tr>
 	<td><a href="#stackmessageold-key-player-stack-color-sound-text-icon">StackMessageOld (key, player, stack, color[, sound[, text[, icon]]])</a></td>
@@ -1331,6 +1335,33 @@ Unregister the events registered by `RegisterTargetEvents`.
 ---
 
 # Misc utility functions
+
+### NewTargetList ()
+
+Get a table that colors player names based on class.  [DEPRECATED]
+
+
+**Returns:**
+
+ -  an empty table
+
+---
+
+### ColorName (player[, overwrite[, disableBarColors]])
+
+Color a player name based on class.
+
+**Parameters:**
+
+ - `player`:  The player name, or a table containing a list of names
+ - `overwrite`: [bool]  Ignore whatever the &quot;class color message&quot; feature is set to (_optional_)
+ - `disableBarColors`: [bool]  Not for current use (_optional_)
+
+**Returns:**
+
+ -  colored player name, or table containing colored names
+
+---
 
 ### DeleteFromTable (table, item)
 
@@ -2206,6 +2237,21 @@ Display a colored message.  [DEPRECATED]
 
 ---
 
+### Message (key, color[, text[, icon[, disableEmphasize[, customDisplayTime]]]])
+
+Display a colored message.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `text`:  the message text (string) or fetch a spell name from a spellID (number) (if nil, key is assumed to be a spellID and is used instead) (_optional_)
+ - `icon`:  the message icon as a texture name (string) or as a spell ID to fetch its texture (number) or use false (bool) to disable the icon (_optional_)
+ - `disableEmphasize`: [bool]  if true then this message can never emphasize regardless of user settings (_optional_)
+ - `customDisplayTime`: [number]  overwrite the user display time (the time the message stays on screen) with a defined one (_optional_)
+
+---
+
 ### PersonalMessage (key[, localeString[, text[, icon]]])
 
 Display a personal message in blue.
@@ -2216,33 +2262,6 @@ Display a personal message in blue.
  - `localeString`:  if nil then the &quot;%s on YOU&quot; string will be used, if false then the text field will be printed directly, otherwise the common locale will be referenced via CL[localeString] (_optional_)
  - `text`:  the message text (if nil, key is used) (_optional_)
  - `icon`:  the message icon (spell id or texture name) (_optional_)
-
----
-
-### NewTargetList ()
-
-Get a table that colors player names based on class.  [DEPRECATED]
-
-
-**Returns:**
-
- -  an empty table
-
----
-
-### ColorName (player[, overwrite[, disableBarColors]])
-
-Color a player name based on class.
-
-**Parameters:**
-
- - `player`:  The player name, or a table containing a list of names
- - `overwrite`: [bool]  Ignore whatever the &quot;class color message&quot; feature is set to (_optional_)
- - `disableBarColors`: [bool]  Not for current use (_optional_)
-
-**Returns:**
-
- -  colored player name, or table containing colored names
 
 ---
 
