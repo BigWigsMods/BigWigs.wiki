@@ -654,7 +654,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Nameplates</th>
 </tr>
 <tr>
-	<td><a href="#nameplate-key-length-guid-customiconortext">Nameplate (key, length, guid[, customIconOrText])</a></td>
+	<td><a href="#nameplate-key-seconds-guid-customiconortext">Nameplate (key, seconds, guid[, customIconOrText])</a></td>
 	<td>Start showing a nameplate icon.</td>
 </tr>
 <tr>
@@ -2475,14 +2475,14 @@ Get the time left for a running bar.
 
 # Nameplates
 
-### Nameplate (key, length, guid[, customIconOrText])
+### Nameplate (key, seconds, guid[, customIconOrText])
 
 Start showing a nameplate icon.
 
 **Parameters:**
 
  - `key`:  the option key
- - `length`: [number]  the duration in seconds
+ - `seconds`: [number]  the duration in seconds
  - `guid`: [string]  Anchor to a unit&apos;s nameplate by GUID
  - `customIconOrText`:  a custom icon (File ID as a number) or text to show text instead (_optional_)
 
