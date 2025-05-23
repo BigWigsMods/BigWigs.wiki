@@ -354,6 +354,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Returns true if the unit is dead or in ghost form.</td>
 </tr>
 <tr>
+	<td><a href="#unitisplayer-unit">UnitIsPlayer (unit)</a></td>
+	<td>Returns true if the unit is a player.</td>
+</tr>
+<tr>
 	<td><a href="#unitname-unit">UnitName (unit)</a></td>
 	<td>Get the full name of a unit.</td>
 </tr>
@@ -1634,6 +1638,20 @@ Returns a version of a character-realm string suitable for use in a given contex
 ### UnitIsDeadOrGhost (unit)
 
 Returns true if the unit is dead or in ghost form.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### UnitIsPlayer (unit)
+
+Returns true if the unit is a player.
 
 **Parameters:**
 
