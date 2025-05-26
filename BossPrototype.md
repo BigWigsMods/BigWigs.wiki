@@ -37,7 +37,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#setprivateaurasounds-spellidtable">SetPrivateAuraSounds (spellIDTable)</a></td>
-	<td>Register private auras.</td>
+	<td>Set private aura spell IDs.</td>
 </tr>
 <tr>
 	<td><a href="#getoption-key">GetOption (key)</a></td>
@@ -818,7 +818,7 @@ Check if a specific mob id would enable this module.
 
 ### SetPrivateAuraSounds (spellIDTable)
 
-Register private auras.
+Set private aura spell IDs.
 
 **Parameters:**
 
