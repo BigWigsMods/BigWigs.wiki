@@ -216,6 +216,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Engage/wipe checking and unit scanning</th>
 </tr>
 <tr>
+	<td><a href="#registerbossevent-bossid-func">RegisterBossEvent (bossID, func)</a></td>
+	<td>Register a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event for the specified boss ID.</td>
+</tr>
+<tr>
+	<td><a href="#unregisterbossevent-bossid">UnregisterBossEvent (bossID)</a></td>
+	<td>Unregister a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event.</td>
+</tr>
+<tr>
 	<td><a href="#unittokenfromguid-guid">UnitTokenFromGUID (guid)</a></td>
 	<td>Fetches a unit id by scanning available targets.</td>
 </tr>
@@ -1245,6 +1253,27 @@ Unregister a callback for widget events.
 ---
 
 # Engage/wipe checking and unit scanning
+
+### RegisterBossEvent (bossID, func)
+
+Register a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event for the specified boss ID.  If the bossID is found to be a boss unit, the callback will be dispatched.
+
+**Parameters:**
+
+ - `bossID`: [number]  the ID of a boss to scan the boss units for
+ - `func`:  callback function, passed (bossGUID, bossUnit, bossID)
+
+---
+
+### UnregisterBossEvent (bossID)
+
+Unregister a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event.
+
+**Parameters:**
+
+ - `bossID`: [number]  the ID of a boss unit to stop listening to
+
+---
 
 ### UnitTokenFromGUID (guid)
 
