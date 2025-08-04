@@ -420,6 +420,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Request the gossip options of the selected NPC</td>
 </tr>
 <tr>
+	<td><a href="#selectgossipoption-optionnumber-skipconfirmdialogbox">SelectGossipOption (optionNumber[, skipConfirmDialogBox])</a></td>
+	<td>Select a specific NPC gossip option</td>
+</tr>
+<tr>
 	<td><a href="#getgossipid-id">GetGossipID (id)</a></td>
 	<td>Request the gossip options of a specific gossip ID</td>
 </tr>
@@ -1849,6 +1853,17 @@ Request the gossip options of the selected NPC
 **Returns:**
 
  -  table A table result of all text strings in the form of { result1, result2, result3 }
+
+---
+
+### SelectGossipOption (optionNumber[, skipConfirmDialogBox])
+
+Select a specific NPC gossip option
+
+**Parameters:**
+
+ - `optionNumber`: [number]  The number of the specific option to be selected
+ - `skipConfirmDialogBox`: [bool]  If the pop up confirmation dialog box should be skipped (_optional_)
 
 ---
 
