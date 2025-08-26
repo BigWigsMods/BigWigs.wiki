@@ -509,6 +509,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#checkoption-key-flag">CheckOption (key, flag)</a></td>
 	<td>Check if an option has a flag set.</td>
 </tr>
+<tr>
+	<td><a href="#canpassrolerestrictions-key">CanPassRoleRestrictions (key)</a></td>
+	<td>Check if the player passes the role restrictions for this option key.</td>
+</tr>
+<tr>
+	<td><a href="#checkflag-key-flag">CheckFlag (key, flag)</a></td>
+	<td>Check if an option key has a specific flag set.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -2106,6 +2114,35 @@ Check if an option has a flag set.
 
  - `key`:  the option key
  - `flag`: [string]  the option flag
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### CanPassRoleRestrictions (key)
+
+Check if the player passes the role restrictions for this option key.
+
+**Parameters:**
+
+ - `key`:  the option key
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### CheckFlag (key, flag)
+
+Check if an option key has a specific flag set.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `flag`: [string]  the option flag to check
 
 **Returns:**
 
