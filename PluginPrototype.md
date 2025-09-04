@@ -48,7 +48,7 @@
 	<td>Get a table that colors player names based on class.</td>
 </tr>
 <tr>
-	<td><a href="#sync-msg-extra">Sync (msg[, extra])</a></td>
+	<td><a href="#sync-msg-extra-noresend">Sync (msg[, extra[, noResend]])</a></td>
 	<td>Send an addon sync to other players.</td>
 </tr>
 </table>
@@ -174,7 +174,7 @@ Get a table that colors player names based on class.
 
 ---
 
-### Sync (msg[, extra])
+### Sync (msg[, extra[, noResend]])
 
 Send an addon sync to other players.
 
@@ -182,6 +182,7 @@ Send an addon sync to other players.
 
  - `msg`:  the sync message/prefix
  - `extra`:  other optional value you want to send (_optional_)
+ - `noResend`: [bool]  if true, no re-send will be attempted if the message fails to send (_optional_)
 
 **Usage:**
 
