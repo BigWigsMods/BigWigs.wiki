@@ -390,7 +390,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the health percentage of a unit.</td>
 </tr>
 <tr>
-	<td><a href="#getplayeraura-spellid">GetPlayerAura (spellId)</a></td>
+	<td><a href="#getplayeraura-spellid-unit">GetPlayerAura (spellId[, unit])</a></td>
 	<td>Get the aura info of the player using a spell ID.</td>
 </tr>
 <tr>
@@ -1786,13 +1786,14 @@ Get the health percentage of a unit.
 
 ---
 
-### GetPlayerAura (spellId)
+### GetPlayerAura (spellId[, unit])
 
 Get the aura info of the player using a spell ID.
 
 **Parameters:**
 
  - `spellId`: [number]  the spell ID of the aura
+ - `unit`: [string]  unit token or name, if nil checks the player (_optional_)
 
 **Returns:**
 
