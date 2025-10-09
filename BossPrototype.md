@@ -334,6 +334,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the current season.</td>
 </tr>
 <tr>
+	<td><a href="#timerunning-">Timerunning ()</a></td>
+	<td>Check if the player is Timerunning.</td>
+</tr>
+<tr>
 	<td><a href="#mobid-guid">MobId (guid)</a></td>
 	<td>Get the mob/npc id from a GUID.</td>
 </tr>
@@ -1584,6 +1588,17 @@ Get the current season.
 **Returns:**
 
  -  number
+
+---
+
+### Timerunning ()
+
+Check if the player is Timerunning.
+
+
+**Returns:**
+
+ -  boolean
 
 ---
 
