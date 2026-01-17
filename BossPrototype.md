@@ -319,15 +319,23 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#retail-">Retail ()</a></td>
-	<td>Check if on a retail server.</td>
+	<td>Check if the current game type is Retail.</td>
 </tr>
 <tr>
 	<td><a href="#classic-">Classic ()</a></td>
-	<td>Check if on a classic server.</td>
+	<td>Check if the current game type is any form of Classic.</td>
 </tr>
 <tr>
 	<td><a href="#vanilla-">Vanilla ()</a></td>
-	<td>Check if on a vanilla server.</td>
+	<td>Check if the current game type is Vanilla.</td>
+</tr>
+<tr>
+	<td><a href="#tbc-">TBC ()</a></td>
+	<td>Check if the current game type is Burning Crusade.</td>
+</tr>
+<tr>
+	<td><a href="#wrath-">Wrath ()</a></td>
+	<td>Check if the current game type is Wrath of the Lich King.</td>
 </tr>
 <tr>
 	<td><a href="#getseason-">GetSeason ()</a></td>
@@ -1549,7 +1557,7 @@ Check if in a Mythic+ difficulty instance.
 
 ### Retail ()
 
-Check if on a retail server.
+Check if the current game type is Retail.
 
 
 **Returns:**
@@ -1560,7 +1568,7 @@ Check if on a retail server.
 
 ### Classic ()
 
-Check if on a classic server.
+Check if the current game type is any form of Classic.
 
 
 **Returns:**
@@ -1571,7 +1579,29 @@ Check if on a classic server.
 
 ### Vanilla ()
 
-Check if on a vanilla server.
+Check if the current game type is Vanilla.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### TBC ()
+
+Check if the current game type is Burning Crusade.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Wrath ()
+
+Check if the current game type is Wrath of the Lich King.
 
 
 **Returns:**
