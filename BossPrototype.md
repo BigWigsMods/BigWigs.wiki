@@ -406,6 +406,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the aura info of the player using a spell ID.</td>
 </tr>
 <tr>
+	<td><a href="#getunitaura-unit-spellid">GetUnitAura (unit, spellId)</a></td>
+	<td>Get the aura info of a specific unit using a spell ID.</td>
+</tr>
+<tr>
 	<td><a href="#unitbuff-unit-spell">UnitBuff (unit, spell)</a></td>
 	<td>Get the buff info of a unit.</td>
 </tr>
@@ -1839,6 +1843,21 @@ Get the aura info of the player using a spell ID.
 
  - `spellId`: [number]  the spell ID of the aura
  - `unit`: [string]  unit token or name, if nil checks the player (_optional_)
+
+**Returns:**
+
+ -  table the table full of aura info, or nil if not found
+
+---
+
+### GetUnitAura (unit, spellId)
+
+Get the aura info of a specific unit using a spell ID.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+ - `spellId`: [number]  the spell ID of the aura
 
 **Returns:**
 
