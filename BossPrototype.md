@@ -338,6 +338,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if the current game type is Wrath of the Lich King.</td>
 </tr>
 <tr>
+	<td><a href="#cataclysm-">Cataclysm ()</a></td>
+	<td>Check if the current game type is Cataclysm.</td>
+</tr>
+<tr>
+	<td><a href="#mistsofpandaria-">MistsOfPandaria ()</a></td>
+	<td>Check if the current game type is Mists of Pandaria.</td>
+</tr>
+<tr>
 	<td><a href="#getseason-">GetSeason ()</a></td>
 	<td>Get the current season.</td>
 </tr>
@@ -1606,6 +1614,28 @@ Check if the current game type is Burning Crusade.
 ### Wrath ()
 
 Check if the current game type is Wrath of the Lich King.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Cataclysm ()
+
+Check if the current game type is Cataclysm.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### MistsOfPandaria ()
+
+Check if the current game type is Mists of Pandaria.
 
 
 **Returns:**
