@@ -94,6 +94,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the zone ID used for this module.</td>
 </tr>
 <tr>
+	<td><a href="#iszoneid-zoneid">IsZoneID (zoneId)</a></td>
+	<td>Check if a specific zone ID is registered for this module.</td>
+</tr>
+<tr>
 	<td><a href="#setjournalid-journalid">SetJournalID (journalId)</a></td>
 	<td>Set the journal id used for this module.</td>
 </tr>
@@ -1000,12 +1004,26 @@ Check if a specific encounter ID is registered this module.
 
 ### GetZoneID ()
 
-Get the zone ID used for this module.  (Negative for mapArtID, positive for instanceID)
+Get the zone ID used for this module.
 
 
 **Returns:**
 
  -  number
+
+---
+
+### IsZoneID (zoneId)
+
+Check if a specific zone ID is registered for this module.
+
+**Parameters:**
+
+ - `zoneId`: [number]  A singular specific zone ID
+
+**Returns:**
+
+ -  boolean
 
 ---
 
