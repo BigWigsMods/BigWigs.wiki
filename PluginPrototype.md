@@ -51,6 +51,10 @@
 	<td><a href="#sync-msg-extra-noresend">Sync (msg[, extra[, noResend]])</a></td>
 	<td>Send an addon sync to other players.</td>
 </tr>
+<tr>
+	<td><a href="#debug-category-">Debug (category, ...)</a></td>
+	<td>Create a log entry in the Transcriptor addon if it is running</td>
+</tr>
 </table>
 
 
@@ -190,6 +194,17 @@ Send an addon sync to other players.
 self:Sync("pluginName", data)
 
 ```
+
+---
+
+### Debug (category, ...)
+
+Create a log entry in the Transcriptor addon if it is running
+
+**Parameters:**
+
+ - `category`: [string]  the Transcriptor category to use
+ - `...`:  any number of values to concatenate into the log entry
 
 ---
 
