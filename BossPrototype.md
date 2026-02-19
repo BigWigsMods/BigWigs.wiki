@@ -1842,7 +1842,7 @@ Get the Globally Unique Identifier of a unit.
 ### UnitWithinRange (unit, range)
 
 Check whether a hostile unit is within a specific range, check is performed based on specific item ranges.
- Available Ranges: 10, 20, 30, 35, (TBC+: 40, 45, 60), (WotlK+: 100)
+ Available Ranges: 10, 20, 30, 35, 40, 100, (TBC+: 45, 60)
 
 **Parameters:**
 
