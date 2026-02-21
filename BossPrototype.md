@@ -664,11 +664,11 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Bars</th>
 </tr>
 <tr>
-	<td><a href="#bar-key-length-text-icon">Bar (key, length[, text[, icon]])</a></td>
+	<td><a href="#bar-key-length-text-icon-eventid">Bar (key, length[, text[, icon[, eventId]]])</a></td>
 	<td>Display a bar.</td>
 </tr>
 <tr>
-	<td><a href="#cdbar-key-length-text-icon">CDBar (key, length[, text[, icon]])</a></td>
+	<td><a href="#cdbar-key-length-text-icon-eventid">CDBar (key, length[, text[, icon[, eventId]]])</a></td>
 	<td>Display a cooldown bar.</td>
 </tr>
 <tr>
@@ -676,7 +676,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Display a target bar.</td>
 </tr>
 <tr>
-	<td><a href="#castbar-key-length-text-icon">CastBar (key, length[, text[, icon]])</a></td>
+	<td><a href="#castbar-key-length-text-icon-eventid">CastBar (key, length[, text[, icon[, eventId]]])</a></td>
 	<td>Display a cast bar.</td>
 </tr>
 <tr>
@@ -2573,7 +2573,7 @@ Display a target message of a single player.
 
 # Bars
 
-### Bar (key, length[, text[, icon]])
+### Bar (key, length[, text[, icon[, eventId]]])
 
 Display a bar.
 
@@ -2583,10 +2583,11 @@ Display a bar.
  - `length`:  the bar duration in seconds, or a table containing {remaining duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
+ - `eventId`:  the timeline event ID (Retail only) (_optional_)
 
 ---
 
-### CDBar (key, length[, text[, icon]])
+### CDBar (key, length[, text[, icon[, eventId]]])
 
 Display a cooldown bar.
  Indicates an unreliable duration by prefixing the time with &quot;~&quot;
@@ -2597,6 +2598,7 @@ Display a cooldown bar.
  - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
+ - `eventId`:  the timeline event ID (Retail only) (_optional_)
 
 ---
 
@@ -2614,7 +2616,7 @@ Display a target bar.
 
 ---
 
-### CastBar (key, length[, text[, icon]])
+### CastBar (key, length[, text[, icon[, eventId]]])
 
 Display a cast bar.
 
@@ -2624,6 +2626,7 @@ Display a cast bar.
  - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
+ - `eventId`:  the timeline event ID (Retail only) (_optional_)
 
 ---
 
