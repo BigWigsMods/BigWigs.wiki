@@ -36,6 +36,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if a specific mob id would enable this module.</td>
 </tr>
 <tr>
+	<td><a href="#usecustomtimers-usecustomtimers">UseCustomTimers (useCustomTimers)</a></td>
+	<td>Set this module to have custom timers and stop listening to Blizzard's timeline timers.</td>
+</tr>
+<tr>
+	<td><a href="#shouldshowbars-">ShouldShowBars ()</a></td>
+	<td>Check if this module should show custom timer bars.</td>
+</tr>
+<tr>
 	<td><a href="#setprivateaurasounds-spellidtable">SetPrivateAuraSounds (spellIDTable)</a></td>
 	<td>Set private aura spell IDs.</td>
 </tr>
@@ -853,6 +861,27 @@ Check if a specific mob id would enable this module.
 **Parameters:**
 
  - `mobId`: [number]  A singular specific mob id
+
+**Returns:**
+
+ -  true or nil
+
+---
+
+### UseCustomTimers (useCustomTimers)
+
+Set this module to have custom timers and stop listening to Blizzard&apos;s timeline timers.
+
+**Parameters:**
+
+ - `useCustomTimers`: [bool]  When true, disables listening to Blizz timeline timers
+
+---
+
+### ShouldShowBars ()
+
+Check if this module should show custom timer bars.
+
 
 **Returns:**
 
