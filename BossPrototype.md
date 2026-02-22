@@ -44,6 +44,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if this module should show custom timer bars.</td>
 </tr>
 <tr>
+	<td><a href="#shouldshowbothbars-">ShouldShowBothBars ()</a></td>
+	<td>Check if this module should show custom timer bars as well as blizzard timers.</td>
+</tr>
+<tr>
 	<td><a href="#setprivateaurasounds-spellidtable">SetPrivateAuraSounds (spellIDTable)</a></td>
 	<td>Set private aura spell IDs.</td>
 </tr>
@@ -78,6 +82,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#error-message-chatonly">Error (message, chatOnly)</a></td>
 	<td>Show an error after the encounter has ended</td>
+</tr>
+<tr>
+	<td><a href="#errorfortimelineevent-eventinfo">ErrorForTimelineEvent (eventInfo)</a></td>
+	<td>Print an error message with event information after the encounter has ended</td>
 </tr>
 </table>
 
@@ -889,6 +897,17 @@ Check if this module should show custom timer bars.
 
 ---
 
+### ShouldShowBothBars ()
+
+Check if this module should show custom timer bars as well as blizzard timers.
+
+
+**Returns:**
+
+ -  true or nil
+
+---
+
 ### SetPrivateAuraSounds (spellIDTable)
 
 Set private aura spell IDs.
@@ -991,6 +1010,16 @@ Show an error after the encounter has ended
 
  - `message`: [string]  the message to show to the user
  - `chatOnly`: [bool]  if the message should only be shown in chat, and not sent to the error handler
+
+---
+
+### ErrorForTimelineEvent (eventInfo)
+
+Print an error message with event information after the encounter has ended
+
+**Parameters:**
+
+ - `eventInfo`:  The event information table from the ENCOUNTER_TIMELINE_EVENT_ADDED events
 
 ---
 
