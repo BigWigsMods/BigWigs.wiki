@@ -76,7 +76,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Create a log entry in the Transcriptor addon if it is running</td>
 </tr>
 <tr>
-	<td><a href="#error-message">Error (message)</a></td>
+	<td><a href="#error-message-chatonly">Error (message, chatOnly)</a></td>
 	<td>Show an error after the encounter has ended</td>
 </tr>
 </table>
@@ -983,13 +983,14 @@ Create a log entry in the Transcriptor addon if it is running
 
 ---
 
-### Error (message)
+### Error (message, chatOnly)
 
 Show an error after the encounter has ended
 
 **Parameters:**
 
  - `message`: [string]  the message to show to the user
+ - `chatOnly`: [bool]  if the message should only be shown in chat, and not sent to the error handler
 
 ---
 
