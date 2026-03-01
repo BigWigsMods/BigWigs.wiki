@@ -44,10 +44,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if this module should show custom timer bars.</td>
 </tr>
 <tr>
-	<td><a href="#shouldshowbothbars-">ShouldShowBothBars ()</a></td>
-	<td>Check if this module should show custom timer bars as well as blizzard timers.</td>
-</tr>
-<tr>
 	<td><a href="#setprivateaurasounds-spellidtable">SetPrivateAuraSounds (spellIDTable)</a></td>
 	<td>Set private aura spell IDs.</td>
 </tr>
@@ -889,17 +885,6 @@ Set this module to have custom timers and stop listening to Blizzard&apos;s time
 ### ShouldShowBars ()
 
 Check if this module should show custom timer bars.
-
-
-**Returns:**
-
- -  true or nil
-
----
-
-### ShouldShowBothBars ()
-
-Check if this module should show custom timer bars as well as blizzard timers.
 
 
 **Returns:**
