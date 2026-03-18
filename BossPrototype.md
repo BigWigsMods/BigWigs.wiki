@@ -669,6 +669,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#targetmessage-key-color-player-text-icon">TargetMessage (key, color, player[, text[, icon]])</a></td>
 	<td>Display a target message of a single player.</td>
 </tr>
+<tr>
+	<td><a href="#stopblizzmessages-duration">StopBlizzMessages (duration)</a></td>
+	<td>Temporarily prevent any Blizzard boss messages from showing for the specified duration</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -2612,6 +2616,16 @@ Display a target message of a single player.
  - `player`: [string]  the player name
  - `text`:  the message text (if nil, key is used) (_optional_)
  - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
+
+---
+
+### StopBlizzMessages (duration)
+
+Temporarily prevent any Blizzard boss messages from showing for the specified duration
+
+**Parameters:**
+
+ - `duration`: [number]  the duration the block should last
 
 ---
 
