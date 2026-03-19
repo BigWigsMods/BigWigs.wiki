@@ -290,6 +290,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Color a player name based on class.</td>
 </tr>
 <tr>
+	<td><a href="#roundnumber-numbertoround-numdigits">RoundNumber (numberToRound, numDigits)</a></td>
+	<td>Round a number to specific digits</td>
+</tr>
+<tr>
 	<td><a href="#deletefromtable-table-item">DeleteFromTable (table, item)</a></td>
 	<td>Delete a specific item from a table.</td>
 </tr>
@@ -1505,6 +1509,21 @@ Color a player name based on class.
 **Returns:**
 
  -  colored player name, or table containing colored names
+
+---
+
+### RoundNumber (numberToRound, numDigits)
+
+Round a number to specific digits
+
+**Parameters:**
+
+ - `numberToRound`: [number]  the original number you want to round
+ - `numDigits`: [number]  How many digits you want to round the number to
+
+**Returns:**
+
+ -  rounded number
 
 ---
 
