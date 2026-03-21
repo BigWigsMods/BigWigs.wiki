@@ -310,6 +310,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the current instance difficulty.</td>
 </tr>
 <tr>
+	<td><a href="#difficultyname-">DifficultyName ()</a></td>
+	<td>Get the current instance difficulty.</td>
+</tr>
+<tr>
 	<td><a href="#lfr-">LFR ()</a></td>
 	<td>Check if in a Looking for Raid instance.</td>
 </tr>
@@ -1182,7 +1186,7 @@ Create a custom marking option
  - `state`: [bool]  Boolean value to represent default state
  - `markType`: [string]  The type of string to return (player, npc, npc_aura)
  - `icon`: [number]  An icon id to be used for the option texture
- - `id`:  The spell id or journal id to be translated into a name, or a string to represent an entry in the boss module locale table. &quot;test&quot; would look up L.test
+ - `id`:  The spell id or journal id to be translated into a name, or a string to represent an entry in the boss module locale table. &quot;test&quot; would look up CL.test
  - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
 
 **Returns:**
@@ -1565,6 +1569,17 @@ Get the max player count of the current instance.
 ---
 
 ### Difficulty ()
+
+Get the current instance difficulty.
+
+
+**Returns:**
+
+ -  difficulty id
+
+---
+
+### DifficultyName ()
 
 Get the current instance difficulty.
 
