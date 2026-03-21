@@ -48,6 +48,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set private aura spell IDs.</td>
 </tr>
 <tr>
+	<td><a href="#hasprivateaurasounds-">HasPrivateAuraSounds ()</a></td>
+	<td>Check if a module has private aura sounds.</td>
+</tr>
+<tr>
 	<td><a href="#getoption-key">GetOption (key)</a></td>
 	<td>Check if a module option is enabled.</td>
 </tr>
@@ -912,6 +916,17 @@ Set private aura spell IDs.
 **Parameters:**
 
  - `spellIDTable`:  the options table
+
+---
+
+### HasPrivateAuraSounds ()
+
+Check if a module has private aura sounds.
+
+
+**Returns:**
+
+ -  boolean
 
 ---
 
