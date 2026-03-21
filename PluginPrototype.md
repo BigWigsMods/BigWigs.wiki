@@ -52,7 +52,7 @@
 	<td>Send an addon sync to other players.</td>
 </tr>
 <tr>
-	<td><a href="#debug-category-">Debug (category, ...)</a></td>
+	<td><a href="#debug-">Debug (...)</a></td>
 	<td>Create a log entry in the Transcriptor addon if it is running</td>
 </tr>
 </table>
@@ -197,13 +197,12 @@ self:Sync("pluginName", data)
 
 ---
 
-### Debug (category, ...)
+### Debug (...)
 
 Create a log entry in the Transcriptor addon if it is running
 
 **Parameters:**
 
- - `category`: [string]  the Transcriptor category to use
  - `...`:  any number of values to concatenate into the log entry
 
 ---
