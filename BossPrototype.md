@@ -315,7 +315,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#difficultyname-">DifficultyName ()</a></td>
-	<td>Get the current instance difficulty.</td>
+	<td>Get the current instance difficulty name in English.</td>
 </tr>
 <tr>
 	<td><a href="#lfr-">LFR ()</a></td>
@@ -1596,7 +1596,7 @@ Get the current instance difficulty.
 
 ### DifficultyName ()
 
-Get the current instance difficulty.
+Get the current instance difficulty name in English.
 
 
 **Returns:**
