@@ -55,6 +55,10 @@
 	<td><a href="#debug-">Debug (...)</a></td>
 	<td>Create a log entry in the Transcriptor addon if it is running</td>
 </tr>
+<tr>
+	<td><a href="#print-msg">Print (msg)</a></td>
+	<td>Print a message to the chat frame with the BigWigs prefix</td>
+</tr>
 </table>
 
 
@@ -204,6 +208,16 @@ Create a log entry in the Transcriptor addon if it is running
 **Parameters:**
 
  - `...`:  any number of values to concatenate into the log entry
+
+---
+
+### Print (msg)
+
+Print a message to the chat frame with the BigWigs prefix
+
+**Parameters:**
+
+ - `msg`: [string]  the message to print to the chat frame
 
 ---
 
