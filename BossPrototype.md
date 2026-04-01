@@ -36,7 +36,23 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if a specific mob id would enable this module.</td>
 </tr>
 <tr>
-	<td><a href="#usecustomtimers-usecustomtimers">UseCustomTimers (useCustomTimers)</a></td>
+	<td><a href="#settrashmodule-istrashmodule">SetTrashModule (isTrashModule)</a></td>
+	<td>Mark this module as being a module for trash mobs</td>
+</tr>
+<tr>
+	<td><a href="#istrashmodule-">IsTrashModule ()</a></td>
+	<td>Check if this is a module for trash mobs</td>
+</tr>
+<tr>
+	<td><a href="#setworldmodule-isworldmodule">SetWorldModule (isWorldModule)</a></td>
+	<td>Mark this module as being a module for world bosses</td>
+</tr>
+<tr>
+	<td><a href="#isworldmodule-">IsWorldModule ()</a></td>
+	<td>Check if this is a module for world bosses</td>
+</tr>
+<tr>
+	<td><a href="#usecustomtimers-usecustomtimers-noafterbosserror">UseCustomTimers (useCustomTimers, noAfterBossError)</a></td>
 	<td>Set this module to have custom timers and stop listening to Blizzard's timeline timers.</td>
 </tr>
 <tr>
@@ -128,10 +144,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#getrespawntime-">GetRespawnTime ()</a></td>
 	<td>Get the time in seconds before the boss respawns after a wipe.</td>
-</tr>
-<tr>
-	<td><a href="#worldboss">worldBoss</a></td>
-	<td>The NPC/mob id of the world boss.</td>
 </tr>
 <tr>
 	<td><a href="#othermenu">otherMenu</a></td>
@@ -888,13 +900,56 @@ Check if a specific mob id would enable this module.
 
 ---
 
-### UseCustomTimers (useCustomTimers)
+### SetTrashModule (isTrashModule)
+
+Mark this module as being a module for trash mobs
+
+**Parameters:**
+
+ - `isTrashModule`: [bool]  If true, this module is marked as a trash module and the display name is changed to &quot;Trash&quot;
+
+---
+
+### IsTrashModule ()
+
+Check if this is a module for trash mobs
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### SetWorldModule (isWorldModule)
+
+Mark this module as being a module for world bosses
+
+**Parameters:**
+
+ - `isWorldModule`: [bool]  If true, this module is marked as a world module
+
+---
+
+### IsWorldModule ()
+
+Check if this is a module for world bosses
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### UseCustomTimers (useCustomTimers, noAfterBossError)
 
 Set this module to have custom timers and stop listening to Blizzard&apos;s timeline timers.
 
 **Parameters:**
 
  - `useCustomTimers`: [bool]  When true, disables listening to Blizz timeline timers
+ - `noAfterBossError`: [bool]  When true, no error will be shown to the user at the end of the boss encounter if :ErrorForTimelineEvent was triggered
 
 ---
 
@@ -1139,14 +1194,6 @@ Get the time in seconds before the boss respawns after a wipe.
 **Returns:**
 
  -  number
-
----
-
-### worldBoss
-
-The NPC/mob id of the world boss.
- Used to specify that a module is for a world boss, not an instance boss.
-
 
 ---
 
