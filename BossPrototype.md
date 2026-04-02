@@ -697,6 +697,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#stopblizzmessages-duration">StopBlizzMessages (duration)</a></td>
 	<td>Temporarily prevent any Blizzard boss messages from showing for the specified duration</td>
 </tr>
+<tr>
+	<td><a href="#blockbossemotes-">BlockBossEmotes ()</a></td>
+	<td>Prevent any middle-screen boss emotes from showing.</td>
+</tr>
+<tr>
+	<td><a href="#allowbossemotes-">AllowBossEmotes ()</a></td>
+	<td>Allow middle-screen boss emotes to show, use after blocking them.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -2722,6 +2730,23 @@ Temporarily prevent any Blizzard boss messages from showing for the specified du
 **Parameters:**
 
  - `duration`: [number]  the duration the block should last
+
+---
+
+### BlockBossEmotes ()
+
+Prevent any middle-screen boss emotes from showing.
+ Only allowed for trash or world modules, normal modules do this automatically.
+ If your module doesn&apos;t disable, you will need to manually allow them again.
+
+
+---
+
+### AllowBossEmotes ()
+
+Allow middle-screen boss emotes to show, use after blocking them.
+ This will be called automatically on module disable, so you don&apos;t need to call this unless your module doesn&apos;t disable itself.
+
 
 ---
 
