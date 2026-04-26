@@ -168,6 +168,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the current localization strings.</td>
 </tr>
 <tr>
+	<td><a href="#setdefaultlocale-localetable">SetDefaultLocale (localeTable)</a></td>
+	<td>Set the default locale table.</td>
+</tr>
+<tr>
 	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
 	<td>Create a custom marking option</td>
 </tr>
@@ -1244,6 +1248,16 @@ Get the current localization strings.
 **Returns:**
 
  -  keyed table of localized strings
+
+---
+
+### SetDefaultLocale (localeTable)
+
+Set the default locale table.
+
+**Parameters:**
+
+ - `localeTable`:  the default locale table
 
 ---
 
