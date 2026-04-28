@@ -702,6 +702,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Temporarily prevent any Blizzard boss messages from showing for the specified duration</td>
 </tr>
 <tr>
+	<td><a href="#personalmessagefromblizzmessage-duration-key-localestring-text-icon">PersonalMessageFromBlizzMessage (duration, key[, localeString[, text[, icon]]])</a></td>
+	<td>Temporarily replace the next Blizzard boss message with a personal message in blue</td>
+</tr>
+<tr>
 	<td><a href="#blockbossemotes-">BlockBossEmotes ()</a></td>
 	<td>Prevent any middle-screen boss emotes from showing.</td>
 </tr>
@@ -2744,6 +2748,20 @@ Temporarily prevent any Blizzard boss messages from showing for the specified du
 **Parameters:**
 
  - `duration`: [number]  the duration the block should last
+
+---
+
+### PersonalMessageFromBlizzMessage (duration, key[, localeString[, text[, icon]]])
+
+Temporarily replace the next Blizzard boss message with a personal message in blue
+
+**Parameters:**
+
+ - `duration`: [number]  the duration the block should last
+ - `key`:  the option key
+ - `localeString`:  if nil then the &quot;%s on YOU&quot; string will be used, if false then the text field will be printed directly, otherwise the common locale will be referenced via CL[localeString] (_optional_)
+ - `text`:  the message text (if nil, key is used, if true, the raw Blizzard message is used) (_optional_)
+ - `icon`:  the message icon (spell id or texture name or true to use the Blizzard provided icon) (_optional_)
 
 ---
 
