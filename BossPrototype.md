@@ -172,6 +172,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set the default locale table.</td>
 </tr>
 <tr>
+	<td><a href="#getrename-key-position">GetRename (key, position)</a></td>
+	<td>Get the rename assosiated with this key and position.</td>
+</tr>
+<tr>
+	<td><a href="#setrenames-renamestable">SetRenames (renamesTable)</a></td>
+	<td>Assign a list of spell renames.</td>
+</tr>
+<tr>
 	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
 	<td>Create a custom marking option</td>
 </tr>
@@ -1262,6 +1270,31 @@ Set the default locale table.
 **Parameters:**
 
  - `localeTable`:  the default locale table
+
+---
+
+### GetRename (key, position)
+
+Get the rename assosiated with this key and position.
+
+**Parameters:**
+
+ - `key`
+ - `position`
+
+**Returns:**
+
+ -  string
+
+---
+
+### SetRenames (renamesTable)
+
+Assign a list of spell renames.
+
+**Parameters:**
+
+ - `renamesTable`:  the table storing the renames
 
 ---
 
