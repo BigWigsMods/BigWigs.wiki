@@ -173,7 +173,27 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#getrename-key-position">GetRename (key, position)</a></td>
-	<td>Get the rename assosiated with this key and position.</td>
+	<td>Get the current rename for this key and position.</td>
+</tr>
+<tr>
+	<td><a href="#getrenamedefault-key-position">GetRenameDefault (key, position)</a></td>
+	<td>Get the default rename for this key and position.</td>
+</tr>
+<tr>
+	<td><a href="#getrenamenote-key-position">GetRenameNote (key, position)</a></td>
+	<td>Get the note assosiated with this rename using its key and position.</td>
+</tr>
+<tr>
+	<td><a href="#getrenamecount-key">GetRenameCount (key)</a></td>
+	<td>Get the amount of renames for this key.</td>
+</tr>
+<tr>
+	<td><a href="#getrenameoriginal-key">GetRenameOriginal (key)</a></td>
+	<td>Get the original name assosiated with this rename using its key</td>
+</tr>
+<tr>
+	<td><a href="#hasrenames-">HasRenames ()</a></td>
+	<td>Check if this module has a list of spell renames</td>
 </tr>
 <tr>
 	<td><a href="#setrenames-renamestable">SetRenames (renamesTable)</a></td>
@@ -1275,7 +1295,7 @@ Set the default locale table.
 
 ### GetRename (key, position)
 
-Get the rename assosiated with this key and position.
+Get the current rename for this key and position.
 
 **Parameters:**
 
@@ -1285,6 +1305,75 @@ Get the rename assosiated with this key and position.
 **Returns:**
 
  -  string
+
+---
+
+### GetRenameDefault (key, position)
+
+Get the default rename for this key and position.
+
+**Parameters:**
+
+ - `key`
+ - `position`
+
+**Returns:**
+
+ -  string or number (spell ID)
+
+---
+
+### GetRenameNote (key, position)
+
+Get the note assosiated with this rename using its key and position.
+
+**Parameters:**
+
+ - `key`
+ - `position`
+
+**Returns:**
+
+ -  string (note) if one exists, or nil
+
+---
+
+### GetRenameCount (key)
+
+Get the amount of renames for this key.
+
+**Parameters:**
+
+ - `key`
+
+**Returns:**
+
+ -  number or nil
+
+---
+
+### GetRenameOriginal (key)
+
+Get the original name assosiated with this rename using its key
+
+**Parameters:**
+
+ - `key`
+
+**Returns:**
+
+ -  string or number (spell ID)
+
+---
+
+### HasRenames ()
+
+Check if this module has a list of spell renames
+
+
+**Returns:**
+
+ -  boolean
 
 ---
 
