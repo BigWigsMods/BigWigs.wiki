@@ -181,7 +181,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#getrenamenote-key-position">GetRenameNote (key, position)</a></td>
-	<td>Get the note assosiated with this rename using its key and position.</td>
+	<td>Get the note associated with this rename using its key and position.</td>
 </tr>
 <tr>
 	<td><a href="#getrenamecount-key">GetRenameCount (key)</a></td>
@@ -189,7 +189,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 </tr>
 <tr>
 	<td><a href="#getrenameoriginal-key">GetRenameOriginal (key)</a></td>
-	<td>Get the original name assosiated with this rename using its key</td>
+	<td>Get the original name associated with this rename using its key</td>
 </tr>
 <tr>
 	<td><a href="#hasrenames-">HasRenames ()</a></td>
@@ -1325,7 +1325,7 @@ Get the default rename for this key and position.
 
 ### GetRenameNote (key, position)
 
-Get the note assosiated with this rename using its key and position.
+Get the note associated with this rename using its key and position.
 
 **Parameters:**
 
@@ -1354,7 +1354,7 @@ Get the amount of renames for this key.
 
 ### GetRenameOriginal (key)
 
-Get the original name assosiated with this rename using its key
+Get the original name associated with this rename using its key
 
 **Parameters:**
 
@@ -1401,7 +1401,7 @@ Create a custom marking option
 
 **Returns:**
 
- -  an option string to be used in conjuction with :GetOption
+ -  an option string to be used in conjunction with :GetOption
 
 ---
 
@@ -1417,7 +1417,7 @@ Create a custom auto talk option
 
 **Returns:**
 
- -  an option string to be used in conjuction with :GetOption
+ -  an option string to be used in conjunction with :GetOption
 
 ---
 
