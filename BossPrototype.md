@@ -171,6 +171,12 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#setdefaultlocale-localetable">SetDefaultLocale (localeTable)</a></td>
 	<td>Set the default locale table.</td>
 </tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Renames</th>
+</tr>
 <tr>
 	<td><a href="#getrename-key-position">GetRename (key, position)</a></td>
 	<td>Get the current rename for this key and position.</td>
@@ -190,6 +196,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#getrenameoriginal-key">GetRenameOriginal (key)</a></td>
 	<td>Get the original name associated with this rename using its key</td>
+</tr>
+<tr>
+	<td><a href="#isrenameavailable-key">IsRenameAvailable (key)</a></td>
+	<td>Check if this module has a rename set for this key</td>
 </tr>
 <tr>
 	<td><a href="#hasrenames-">HasRenames ()</a></td>
@@ -1293,6 +1303,8 @@ Set the default locale table.
 
 ---
 
+# Renames
+
 ### GetRename (key, position)
 
 Get the current rename for this key and position.
@@ -1348,7 +1360,7 @@ Get the amount of renames for this key.
 
 **Returns:**
 
- -  number or nil
+ -  number
 
 ---
 
@@ -1363,6 +1375,20 @@ Get the original name associated with this rename using its key
 **Returns:**
 
  -  string or number (spell ID)
+
+---
+
+### IsRenameAvailable (key)
+
+Check if this module has a rename set for this key
+
+**Parameters:**
+
+ - `key`
+
+**Returns:**
+
+ -  boolean
 
 ---
 
