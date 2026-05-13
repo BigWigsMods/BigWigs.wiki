@@ -562,10 +562,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if your talent tree role is RANGED.</td>
 </tr>
 <tr>
-	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
-	<td>Check if your talent tree role is TANK.</td>
-</tr>
-<tr>
 	<td><a href="#tanking-targetunit-sourceunitplayer">Tanking (targetUnit[, sourceUnit="player"])</a></td>
 	<td>Check if you are tanking a specific NPC unit.</td>
 </tr>
@@ -576,6 +572,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#threattarget-sourceunit-targetunit">ThreatTarget (sourceUnit[, targetUnit])</a></td>
 	<td>Check if a player is the current threat target of a specific NPC, or any available NPC.</td>
+</tr>
+<tr>
+	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
+	<td>Check if your talent tree role is TANK.</td>
 </tr>
 <tr>
 	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
@@ -2374,20 +2374,6 @@ Check if your talent tree role is RANGED.
 
 ---
 
-### Tank ([unit="player"])
-
-Check if your talent tree role is TANK.
-
-**Parameters:**
-
- - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames. (*default*: "player")
-
-**Returns:**
-
- -  boolean
-
----
-
 ### Tanking (targetUnit[, sourceUnit="player"])
 
 Check if you are tanking a specific NPC unit.
@@ -2426,6 +2412,20 @@ Check if a player is the current threat target of a specific NPC, or any availab
 
  - `sourceUnit`: [string]  the unit token of the player you want the threat target status of
  - `targetUnit`: [string]  the unit token of the specific NPC you want to check against, otherwise use nil to check all available NPCs (_optional_)
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### Tank ([unit="player"])
+
+Check if your talent tree role is TANK.
+
+**Parameters:**
+
+ - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames. (*default*: "player")
 
 **Returns:**
 
