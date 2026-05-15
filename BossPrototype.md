@@ -186,6 +186,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the default rename for this key and position.</td>
 </tr>
 <tr>
+	<td><a href="#isrenamedefault-key-position">IsRenameDefault (key, position)</a></td>
+	<td>Check if the rename for this key and position is currently set to default.</td>
+</tr>
+<tr>
 	<td><a href="#getrenamenote-key-position">GetRenameNote (key, position)</a></td>
 	<td>Get the note associated with this rename using its key and position.</td>
 </tr>
@@ -196,6 +200,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#getrenameoriginal-key">GetRenameOriginal (key)</a></td>
 	<td>Get the original name associated with this rename using its key</td>
+</tr>
+<tr>
+	<td><a href="#isrenameoriginal-key-position">IsRenameOriginal (key, position)</a></td>
+	<td>Check if the rename for this key and position is currently set to the original.</td>
 </tr>
 <tr>
 	<td><a href="#isrenameavailable-key">IsRenameAvailable (key)</a></td>
@@ -1335,6 +1343,21 @@ Get the default rename for this key and position.
 
 ---
 
+### IsRenameDefault (key, position)
+
+Check if the rename for this key and position is currently set to default.
+
+**Parameters:**
+
+ - `key`
+ - `position`
+
+**Returns:**
+
+ -  boolean
+
+---
+
 ### GetRenameNote (key, position)
 
 Get the note associated with this rename using its key and position.
@@ -1375,6 +1398,21 @@ Get the original name associated with this rename using its key
 **Returns:**
 
  -  string or number (spell ID)
+
+---
+
+### IsRenameOriginal (key, position)
+
+Check if the rename for this key and position is currently set to the original.
+
+**Parameters:**
+
+ - `key`
+ - `position`
+
+**Returns:**
+
+ -  boolean
 
 ---
 
