@@ -198,7 +198,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the amount of renames for this key.</td>
 </tr>
 <tr>
-	<td><a href="#getrenameoriginal-key">GetRenameOriginal (key)</a></td>
+	<td><a href="#getrenameoriginal-key-position">GetRenameOriginal (key, position)</a></td>
 	<td>Get the original name associated with this rename using its key</td>
 </tr>
 <tr>
@@ -1387,13 +1387,14 @@ Get the amount of renames for this key.
 
 ---
 
-### GetRenameOriginal (key)
+### GetRenameOriginal (key, position)
 
 Get the original name associated with this rename using its key
 
 **Parameters:**
 
  - `key`
+ - `position`
 
 **Returns:**
 
