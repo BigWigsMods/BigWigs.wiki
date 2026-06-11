@@ -582,15 +582,15 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if a player is the current threat target of a specific NPC, or any available NPC.</td>
 </tr>
 <tr>
-	<td><a href="#tank-unitplayer">Tank ([unit="player"])</a></td>
+	<td><a href="#tank-playername-unittoken">Tank ([playerName[, unitToken]])</a></td>
 	<td>Check if your talent tree role is TANK.</td>
 </tr>
 <tr>
-	<td><a href="#healer-unitplayer">Healer ([unit="player"])</a></td>
+	<td><a href="#healer-playername-unittoken">Healer ([playerName[, unitToken]])</a></td>
 	<td>Check if your talent tree role is HEALER.</td>
 </tr>
 <tr>
-	<td><a href="#damager-unitplayer">Damager ([unit="player"])</a></td>
+	<td><a href="#damager-playername-unittoken">Damager ([playerName[, unitToken]])</a></td>
 	<td>Check if your talent tree role is DAMAGER.</td>
 </tr>
 <tr>
@@ -2458,13 +2458,14 @@ Check if a player is the current threat target of a specific NPC, or any availab
 
 ---
 
-### Tank ([unit="player"])
+### Tank ([playerName[, unitToken]])
 
 Check if your talent tree role is TANK.
 
 **Parameters:**
 
- - `unit`: [string]  check if the chosen role of another unit is set to TANK, or if that unit is listed in the MAINTANK frames. (*default*: "player")
+ - `playerName`: [string]  check if the chosen role of a specific player is set to TANK according to LibSpecialization data (_optional_)
+ - `unitToken`: [string]  check if the chosen role of a specific unit token is set to TANK according to Blizz MAINTANK frames or custom role selection (_optional_)
 
 **Returns:**
 
@@ -2472,13 +2473,14 @@ Check if your talent tree role is TANK.
 
 ---
 
-### Healer ([unit="player"])
+### Healer ([playerName[, unitToken]])
 
 Check if your talent tree role is HEALER.
 
 **Parameters:**
 
- - `unit`: [string]  check if the chosen role of another unit is set to HEALER. (*default*: "player")
+ - `playerName`: [string]  check if the chosen role of a specific player is set to HEALER according to LibSpecialization data (_optional_)
+ - `unitToken`: [string]  check if the chosen role of a specific unit token is set to HEALER according to Blizz custom role selection (_optional_)
 
 **Returns:**
 
@@ -2486,13 +2488,14 @@ Check if your talent tree role is HEALER.
 
 ---
 
-### Damager ([unit="player"])
+### Damager ([playerName[, unitToken]])
 
 Check if your talent tree role is DAMAGER.
 
 **Parameters:**
 
- - `unit`: [string]  check if the chosen role of another unit is set to DAMAGER. (*default*: "player")
+ - `playerName`: [string]  check if the chosen role of a specific player is set to DAMAGER according to LibSpecialization data (_optional_)
+ - `unitToken`: [string]  check if the chosen role of a specific unit token is set to DAMAGER according to Blizz custom role selection (_optional_)
 
 **Returns:**
 
