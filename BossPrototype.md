@@ -748,6 +748,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Temporarily prevent any Blizzard boss messages from showing for the specified duration</td>
 </tr>
 <tr>
+	<td><a href="#secrettargetmessage-key-color-info-text-icon">SecretTargetMessage (key, color, info[, text[, icon]])</a></td>
+	<td>Similar to TargetMessage but expects the player name to be a secret</td>
+</tr>
+<tr>
 	<td><a href="#personalmessagefromblizzmessage-key-duration-localestring-text-icon-mustdefinetarget-callbackifonme">PersonalMessageFromBlizzMessage (key, duration[, localeString[, text[, icon[, mustDefineTarget[, callbackIfOnMe]]]]])</a></td>
 	<td>Temporarily replace the next Blizzard boss message with a personal message in blue</td>
 </tr>
@@ -2938,6 +2942,20 @@ Temporarily prevent any Blizzard boss messages from showing for the specified du
 **Parameters:**
 
  - `duration`: [number]  the duration the block should last
+
+---
+
+### SecretTargetMessage (key, color, info[, text[, icon]])
+
+Similar to TargetMessage but expects the player name to be a secret
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `info`:  this is the table containing the player data, the one provided by the ENCOUNTER_WARNING event
+ - `text`:  the message text (if nil, key is used) (_optional_)
+ - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
 
 ---
 
