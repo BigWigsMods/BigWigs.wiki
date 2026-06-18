@@ -930,6 +930,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Return a string as a formatted abbreviated number.</td>
 </tr>
 <tr>
+	<td><a href="#isunitblockedfromwipehealthcheck-creatureid">IsUnitBlockedFromWipeHealthCheck (creatureID)</a></td>
+	<td>Check if this unit should not be shown in the wipe health check.</td>
+</tr>
+<tr>
+	<td><a href="#setblockedunitsforwipehealthcheck-listofunits">SetBlockedUnitsForWipeHealthCheck (listOfUnits)</a></td>
+	<td>Assign a list of units that should never show in the wipe health check.</td>
+</tr>
+<tr>
 	<td><a href="#berserk-seconds-nomessages-customboss-customberserk-customfinalmessage-custombartext">Berserk (seconds[, noMessages[, customBoss[, customBerserk[, customFinalMessage[, customBarText]]]]])</a></td>
 	<td>Start a "berserk" bar, and optionally also show an engage message, and multiple reminder messages.</td>
 </tr>
@@ -3413,6 +3421,30 @@ Return a string as a formatted abbreviated number.
 **Returns:**
 
  -  string the formatted string e.g. 10M or 10K
+
+---
+
+### IsUnitBlockedFromWipeHealthCheck (creatureID)
+
+Check if this unit should not be shown in the wipe health check.
+
+**Parameters:**
+
+ - `creatureID`: [number]  the creature ID to check
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### SetBlockedUnitsForWipeHealthCheck (listOfUnits)
+
+Assign a list of units that should never show in the wipe health check.
+
+**Parameters:**
+
+ - `listOfUnits`:  the table storing the list of units via creature IDs e.g. {[12345] = true}
 
 ---
 
