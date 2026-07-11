@@ -298,6 +298,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Engage/wipe checking and unit scanning</th>
 </tr>
 <tr>
+	<td><a href="#isanyencounterinprogress-">IsAnyEncounterInProgress ()</a></td>
+	<td>Return the result of Blizzard's IsEncounterInProgress() function</td>
+</tr>
+<tr>
 	<td><a href="#registerbossevent-bossid-func">RegisterBossEvent (bossID, func)</a></td>
 	<td>Register a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event for the specified boss ID.</td>
 </tr>
@@ -1646,6 +1650,13 @@ Unregister a callback for widget events.
 ---
 
 # Engage/wipe checking and unit scanning
+
+### IsAnyEncounterInProgress ()
+
+Return the result of Blizzard&apos;s IsEncounterInProgress() function
+
+
+---
 
 ### RegisterBossEvent (bossID, func)
 
