@@ -217,6 +217,56 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#setrenames-renamestable">SetRenames (renamesTable)</a></td>
 	<td>Assign a list of spell renames.</td>
 </tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Auras</th>
+</tr>
+<tr>
+	<td><a href="#getauraappliedsound-spellid">GetAuraAppliedSound (spellID)</a></td>
+	<td>Get the current aura applied sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauraapplieddosesound-spellid">GetAuraAppliedDoseSound (spellID)</a></td>
+	<td>Get the current aura applied dose sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauraremovedsound-spellid">GetAuraRemovedSound (spellID)</a></td>
+	<td>Get the current aura removed sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauraappliedsounddefault-spellid">GetAuraAppliedSoundDefault (spellID)</a></td>
+	<td>Get the default aura applied sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauraapplieddosesounddefault-spellid">GetAuraAppliedDoseSoundDefault (spellID)</a></td>
+	<td>Get the default aura applied dose sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauraremovedsounddefault-spellid">GetAuraRemovedSoundDefault (spellID)</a></td>
+	<td>Get the default aura removed sound.</td>
+</tr>
+<tr>
+	<td><a href="#getauranote-spellid">GetAuraNote (spellID)</a></td>
+	<td>Get the aura note.</td>
+</tr>
+<tr>
+	<td><a href="#getauralist-">GetAuraList ()</a></td>
+	<td>Get the list of auras for this module.</td>
+</tr>
+<tr>
+	<td><a href="#isauradataavailable-spellid">IsAuraDataAvailable (spellID)</a></td>
+	<td>Check if this module has a aura data set for this spellID</td>
+</tr>
+<tr>
+	<td><a href="#hasauradata-">HasAuraData ()</a></td>
+	<td>Check if this module has any aura data.</td>
+</tr>
+<tr>
+	<td><a href="#setauradata-auradatatable">SetAuraData (auraDataTable)</a></td>
+	<td>Assign aura data to this module.</td>
+</tr>
 <tr>
 	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
 	<td>Create a custom marking option</td>
@@ -1465,6 +1515,152 @@ Assign a list of spell renames.
 **Parameters:**
 
  - `renamesTable`:  the table storing the renames
+
+---
+
+# Auras
+
+### GetAuraAppliedSound (spellID)
+
+Get the current aura applied sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraAppliedDoseSound (spellID)
+
+Get the current aura applied dose sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraRemovedSound (spellID)
+
+Get the current aura removed sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraAppliedSoundDefault (spellID)
+
+Get the default aura applied sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string
+
+---
+
+### GetAuraAppliedDoseSoundDefault (spellID)
+
+Get the default aura applied dose sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraRemovedSoundDefault (spellID)
+
+Get the default aura removed sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string
+
+---
+
+### GetAuraNote (spellID)
+
+Get the aura note.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraList ()
+
+Get the list of auras for this module.
+
+
+**Returns:**
+
+ -  table
+
+---
+
+### IsAuraDataAvailable (spellID)
+
+Check if this module has a aura data set for this spellID
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### HasAuraData ()
+
+Check if this module has any aura data.
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### SetAuraData (auraDataTable)
+
+Assign aura data to this module.
+
+**Parameters:**
+
+ - `auraDataTable`:  the table storing the aura data
 
 ---
 
