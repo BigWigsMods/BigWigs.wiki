@@ -1,5 +1,3 @@
-# Missing Localization
-
 | File | Missing |
 |---|---|
 | BigWigs/Locales/esMX.lua | 35 |
