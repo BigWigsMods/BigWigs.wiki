@@ -10,24 +10,27 @@ It also goes without saying, but if you need any help, feel free to ask on
 PS. If you really have some spare time, consider translating for [LittleWigs](https://github.com/BigWigsMods/LittleWigs)
 as well. (Just the current expansion is fine :sweat_smile:)
 
-## Hacking on files locally
+## Locale codes
 
-You know how to use Git. You may even have the repo forked.
+Files are named using culture/locale codes. Here is a [list of locales](https://warcraft.wiki.gg/wiki/API_GetLocale)
+that World of Warcraft supports:
 
-But where are the locale files?
+| Locale | Description |
+|---|---|
+| enUS | English (United State) |
+| deDE | German (Germany) |
+| esES | Spanish (Spain) |
+| esMX | Spanish (Mexico) |
+| frFR | French (France) |
+| itIT | Italian (Italy) |
+| koKR | Korean (Korea) |
+| ptBR | Portuguese (Brazil) |
+| ruRU | Russian (Russia) |
+| zhCN | Chinese (Simplified, PRC) |
+| zhTW | Chinese (Traditional, Taiwan) |
 
-Here:
-
-    Core/Locales/common.[locale].lua
-    Locales/[locale].lua
-    Plugins/Locales/[locale].lua
-
-And here:
-
-    [raid]/Locales/[locale].lua
-
-I'm not going to do a guide on how to maintain a fork, but if you're fuzzy on
-how pull requests work, you can check out [Creating a pull request from a fork](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) on GitHub.
+When you see `[locale]`, it is refering to the locale code for the language you
+want to update.
 
 ## Updating files on GitHub through the web editor
 
@@ -58,11 +61,12 @@ changes!
 
 ### Committing changes
 
-To find which files might need to be updated for your locale click on `Find
-file` to open the file finder and type in your locale followed by `.lua`. This
-should list all of the locale files for your locale.
+All the locale files for the main BigWigs addon are in the `Locales/` folder.
+There are three files that we need help translating:
 
-![File finder](file-finder.gif)
+- `[locale].lua`: The text you see when you open BigWigs settings
+- `[locale]_bosses.lua`: Boss specific option, message, and bar text
+- `[locale]_common.lua`: Shared option, message, and bar text
 
 After picking a file, make sure the correct branch is selected in the dropdown
 to the left of the file name, then click the edit button to start editing.
@@ -127,13 +131,25 @@ After your changes are merged, GitHub will show a button to delete the branch
 (assuming you created one) in the pull request. Is it safe to click it? Go
 ahead, if you need to make more changes you can always create another one.
 
-In fact if you don't plan on downloading Git to use locally, it's probably best
-to just delete your fork entirely as GitHub doesn't offer an easy way to keep
-the fork up-to-date with the repository it came from.
-
-To delete the fork, click on the `Settings` tab, scroll all the way down to the
-Danger Zone and click `Delete this repository`. The next time you want
-contribute, you'll just have to fork again. Easy peasy.
+I'm not going to go into how to maintain a fork, but if you're fuzzy on how
+pull requests work, you can check out [Creating a pull request from a fork](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) on GitHub.
 
 If you'd like to learn more about Git, you can check out the [Git and GitHub learning resource](https://help.github.com/articles/git-and-github-learning-resources/)
 on GitHub.
+
+## Hacking on files locally
+
+You know how to use Git. You may even have the repo forked.
+
+But where are the locale files?
+
+For BigWigs:
+
+    Locales/[locale].lua
+    Locales/[locale]_bosses.lua
+    Locales/[locale]_common.lua
+
+For LittleWigs and old content:
+
+    !Locales/[locale].lua
+    [instance]/Locales/[locale].lua
