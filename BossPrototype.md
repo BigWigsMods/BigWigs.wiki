@@ -810,6 +810,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Temporarily replace the next Blizzard boss message with a personal message in blue</td>
 </tr>
 <tr>
+	<td><a href="#secretmessage-key-color-spellid">SecretMessage (key, color, spellId)</a></td>
+	<td>Show a message for a secret spellId.</td>
+</tr>
+<tr>
 	<td><a href="#blockbossemotes-">BlockBossEmotes ()</a></td>
 	<td>Prevent any middle-screen boss emotes from showing.</td>
 </tr>
@@ -3187,6 +3191,18 @@ Temporarily replace the next Blizzard boss message with a personal message in bl
  - `icon`:  the message icon (spell id or texture name or true to use the Blizzard provided icon) (_optional_)
  - `mustDefineTarget`: [bool]  if true, a message will only be shown if Blizzard defines a player target in the boss message (_optional_)
  - `callbackIfOnMe`:  an optional function to run (_optional_)
+
+---
+
+### SecretMessage (key, color, spellId)
+
+Show a message for a secret spellId.
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `color`: [string]  the message color category
+ - `spellId`: [number]  the secret spellId from which the icon and text are derived.
 
 ---
 
