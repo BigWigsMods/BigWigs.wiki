@@ -248,12 +248,28 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the default aura removed sound.</td>
 </tr>
 <tr>
+	<td><a href="#getauraduration-spellid">GetAuraDuration (spellID)</a></td>
+	<td>Get the aura duration.</td>
+</tr>
+<tr>
 	<td><a href="#getauranote-spellid">GetAuraNote (spellID)</a></td>
 	<td>Get the aura note.</td>
 </tr>
 <tr>
-	<td><a href="#getauralist-">GetAuraList ()</a></td>
-	<td>Get the list of auras for this module.</td>
+	<td><a href="#getauraheader-spellid">GetAuraHeader (spellID)</a></td>
+	<td>Get the aura header.</td>
+</tr>
+<tr>
+	<td><a href="#getauracount-">GetAuraCount ()</a></td>
+	<td>Get the total number of auras for this module.</td>
+</tr>
+<tr>
+	<td><a href="#getauraspellid-index">GetAuraSpellID (index)</a></td>
+	<td>Get the spell ID of an aura based on its index in the aura list.</td>
+</tr>
+<tr>
+	<td><a href="#getauraspellidtoindexlist-">GetAuraSpellIDToIndexList ()</a></td>
+	<td>Get the list of all spell IDs using the aura system for this module.</td>
 </tr>
 <tr>
 	<td><a href="#isauradataavailable-spellid">IsAuraDataAvailable (spellID)</a></td>
@@ -1608,6 +1624,20 @@ Get the default aura removed sound.
 
 ---
 
+### GetAuraDuration (spellID)
+
+Get the aura duration.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  number or nil
+
+---
+
 ### GetAuraNote (spellID)
 
 Get the aura note.
@@ -1622,9 +1652,48 @@ Get the aura note.
 
 ---
 
-### GetAuraList ()
+### GetAuraHeader (spellID)
 
-Get the list of auras for this module.
+Get the aura header.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraCount ()
+
+Get the total number of auras for this module.
+
+
+**Returns:**
+
+ -  number
+
+---
+
+### GetAuraSpellID (index)
+
+Get the spell ID of an aura based on its index in the aura list.
+
+**Parameters:**
+
+ - `index`
+
+**Returns:**
+
+ -  number or nil
+
+---
+
+### GetAuraSpellIDToIndexList ()
+
+Get the list of all spell IDs using the aura system for this module.
 
 
 **Returns:**
