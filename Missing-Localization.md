@@ -8,7 +8,6 @@
 | BigWigs/Locales/itIT.lua | 364 |
 | BigWigs/Locales/itIT_bosses.lua | 3 |
 | BigWigs/Locales/itIT_common.lua | 70 |
-| BigWigs/Locales/koKR_bosses.lua | 3 |
 | BigWigs/Locales/ptBR.lua | 25 |
 | BigWigs/Locales/ptBR_bosses.lua | 3 |
 | BigWigs/Locales/ptBR_common.lua | 50 |
