@@ -2,7 +2,6 @@
 |---|---|
 | BigWigs/Locales/deDE_bosses.lua | 3 |
 | BigWigs/Locales/esES_bosses.lua | 3 |
-| BigWigs/Locales/esMX.lua | 35 |
 | BigWigs/Locales/esMX_bosses.lua | 3 |
 | BigWigs/Locales/frFR_bosses.lua | 3 |
 | BigWigs/Locales/itIT.lua | 361 |
