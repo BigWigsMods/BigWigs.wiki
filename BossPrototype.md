@@ -264,8 +264,12 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the total number of auras for this module.</td>
 </tr>
 <tr>
-	<td><a href="#getauraspellid-index">GetAuraSpellID (index)</a></td>
-	<td>Get the spell ID of an aura based on its index in the aura list.</td>
+	<td><a href="#getauraprimaryspellidbyindex-index">GetAuraPrimarySpellIDByIndex (index)</a></td>
+	<td>Get the primary spell ID of an aura via its index in the aura list.</td>
+</tr>
+<tr>
+	<td><a href="#getauraprimaryspellidbyspellid-spellid">GetAuraPrimarySpellIDBySpellID (spellID)</a></td>
+	<td>Get the primary spell ID of an aura via any/secondary spell ID.</td>
 </tr>
 <tr>
 	<td><a href="#getauraspellidtoindexlist-">GetAuraSpellIDToIndexList ()</a></td>
@@ -1681,13 +1685,27 @@ Get the total number of auras for this module.
 
 ---
 
-### GetAuraSpellID (index)
+### GetAuraPrimarySpellIDByIndex (index)
 
-Get the spell ID of an aura based on its index in the aura list.
+Get the primary spell ID of an aura via its index in the aura list.
 
 **Parameters:**
 
  - `index`
+
+**Returns:**
+
+ -  number or nil
+
+---
+
+### GetAuraPrimarySpellIDBySpellID (spellID)
+
+Get the primary spell ID of an aura via any/secondary spell ID.
+
+**Parameters:**
+
+ - `spellID`
 
 **Returns:**
 
