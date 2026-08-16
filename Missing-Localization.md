@@ -6,9 +6,7 @@
 | BigWigs/Locales/esMX.lua | 17 |
 | BigWigs/Locales/esMX_bosses.lua | 3 |
 | BigWigs/Locales/esMX_common.lua | 1 |
-| BigWigs/Locales/frFR.lua | 17 |
 | BigWigs/Locales/frFR_bosses.lua | 3 |
-| BigWigs/Locales/frFR_common.lua | 1 |
 | BigWigs/Locales/itIT.lua | 376 |
 | BigWigs/Locales/itIT_bosses.lua | 3 |
 | BigWigs/Locales/itIT_common.lua | 71 |
