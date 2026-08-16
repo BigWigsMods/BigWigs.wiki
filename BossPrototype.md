@@ -1122,7 +1122,7 @@ Check if this module should show custom timer bars.
 
 ### SetPrivateAuraSounds (spellIDTable)
 
-Set private aura spell IDs.
+Set private aura spell IDs.  [DEPRECATED]
 
 **Parameters:**
 
@@ -1132,7 +1132,7 @@ Set private aura spell IDs.
 
 ### HasPrivateAuraSounds ()
 
-Check if a module has private aura sounds.
+Check if a module has private aura sounds.  [DEPRECATED]
 
 
 **Returns:**
