@@ -2592,7 +2592,7 @@ Request the gossip options of the selected NPC
 
 **Returns:**
 
- -  table A table result of all text strings in the form of { result1, result2, result3 }
+ -  table A table with all the same data as would be returned by C_GossipInfo.GetOptions()
 
 ---
 
