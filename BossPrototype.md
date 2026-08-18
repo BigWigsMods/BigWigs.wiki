@@ -236,6 +236,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the current aura removed sound.</td>
 </tr>
 <tr>
+	<td><a href="#getauracountdownvoice-spellid">GetAuraCountdownVoice (spellID)</a></td>
+	<td>Get the current aura countdown voice.</td>
+</tr>
+<tr>
 	<td><a href="#getauraappliedsounddefault-spellid">GetAuraAppliedSoundDefault (spellID)</a></td>
 	<td>Get the default aura applied sound.</td>
 </tr>
@@ -1583,6 +1587,20 @@ Get the current aura applied dose sound.
 ### GetAuraRemovedSound (spellID)
 
 Get the current aura removed sound.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraCountdownVoice (spellID)
+
+Get the current aura countdown voice.
 
 **Parameters:**
 
