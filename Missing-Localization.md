@@ -1,6 +1,5 @@
 | File | Missing |
 |---|---|
-| BigWigs/Locales/deDE_bosses.lua | 4 |
 | BigWigs/Locales/esES.lua | 26 |
 | BigWigs/Locales/esES_bosses.lua | 7 |
 | BigWigs/Locales/esES_common.lua | 1 |
