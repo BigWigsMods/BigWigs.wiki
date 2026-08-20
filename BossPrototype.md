@@ -256,6 +256,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the aura duration.</td>
 </tr>
 <tr>
+	<td><a href="#getauratype-spellid">GetAuraType (spellID)</a></td>
+	<td>Get the aura type.</td>
+</tr>
+<tr>
+	<td><a href="#getauramechanic-spellid">GetAuraMechanic (spellID)</a></td>
+	<td>Get the aura mechanic.</td>
+</tr>
+<tr>
 	<td><a href="#getauranote-spellid">GetAuraNote (spellID)</a></td>
 	<td>Get the aura note.</td>
 </tr>
@@ -1665,6 +1673,34 @@ Get the aura duration.
 **Returns:**
 
  -  number or nil
+
+---
+
+### GetAuraType (spellID)
+
+Get the aura type.  (Magic/Poison/Etc)
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraMechanic (spellID)
+
+Get the aura mechanic.  (Snare/Stun/Etc)
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
 
 ---
 
