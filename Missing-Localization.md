@@ -2,9 +2,8 @@
 |---|---|
 | BigWigs/Locales/deDE_bosses.lua | 2 |
 | BigWigs/Locales/deDE_common.lua | 10 |
-| BigWigs/Locales/esES.lua | 30 |
-| BigWigs/Locales/esES_bosses.lua | 10 |
-| BigWigs/Locales/esES_common.lua | 11 |
+| BigWigs/Locales/esES.lua | 1 |
+| BigWigs/Locales/esES_bosses.lua | 1 |
 | BigWigs/Locales/esMX.lua | 30 |
 | BigWigs/Locales/esMX_bosses.lua | 10 |
 | BigWigs/Locales/esMX_common.lua | 11 |
