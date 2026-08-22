@@ -96,12 +96,17 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Create a log entry in the Transcriptor addon if it is running</td>
 </tr>
 <tr>
-	<td><a href="#error-message-chatonly-littlewigsmessage">Error (message, chatOnly, littleWigsMessage)</a></td>
+	<td><a href="#error-message-chatonly">Error (message, chatOnly)</a></td>
 	<td>Show an error after the encounter has ended</td>
 </tr>
 <tr>
 	<td><a href="#errorfortimelineevent-eventinfo">ErrorForTimelineEvent (eventInfo)</a></td>
 	<td>Print an error message with event information after the encounter has ended</td>
+</tr>
+<tr>
+	<td><a href="#getversion-">GetVersion ()</a></td>
+	<td>Returns the version of the addon owning this module
+ e.g.</td>
 </tr>
 </table>
 
@@ -1241,7 +1246,7 @@ Create a log entry in the Transcriptor addon if it is running
 
 ---
 
-### Error (message, chatOnly, littleWigsMessage)
+### Error (message, chatOnly)
 
 Show an error after the encounter has ended
 
@@ -1249,7 +1254,6 @@ Show an error after the encounter has ended
 
  - `message`: [string]  the message to show to the user
  - `chatOnly`: [bool]  if the message should only be shown in chat, and not sent to the error handler
- - `littleWigsMessage`: [bool]  if the chat message should mention LittleWigs instead of BigWigs
 
 ---
 
@@ -1260,6 +1264,14 @@ Print an error message with event information after the encounter has ended
 **Parameters:**
 
  - `eventInfo`:  The event information table from the ENCOUNTER_TIMELINE_EVENT_ADDED events
+
+---
+
+### GetVersion ()
+
+Returns the version of the addon owning this module
+ e.g.  &quot;422#abc1234&quot; or &quot;v12.1.0&quot;
+
 
 ---
 
@@ -3302,7 +3314,7 @@ Similar to TargetMessage but expects the player name to be a secret
 
  - `key`:  the option key
  - `color`: [string]  the message color category
- - `info`:  this is the table containing the player data, the one provided by the ENCOUNTER_WARNING event
+ - `info`:  this is the table containing the player data, the one provided by the ENCOUNTER_WARNING event, or a unit to fetch its spell target from
  - `text`:  the message text (if nil, key is used) (_optional_)
  - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
 
