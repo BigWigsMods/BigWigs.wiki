@@ -20,7 +20,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/esMX.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX.lua) | 31 |
-| [BigWigs/Locales/esMX_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_bosses.lua) | 10 |
+| [BigWigs/Locales/esMX_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_bosses.lua) | 9 |
 | [BigWigs/Locales/esMX_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_common.lua) | 11 |
 
 ## French
@@ -28,7 +28,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/frFR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR.lua) | 1 |
-| [BigWigs/Locales/frFR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_bosses.lua) | 3 |
+| [BigWigs/Locales/frFR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_bosses.lua) | 2 |
 | [BigWigs/Locales/frFR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_common.lua) | 10 |
 
 ## Italian
@@ -36,7 +36,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 388 |
-| [BigWigs/Locales/itIT_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_bosses.lua) | 10 |
+| [BigWigs/Locales/itIT_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_bosses.lua) | 9 |
 | [BigWigs/Locales/itIT_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_common.lua) | 78 |
 
 ## Korean
@@ -52,7 +52,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/ptBR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR.lua) | 56 |
-| [BigWigs/Locales/ptBR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_bosses.lua) | 10 |
+| [BigWigs/Locales/ptBR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_bosses.lua) | 9 |
 | [BigWigs/Locales/ptBR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_common.lua) | 58 |
 
 ## Russian
@@ -60,7 +60,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/ruRU.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU.lua) | 55 |
-| [BigWigs/Locales/ruRU_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_bosses.lua) | 10 |
+| [BigWigs/Locales/ruRU_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_bosses.lua) | 9 |
 | [BigWigs/Locales/ruRU_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_common.lua) | 11 |
 
 ## Chinese (Simplified)
@@ -76,5 +76,5 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/zhTW.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW.lua) | 10 |
-| [BigWigs/Locales/zhTW_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_bosses.lua) | 7 |
+| [BigWigs/Locales/zhTW_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_bosses.lua) | 6 |
 | [BigWigs/Locales/zhTW_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_common.lua) | 10 |
