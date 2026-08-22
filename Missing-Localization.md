@@ -20,7 +20,6 @@
 | BigWigs/Locales/ruRU.lua | 54 |
 | BigWigs/Locales/ruRU_bosses.lua | 10 |
 | BigWigs/Locales/ruRU_common.lua | 11 |
-| BigWigs/Locales/zhCN_bosses.lua | 1 |
 | BigWigs/Locales/zhTW.lua | 9 |
 | BigWigs/Locales/zhTW_bosses.lua | 7 |
 | BigWigs/Locales/zhTW_common.lua | 10 |
