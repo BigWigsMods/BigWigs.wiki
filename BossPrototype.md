@@ -531,8 +531,8 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if the player is Timerunning.</td>
 </tr>
 <tr>
-	<td><a href="#mobid-guid">MobId (guid)</a></td>
-	<td>Get the mob/npc id from a GUID.</td>
+	<td><a href="#mobid-guid">MobId (GUID)</a></td>
+	<td>Extract a creature ID from a GUID.</td>
 </tr>
 <tr>
 	<td><a href="#spellname-spellidorsectionid">SpellName (spellIdOrSectionId)</a></td>
@@ -2406,17 +2406,17 @@ Check if the player is Timerunning.
 
 ---
 
-### MobId (guid)
+### MobId (GUID)
 
-Get the mob/npc id from a GUID.
+Extract a creature ID from a GUID.
 
 **Parameters:**
 
- - `guid`: [string]  GUID of a mob/npc
+ - `GUID`: [string]  The globally unique identifier of the creature
 
 **Returns:**
 
- -  mob/npc id
+ -  creature ID
 
 ---
 
