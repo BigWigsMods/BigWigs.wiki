@@ -180,6 +180,20 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 
 <table width="100%">
 <tr>
+	<th colspan="2" align="left">Custom boss options</th>
+</tr>
+<tr>
+	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
+	<td>Create a custom marking option</td>
+</tr>
+<tr>
+	<td><a href="#addautotalkoption-state-talktype-name">AddAutoTalkOption (state[, talkType[, name]])</a></td>
+	<td>Create a custom auto talk option</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
 	<th colspan="2" align="left">Renames</th>
 </tr>
 <tr>
@@ -993,14 +1007,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Misc</th>
 </tr>
 <tr>
-	<td><a href="#addmarkeroption-state-marktype-icon-id-">AddMarkerOption (state, markType, icon, id, ...)</a></td>
-	<td>Create a custom marking option</td>
-</tr>
-<tr>
-	<td><a href="#addautotalkoption-state-talktype-name">AddAutoTalkOption (state[, talkType[, name]])</a></td>
-	<td>Create a custom auto talk option</td>
-</tr>
-<tr>
 	<td><a href="#issecret-value">IsSecret (value)</a></td>
 	<td>Check if a value is flagged as being a secret</td>
 </tr>
@@ -1431,6 +1437,42 @@ Set the default locale table.
 **Parameters:**
 
  - `localeTable`:  the default locale table
+
+---
+
+# Custom boss options
+
+### AddMarkerOption (state, markType, icon, id, ...)
+
+Create a custom marking option
+
+**Parameters:**
+
+ - `state`: [bool]  Boolean value to represent default state
+ - `markType`: [string]  The type of string to return (player, npc, npc_aura)
+ - `icon`: [number]  An icon id to be used for the option texture
+ - `id`:  The spell id or journal id to be translated into a name, or a string to represent an entry in the boss module locale table. &quot;test&quot; would look up CL.test
+ - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
+
+**Returns:**
+
+ -  an option string to be used in conjunction with :GetOption
+
+---
+
+### AddAutoTalkOption (state[, talkType[, name]])
+
+Create a custom auto talk option
+
+**Parameters:**
+
+ - `state`: [bool]  Boolean value to represent default state
+ - `talkType`: [string]  The type of description to use (&quot;boss&quot; or nil for generic) (_optional_)
+ - `name`: [string]  A unique name the option should have if you want to create multiple options in one module (_optional_)
+
+**Returns:**
+
+ -  an option string to be used in conjunction with :GetOption
 
 ---
 
@@ -3697,40 +3739,6 @@ Start a countdown using yell messages.  Generally used for abilities where you n
 ---
 
 # Misc
-
-### AddMarkerOption (state, markType, icon, id, ...)
-
-Create a custom marking option
-
-**Parameters:**
-
- - `state`: [bool]  Boolean value to represent default state
- - `markType`: [string]  The type of string to return (player, npc, npc_aura)
- - `icon`: [number]  An icon id to be used for the option texture
- - `id`:  The spell id or journal id to be translated into a name, or a string to represent an entry in the boss module locale table. &quot;test&quot; would look up CL.test
- - `...`: [number]  a series of raid icons being used by the marker function e.g. (1, 2, 3)
-
-**Returns:**
-
- -  an option string to be used in conjunction with :GetOption
-
----
-
-### AddAutoTalkOption (state[, talkType[, name]])
-
-Create a custom auto talk option
-
-**Parameters:**
-
- - `state`: [bool]  Boolean value to represent default state
- - `talkType`: [string]  The type of description to use (&quot;boss&quot; or nil for generic) (_optional_)
- - `name`: [string]  A unique name the option should have if you want to create multiple options in one module (_optional_)
-
-**Returns:**
-
- -  an option string to be used in conjunction with :GetOption
-
----
 
 ### IsSecret (value)
 
