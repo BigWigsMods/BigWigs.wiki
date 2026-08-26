@@ -75,6 +75,6 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/zhTW.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW.lua) | 14 |
-| [BigWigs/Locales/zhTW_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_bosses.lua) | 6 |
+| [BigWigs/Locales/zhTW.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW.lua) | 10 |
+| [BigWigs/Locales/zhTW_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_bosses.lua) | 0 |
 | [BigWigs/Locales/zhTW_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhTW_common.lua) | 10 |
