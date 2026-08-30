@@ -88,6 +88,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Set a module to a specific stage of the encounter</td>
 </tr>
 <tr>
+	<td><a href="#setsortorder-order">SetSortOrder (order)</a></td>
+	<td>Set this module's sort order in the encounter list.</td>
+</tr>
+<tr>
+	<td><a href="#getsortorder-">GetSortOrder ()</a></td>
+	<td>Get this module's sort order.</td>
+</tr>
+<tr>
 	<td><a href="#getmenuicon-menuicon">GetMenuIcon (menuIcon)</a></td>
 	<td>Fetch the path to a specific menu icon</td>
 </tr>
@@ -1229,6 +1237,28 @@ Set a module to a specific stage of the encounter
 **Parameters:**
 
  - `stage`: [number]  the stage to set the module to
+
+---
+
+### SetSortOrder (order)
+
+Set this module&apos;s sort order in the encounter list.
+ The list is sorted by value, lower first; the default is 0 and equal values keep registration order.
+
+**Parameters:**
+
+ - `order`: [number]  Sort value
+
+---
+
+### GetSortOrder ()
+
+Get this module&apos;s sort order.
+
+
+**Returns:**
+
+ -  number Sort order, or 0 if none is set
 
 ---
 
