@@ -275,7 +275,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the aura duration.</td>
 </tr>
 <tr>
-	<td><a href="#getauratype-spellid">GetAuraType (spellID)</a></td>
+	<td><a href="#getauradispeltype-spellid">GetAuraDispelType (spellID)</a></td>
 	<td>Get the aura type.</td>
 </tr>
 <tr>
@@ -285,6 +285,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#getauranote-spellid">GetAuraNote (spellID)</a></td>
 	<td>Get the aura note.</td>
+</tr>
+<tr>
+	<td><a href="#getauratip-spellid">GetAuraTip (spellID)</a></td>
+	<td>Get the aura tip.</td>
 </tr>
 <tr>
 	<td><a href="#getauraheader-spellid">GetAuraHeader (spellID)</a></td>
@@ -1731,7 +1735,7 @@ Get the aura duration.
 
 ---
 
-### GetAuraType (spellID)
+### GetAuraDispelType (spellID)
 
 Get the aura type.  (Magic/Poison/Etc)
 
@@ -1762,6 +1766,20 @@ Get the aura mechanic.  (Snare/Stun/Etc)
 ### GetAuraNote (spellID)
 
 Get the aura note.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraTip (spellID)
+
+Get the aura tip.
 
 **Parameters:**
 
