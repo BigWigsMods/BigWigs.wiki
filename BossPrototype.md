@@ -573,6 +573,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get a localized boss name from a journal-based encounter id.</td>
 </tr>
 <tr>
+	<td><a href="#achievementname-achievementid">AchievementName (achievementId)</a></td>
+	<td>Get a localized achievement name from an id.</td>
+</tr>
+<tr>
 	<td><a href="#me-guid">Me (guid)</a></td>
 	<td>Check if a GUID is you.</td>
 </tr>
@@ -595,6 +599,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#unitsex-unit">UnitSex (unit)</a></td>
 	<td>Get the sex of a unit.</td>
+</tr>
+<tr>
+	<td><a href="#unitlevel-unit">UnitLevel (unit)</a></td>
+	<td>Returns the level of a unit or -1 for boss units or hostile units 10 levels above the player (Level ??).</td>
 </tr>
 <tr>
 	<td><a href="#unitguid-unit">UnitGUID (unit)</a></td>
@@ -2552,6 +2560,20 @@ Get a localized boss name from a journal-based encounter id.  (EJ_GetEncounterIn
 
 ---
 
+### AchievementName (achievementId)
+
+Get a localized achievement name from an id.
+
+**Parameters:**
+
+ - `achievementId`: [number]  The achievement id
+
+**Returns:**
+
+ -  localized achievement name
+
+---
+
 ### Me (guid)
 
 Check if a GUID is you.
@@ -2634,6 +2656,20 @@ Get the sex of a unit.
 **Returns:**
 
  -  sex the sex of the unit
+
+---
+
+### UnitLevel (unit)
+
+Returns the level of a unit or -1 for boss units or hostile units 10 levels above the player (Level ??).
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  level the level of the unit
 
 ---
 
