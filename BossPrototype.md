@@ -303,6 +303,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the aura header.</td>
 </tr>
 <tr>
+	<td><a href="#getauradifficulty-spellid">GetAuraDifficulty (spellID)</a></td>
+	<td>Get the aura difficulty.</td>
+</tr>
+<tr>
 	<td><a href="#getauracount-">GetAuraCount ()</a></td>
 	<td>Get the total number of auras for this module.</td>
 </tr>
@@ -1832,6 +1836,20 @@ Get the aura tip.
 ### GetAuraHeader (spellID)
 
 Get the aura header.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  string or nil
+
+---
+
+### GetAuraDifficulty (spellID)
+
+Get the aura difficulty.
 
 **Parameters:**
 
