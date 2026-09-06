@@ -21,7 +21,7 @@
 |---|---|
 | [BigWigs/Locales/esMX.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX.lua) | 40 |
 | [BigWigs/Locales/esMX_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_bosses.lua) | 26 |
-| [BigWigs/Locales/esMX_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_common.lua) | 11 |
+| [BigWigs/Locales/esMX_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_common.lua) | 10 |
 
 ## French
 
@@ -37,7 +37,7 @@
 |---|---|
 | [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 395 |
 | [BigWigs/Locales/itIT_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_bosses.lua) | 26 |
-| [BigWigs/Locales/itIT_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_common.lua) | 78 |
+| [BigWigs/Locales/itIT_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_common.lua) | 77 |
 
 ## Korean
 
@@ -53,7 +53,7 @@
 |---|---|
 | [BigWigs/Locales/ptBR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR.lua) | 65 |
 | [BigWigs/Locales/ptBR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_bosses.lua) | 26 |
-| [BigWigs/Locales/ptBR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_common.lua) | 58 |
+| [BigWigs/Locales/ptBR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_common.lua) | 57 |
 
 ## Russian
 
