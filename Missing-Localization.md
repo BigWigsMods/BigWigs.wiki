@@ -59,8 +59,8 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/ruRU.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU.lua) | 17 |
-| [BigWigs/Locales/ruRU_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_bosses.lua) | 17 |
+| [BigWigs/Locales/ruRU.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU.lua) | 0 |
+| [BigWigs/Locales/ruRU_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_bosses.lua) | 0 |
 | [BigWigs/Locales/ruRU_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_common.lua) | 0 |
 
 ## Chinese (Simplified)
