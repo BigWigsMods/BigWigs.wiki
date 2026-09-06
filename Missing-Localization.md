@@ -68,7 +68,7 @@
 | File | Missing |
 |---|---|
 | [BigWigs/Locales/zhCN.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN.lua) | 0 |
-| [BigWigs/Locales/zhCN_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN_bosses.lua) | 17 |
+| [BigWigs/Locales/zhCN_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN_bosses.lua) | 0 |
 | [BigWigs/Locales/zhCN_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN_common.lua) | 0 |
 
 ## Chinese (Traditional)
