@@ -27,8 +27,8 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/frFR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR.lua) | 5 |
-| [BigWigs/Locales/frFR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_bosses.lua) | 17 |
+| [BigWigs/Locales/frFR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR.lua) | 0 |
+| [BigWigs/Locales/frFR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_bosses.lua) | 0 |
 | [BigWigs/Locales/frFR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_common.lua) | 0 |
 
 ## Italian
