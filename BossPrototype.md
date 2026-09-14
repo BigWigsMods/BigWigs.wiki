@@ -873,6 +873,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Temporarily prevent any Blizzard boss messages from showing for the specified duration</td>
 </tr>
 <tr>
+	<td><a href="#targetmessagefromblizzmessage-key-duration-color-text-icon">TargetMessageFromBlizzMessage (key, duration, color[, text[, icon]])</a></td>
+	<td>Temporarily replace the next Blizzard boss message with a TargetMessage</td>
+</tr>
+<tr>
 	<td><a href="#secrettargetmessage-key-color-info-text-icon">SecretTargetMessage (key, color, info[, text[, icon]])</a></td>
 	<td>Similar to TargetMessage but expects the player name to be a secret</td>
 </tr>
@@ -881,7 +885,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Temporarily replace the next Blizzard boss message with a personal message in blue</td>
 </tr>
 <tr>
-	<td><a href="#secretmessage-key-color-spellid">SecretMessage (key, color, spellId)</a></td>
+	<td><a href="#secretmessage-key-color-spellid-unit">SecretMessage (key, color, spellId[, unit])</a></td>
 	<td>Show a message for a secret spellId.</td>
 </tr>
 <tr>
@@ -3450,6 +3454,20 @@ Temporarily prevent any Blizzard boss messages from showing for the specified du
 
 ---
 
+### TargetMessageFromBlizzMessage (key, duration, color[, text[, icon]])
+
+Temporarily replace the next Blizzard boss message with a TargetMessage
+
+**Parameters:**
+
+ - `key`:  the option key
+ - `duration`: [number]  the duration the block should last
+ - `color`: [string]  the message color category
+ - `text`:  the message text (if nil, key is used) (_optional_)
+ - `icon`:  the message icon (spell id or texture name, key is used if nil) (_optional_)
+
+---
+
 ### SecretTargetMessage (key, color, info[, text[, icon]])
 
 Similar to TargetMessage but expects the player name to be a secret
@@ -3480,7 +3498,7 @@ Temporarily replace the next Blizzard boss message with a personal message in bl
 
 ---
 
-### SecretMessage (key, color, spellId)
+### SecretMessage (key, color, spellId[, unit])
 
 Show a message for a secret spellId.
 
@@ -3488,7 +3506,8 @@ Show a message for a secret spellId.
 
  - `key`:  the option key
  - `color`: [string]  the message color category
- - `spellId`: [number]  the secret spellId from which the icon and text are derived.
+ - `spellId`: [number]  the secret spellId from which the icon and text are derived
+ - `unit`:  the casting unit, used to add its target to the message (_optional_)
 
 ---
 
