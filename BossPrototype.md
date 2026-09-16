@@ -198,6 +198,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#addautotalkoption-state-talktype-name">AddAutoTalkOption (state[, talkType[, name]])</a></td>
 	<td>Create a custom auto talk option</td>
 </tr>
+<tr>
+	<td><a href="#addautoplayerchoiceoption-state-choicetype-name">AddAutoPlayerChoiceOption (state[, choiceType[, name]])</a></td>
+	<td>Create a custom auto player choice option</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -665,6 +669,32 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#getgossipid-id">GetGossipID (id)</a></td>
 	<td>Request the gossip options of a specific gossip ID</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+	<th colspan="2" align="left">Player Choice API</th>
+</tr>
+<tr>
+	<td><a href="#getplayerchoiceoptions-">GetPlayerChoiceOptions ()</a></td>
+	<td>Request the currently available choice options</td>
+</tr>
+<tr>
+	<td><a href="#selectplayerchoice-choiceid-buttonid">SelectPlayerChoice (choiceID, buttonID)</a></td>
+	<td>Select a specific player choice entry by ID</td>
+</tr>
+<tr>
+	<td><a href="#getplayerchoicecount-choiceinfo">GetPlayerChoiceCount (choiceInfo)</a></td>
+	<td>Get the current count of player choices</td>
+</tr>
+<tr>
+	<td><a href="#getplayerchoicebuttoncount-choiceinfo-choiceid">GetPlayerChoiceButtonCount (choiceInfo, choiceID)</a></td>
+	<td>Get the current amount of buttons a specific choice has available</td>
+</tr>
+<tr>
+	<td><a href="#getplayerchoicebuttonid-choiceinfo-choiceid-buttonnumber">GetPlayerChoiceButtonID (choiceInfo, choiceID, buttonNumber)</a></td>
+	<td>Get the ID of a specific button for a specific choice</td>
 </tr>
 </table>
 
@@ -1518,6 +1548,22 @@ Create a custom auto talk option
 
  - `state`: [bool]  Boolean value to represent default state
  - `talkType`: [string]  The type of description to use (&quot;boss&quot; or nil for generic) (_optional_)
+ - `name`: [string]  A unique name the option should have if you want to create multiple options in one module (_optional_)
+
+**Returns:**
+
+ -  an option string to be used in conjunction with :GetOption
+
+---
+
+### AddAutoPlayerChoiceOption (state[, choiceType[, name]])
+
+Create a custom auto player choice option
+
+**Parameters:**
+
+ - `state`: [bool]  Boolean value to represent default state
+ - `choiceType`: [string]  The type of description to use (e.g. &quot;delve_power&quot;) (_optional_)
  - `name`: [string]  A unique name the option should have if you want to create multiple options in one module (_optional_)
 
 **Returns:**
@@ -2869,6 +2915,63 @@ Request the gossip options of a specific gossip ID
 **Returns:**
 
  -  table A table result for the specific gossip ID, or nil if not found
+
+---
+
+# Player Choice API
+
+### GetPlayerChoiceOptions ()
+
+Request the currently available choice options
+
+
+**Returns:**
+
+ -  table All the choice info in a table
+
+---
+
+### SelectPlayerChoice (choiceID, buttonID)
+
+Select a specific player choice entry by ID
+
+**Parameters:**
+
+ - `choiceID`: [number]  The ID of the specific choice you want
+ - `buttonID`: [number]  The ID of the specific button within the choice you want
+
+---
+
+### GetPlayerChoiceCount (choiceInfo)
+
+Get the current count of player choices
+
+**Parameters:**
+
+ - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
+
+---
+
+### GetPlayerChoiceButtonCount (choiceInfo, choiceID)
+
+Get the current amount of buttons a specific choice has available
+
+**Parameters:**
+
+ - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
+ - `choiceID`: [number]  The ID of the specific choice you want
+
+---
+
+### GetPlayerChoiceButtonID (choiceInfo, choiceID, buttonNumber)
+
+Get the ID of a specific button for a specific choice
+
+**Parameters:**
+
+ - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
+ - `choiceID`: [number]  The ID of the specific choice you want
+ - `buttonNumber`: [number]  Which specific button you want to fetch the ID of
 
 ---
 
