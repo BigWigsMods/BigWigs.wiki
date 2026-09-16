@@ -681,20 +681,16 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Request the currently available choice options</td>
 </tr>
 <tr>
-	<td><a href="#selectplayerchoice-choiceid-buttonid">SelectPlayerChoice (choiceID, buttonID)</a></td>
-	<td>Select a specific player choice entry by ID</td>
+	<td><a href="#selectplayerchoicebutton-choiceinfo-choicenumber-buttonnumber">SelectPlayerChoiceButton (choiceInfo, choiceNumber, buttonNumber)</a></td>
+	<td>Select a specific player choice button</td>
 </tr>
 <tr>
 	<td><a href="#getplayerchoicecount-choiceinfo">GetPlayerChoiceCount (choiceInfo)</a></td>
 	<td>Get the current count of player choices</td>
 </tr>
 <tr>
-	<td><a href="#getplayerchoicebuttoncount-choiceinfo-choiceid">GetPlayerChoiceButtonCount (choiceInfo, choiceID)</a></td>
+	<td><a href="#getplayerchoicebuttoncount-choiceinfo-choicenumber">GetPlayerChoiceButtonCount (choiceInfo, choiceNumber)</a></td>
 	<td>Get the current amount of buttons a specific choice has available</td>
-</tr>
-<tr>
-	<td><a href="#getplayerchoicebuttonid-choiceinfo-choiceid-buttonnumber">GetPlayerChoiceButtonID (choiceInfo, choiceID, buttonNumber)</a></td>
-	<td>Get the ID of a specific button for a specific choice</td>
 </tr>
 </table>
 
@@ -2931,14 +2927,15 @@ Request the currently available choice options
 
 ---
 
-### SelectPlayerChoice (choiceID, buttonID)
+### SelectPlayerChoiceButton (choiceInfo, choiceNumber, buttonNumber)
 
-Select a specific player choice entry by ID
+Select a specific player choice button
 
 **Parameters:**
 
- - `choiceID`: [number]  The ID of the specific choice you want
- - `buttonID`: [number]  The ID of the specific button within the choice you want
+ - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
+ - `choiceNumber`: [number]  The number of the specific choice you want
+ - `buttonNumber`: [number]  Which specific button (within the choice you want) should be selected
 
 ---
 
@@ -2950,28 +2947,24 @@ Get the current count of player choices
 
  - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
 
+**Returns:**
+
+ -  number The amount of choices that are available to the user
+
 ---
 
-### GetPlayerChoiceButtonCount (choiceInfo, choiceID)
+### GetPlayerChoiceButtonCount (choiceInfo, choiceNumber)
 
 Get the current amount of buttons a specific choice has available
 
 **Parameters:**
 
  - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
- - `choiceID`: [number]  The ID of the specific choice you want
+ - `choiceNumber`: [number]  The number of the specific choice you want
 
----
+**Returns:**
 
-### GetPlayerChoiceButtonID (choiceInfo, choiceID, buttonNumber)
-
-Get the ID of a specific button for a specific choice
-
-**Parameters:**
-
- - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
- - `choiceID`: [number]  The ID of the specific choice you want
- - `buttonNumber`: [number]  Which specific button you want to fetch the ID of
+ -  number The amount of clickable buttons this specific choice has
 
 ---
 
