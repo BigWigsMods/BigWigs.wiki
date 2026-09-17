@@ -681,10 +681,6 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<th colspan="2" align="left">Player Choice API</th>
 </tr>
 <tr>
-	<td><a href="#getplayerchoiceoptions-">GetPlayerChoiceOptions ()</a></td>
-	<td>Request the currently available choice options</td>
-</tr>
-<tr>
 	<td><a href="#selectplayerchoicebutton-choiceinfo-choicenumber-buttonnumber">SelectPlayerChoiceButton (choiceInfo, choiceNumber, buttonNumber)</a></td>
 	<td>Select a specific player choice button</td>
 </tr>
@@ -2933,17 +2929,6 @@ Request the gossip options of a specific gossip ID
 ---
 
 # Player Choice API
-
-### GetPlayerChoiceOptions ()
-
-Request the currently available choice options
-
-
-**Returns:**
-
- -  table All the choice info in a table
-
----
 
 ### SelectPlayerChoiceButton (choiceInfo, choiceNumber, buttonNumber)
 
