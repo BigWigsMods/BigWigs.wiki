@@ -283,6 +283,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the default aura removed sound.</td>
 </tr>
 <tr>
+	<td><a href="#getaurasoundthrottle-spellid">GetAuraSoundThrottle (spellID)</a></td>
+	<td>Get the aura sound throttle in seconds, which controls how often the sounds for this aura can play.</td>
+</tr>
+<tr>
 	<td><a href="#getauraduration-spellid">GetAuraDuration (spellID)</a></td>
 	<td>Get the aura duration.</td>
 </tr>
@@ -1806,6 +1810,20 @@ Get the default aura removed sound.
 **Returns:**
 
  -  string
+
+---
+
+### GetAuraSoundThrottle (spellID)
+
+Get the aura sound throttle in seconds, which controls how often the sounds for this aura can play.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  number or nil
 
 ---
 
