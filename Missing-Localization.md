@@ -163,9 +163,9 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/koKR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR.lua) | 2 |
+| [BigWigs/Locales/koKR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR.lua) | 0 |
 | [BigWigs/Locales/koKR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR_bosses.lua) | 0 |
-| [BigWigs/Locales/koKR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR_common.lua) | 3 |
+| [BigWigs/Locales/koKR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR_common.lua) | 0 |
 
 ## Portuguese (Brazil)
 
