@@ -11,9 +11,9 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/esES.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES.lua) | 2 |
+| [BigWigs/Locales/esES.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES.lua) | 0 |
 | [BigWigs/Locales/esES_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES_bosses.lua) | 0 |
-| [BigWigs/Locales/esES_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES_common.lua) | 3 |
+| [BigWigs/Locales/esES_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES_common.lua) | 0 |
 
 ## Spanish (Mexico)
 
