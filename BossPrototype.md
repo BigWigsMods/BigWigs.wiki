@@ -52,6 +52,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if this is a module for world bosses</td>
 </tr>
 <tr>
+	<td><a href="#setusesrangechecks-isusingrangechecks">SetUsesRangeChecks (isUsingRangeChecks)</a></td>
+	<td>Mark this module as using range checking API.</td>
+</tr>
+<tr>
+	<td><a href="#isusingrangechecks-">IsUsingRangeChecks ()</a></td>
+	<td>Check if this is module is marked as using range checking API.</td>
+</tr>
+<tr>
 	<td><a href="#usecustomtimers-usecustomtimers-noafterbosserror">UseCustomTimers (useCustomTimers, noAfterBossError)</a></td>
 	<td>Set this module to have custom timers and stop listening to Blizzard's timeline timers.</td>
 </tr>
@@ -621,6 +629,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the Globally Unique Identifier of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#getunitminmaxrange-unit">GetUnitMinMaxRange (unit)</a></td>
+	<td>Get the minimum and maximum range of a unit</td>
+</tr>
+<tr>
 	<td><a href="#unitwithinrange-unit-range">UnitWithinRange (unit, range)</a></td>
 	<td>Check whether a hostile unit is within a specific range, check is performed based on specific item ranges.</td>
 </tr>
@@ -1171,6 +1183,27 @@ Mark this module as being a module for world bosses
 ### IsWorldModule ()
 
 Check if this is a module for world bosses
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### SetUsesRangeChecks (isUsingRangeChecks)
+
+Mark this module as using range checking API.
+
+**Parameters:**
+
+ - `isUsingRangeChecks`: [bool]  If true, this module is marked as using range checking API
+
+---
+
+### IsUsingRangeChecks ()
+
+Check if this is module is marked as using range checking API.
 
 
 **Returns:**
@@ -2762,6 +2795,22 @@ Get the Globally Unique Identifier of a unit.
 **Returns:**
 
  -  guid guid of the unit
+
+---
+
+### GetUnitMinMaxRange (unit)
+
+Get the minimum and maximum range of a unit
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  minRange the minimum range at which the unit is detected
+
+ -  maxRange the maximum range at which the unit is detected
 
 ---
 
