@@ -835,6 +835,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Show a background bar in an already open "Info Box".</td>
 </tr>
 <tr>
+	<td><a href="#setinfotimerbar-key-line-textline-starttime-duration-r-g-b-a">SetInfoTimerBar (key, line[, textLine], startTime, duration[, r[, g[, b[, a]]]])</a></td>
+	<td>Start a timer bar in an already open "Info Box".</td>
+</tr>
+<tr>
 	<td><a href="#openinfo-key-title-lines">OpenInfo (key, title[, lines])</a></td>
 	<td>Open the "Info Box" display.</td>
 </tr>
@@ -3371,8 +3375,26 @@ Show a background bar in an already open &quot;Info Box&quot;.
 **Parameters:**
 
  - `key`:  the option key to check
- - `line`: [number]  the line to update, 1-10
+ - `line`: [number]  the line to update
  - `percentage`: [number]  width of the bar between 0 and 1
+ - `r`: [number]  red part of rgb, 0-1 (_optional_)
+ - `g`: [number]  green part of rgb, 0-1 (_optional_)
+ - `b`: [number]  blue part of rgb, 0-1 (_optional_)
+ - `a`: [number]  alpha, 0-1 (_optional_)
+
+---
+
+### SetInfoTimerBar (key, line[, textLine], startTime, duration[, r[, g[, b[, a]]]])
+
+Start a timer bar in an already open &quot;Info Box&quot;.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `line`: [number]  the line to place the bar on
+ - `textLine`: [number]  which line the text depicting the time remaining shows on (_optional_)
+ - `startTime`: [number]  the time the bar should start e.g. GetTime() if it should start now
+ - `duration`: [number]  the duration of the bar
  - `r`: [number]  red part of rgb, 0-1 (_optional_)
  - `g`: [number]  green part of rgb, 0-1 (_optional_)
  - `b`: [number]  blue part of rgb, 0-1 (_optional_)
