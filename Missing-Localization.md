@@ -3,7 +3,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/deDE.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE.lua) | 0 |
+| [BigWigs/Locales/deDE.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE.lua) | 2 |
 | [BigWigs/Locales/deDE_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE_bosses.lua) | 0 |
 | [BigWigs/Locales/deDE_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE_common.lua) | 0 |
 
@@ -11,7 +11,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/esES.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES.lua) | 0 |
+| [BigWigs/Locales/esES.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES.lua) | 2 |
 | [BigWigs/Locales/esES_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES_bosses.lua) | 0 |
 | [BigWigs/Locales/esES_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esES_common.lua) | 0 |
 
@@ -19,7 +19,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/esMX.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX.lua) | 44 |
+| [BigWigs/Locales/esMX.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX.lua) | 43 |
 | [BigWigs/Locales/esMX_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_bosses.lua) | 26 |
 | [BigWigs/Locales/esMX_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/esMX_common.lua) | 13 |
 
@@ -27,7 +27,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/frFR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR.lua) | 0 |
+| [BigWigs/Locales/frFR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR.lua) | 2 |
 | [BigWigs/Locales/frFR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_bosses.lua) | 0 |
 | [BigWigs/Locales/frFR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/frFR_common.lua) | 0 |
 
@@ -35,7 +35,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 391 |
+| [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 390 |
 | [BigWigs/Locales/itIT_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_bosses.lua) | 26 |
 | [BigWigs/Locales/itIT_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_common.lua) | 80 |
 
@@ -43,7 +43,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/koKR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR.lua) | 0 |
+| [BigWigs/Locales/koKR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR.lua) | 2 |
 | [BigWigs/Locales/koKR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR_bosses.lua) | 0 |
 | [BigWigs/Locales/koKR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/koKR_common.lua) | 0 |
 
@@ -51,7 +51,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/ptBR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR.lua) | 69 |
+| [BigWigs/Locales/ptBR.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR.lua) | 68 |
 | [BigWigs/Locales/ptBR_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_bosses.lua) | 26 |
 | [BigWigs/Locales/ptBR_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ptBR_common.lua) | 60 |
 
@@ -59,7 +59,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/ruRU.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU.lua) | 4 |
+| [BigWigs/Locales/ruRU.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU.lua) | 6 |
 | [BigWigs/Locales/ruRU_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_bosses.lua) | 0 |
 | [BigWigs/Locales/ruRU_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/ruRU_common.lua) | 3 |
 
@@ -67,7 +67,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/zhCN.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN.lua) | 0 |
+| [BigWigs/Locales/zhCN.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN.lua) | 2 |
 | [BigWigs/Locales/zhCN_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN_bosses.lua) | 0 |
 | [BigWigs/Locales/zhCN_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/zhCN_common.lua) | 0 |
 
