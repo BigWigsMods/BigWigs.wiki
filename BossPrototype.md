@@ -689,6 +689,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Select a specific player choice button</td>
 </tr>
 <tr>
+	<td><a href="#getplayerchoicespellid-choiceinfo-choicenumber">GetPlayerChoiceSpellID (choiceInfo, choiceNumber)</a></td>
+	<td>Get the spell ID of a specific choice</td>
+</tr>
+<tr>
 	<td><a href="#getplayerchoicecount-choiceinfo">GetPlayerChoiceCount (choiceInfo)</a></td>
 	<td>Get the current count of player choices</td>
 </tr>
@@ -2957,6 +2961,21 @@ Select a specific player choice button
  - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
  - `choiceNumber`: [number]  The number of the specific choice you want
  - `buttonNumber`: [number]  Which specific button (within the choice you want) should be selected
+
+---
+
+### GetPlayerChoiceSpellID (choiceInfo, choiceNumber)
+
+Get the spell ID of a specific choice
+
+**Parameters:**
+
+ - `choiceInfo`:  The table provided by :GetPlayerChoiceOptions()
+ - `choiceNumber`: [number]  The number of the specific choice you want
+
+**Returns:**
+
+ -  number The spell ID of the choice
 
 ---
 
