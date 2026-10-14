@@ -3,7 +3,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/deDE.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE.lua) | 2 |
+| [BigWigs/Locales/deDE.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE.lua) | 0 |
 | [BigWigs/Locales/deDE_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE_bosses.lua) | 0 |
 | [BigWigs/Locales/deDE_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/deDE_common.lua) | 0 |
 
