@@ -35,7 +35,7 @@
 
 | File | Missing |
 |---|---|
-| [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 396 |
+| [BigWigs/Locales/itIT.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT.lua) | 395 |
 | [BigWigs/Locales/itIT_bosses.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_bosses.lua) | 26 |
 | [BigWigs/Locales/itIT_common.lua](https://github.com/BigWigsMods/BigWigs/blob/master/Locales/itIT_common.lua) | 80 |
 
