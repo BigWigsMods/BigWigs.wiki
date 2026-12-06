@@ -44,6 +44,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Check if this is a module for trash mobs</td>
 </tr>
 <tr>
+	<td><a href="#setenabledoninstanceentry-shouldenable">SetEnabledOnInstanceEntry (shouldEnable)</a></td>
+	<td>Mark this module as being a module that enables when entering the instance</td>
+</tr>
+<tr>
+	<td><a href="#isenabledoninstanceentry-">IsEnabledOnInstanceEntry ()</a></td>
+	<td>Check if this module should be enabled when entering the instance</td>
+</tr>
+<tr>
 	<td><a href="#setworldmodule-isworldmodule">SetWorldModule (isWorldModule)</a></td>
 	<td>Mark this module as being a module for world bosses</td>
 </tr>
@@ -1162,6 +1170,27 @@ Mark this module as being a module for trash mobs
 ### IsTrashModule ()
 
 Check if this is a module for trash mobs
+
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### SetEnabledOnInstanceEntry (shouldEnable)
+
+Mark this module as being a module that enables when entering the instance
+
+**Parameters:**
+
+ - `shouldEnable`: [bool]
+
+---
+
+### IsEnabledOnInstanceEntry ()
+
+Check if this module should be enabled when entering the instance
 
 
 **Returns:**
