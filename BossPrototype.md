@@ -3720,7 +3720,7 @@ Display a bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {remaining duration, max duration}
+ - `length`:  the bar duration in seconds, or a table containing {remaining duration, max duration, max queue duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
  - `eventId`:  the timeline event ID (Retail only) (_optional_)
@@ -3735,7 +3735,7 @@ Display a cooldown bar.
 **Parameters:**
 
  - `key`:  the option key
- - `length`:  the bar duration in seconds, or a table containing {current duration, max duration}
+ - `length`:  the bar duration in seconds, or a table containing {current duration, max duration, max queue duration}
  - `text`:  the bar text (if nil, key is used) (_optional_)
  - `icon`:  the bar icon (spell id or texture name) (_optional_)
  - `eventId`:  the timeline event ID (Retail only) (_optional_)
