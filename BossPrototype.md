@@ -854,6 +854,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#closeinfo-key">CloseInfo (key)</a></td>
 	<td>Close the "Info Box" display.</td>
 </tr>
+<tr>
+	<td><a href="#startinfoupdater-key-interval-func">StartInfoUpdater (key, interval, func)</a></td>
+	<td>Repeatedly invoke a callback while the "Info Box" is open.</td>
+</tr>
+<tr>
+	<td><a href="#stopinfoupdater-">StopInfoUpdater ()</a></td>
+	<td>Stop the currently running "Info Box" updater, if any.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -3470,6 +3478,26 @@ Close the &quot;Info Box&quot; display.
 **Parameters:**
 
  - `key`:  the option key to check
+
+---
+
+### StartInfoUpdater (key, interval, func)
+
+Repeatedly invoke a callback while the &quot;Info Box&quot; is open.
+ Automatically canceled on CloseInfo or module Disable.
+
+**Parameters:**
+
+ - `key`:  the option key to check
+ - `interval`: [number]  delay in seconds between updates
+ - `func`:  callback function invoked with (self) on each interval
+
+---
+
+### StopInfoUpdater ()
+
+Stop the currently running &quot;Info Box&quot; updater, if any.
+
 
 ---
 
