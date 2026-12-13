@@ -718,6 +718,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td><a href="#iterategroup-noinstancefilter">IterateGroup ([noInstanceFilter])</a></td>
 	<td>Iterate over your group.</td>
 </tr>
+<tr>
+	<td><a href="#gettargetlist-">GetTargetList ()</a></td>
+	<td>Get a list of targetable unit tokens and the active count to scan.</td>
+</tr>
 </table>
 
 <table width="100%">
@@ -1087,6 +1091,26 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#simpletimer-func-delay">SimpleTimer (func, delay)</a></td>
 	<td>Trigger a function after a specific delay</td>
+</tr>
+<tr>
+	<td><a href="#schedulecallback-key-delay-func">ScheduleCallback (key, delay, func)</a></td>
+	<td>Schedule or replace a keyed callback after a delay.</td>
+</tr>
+<tr>
+	<td><a href="#schedulecallbackat-key-timestamp-func">ScheduleCallbackAt (key, timestamp, func)</a></td>
+	<td>Schedule or replace a keyed callback at a specific GetTime() timestamp.</td>
+</tr>
+<tr>
+	<td><a href="#cancelcallback-key">CancelCallback (key)</a></td>
+	<td>Cancel a callback scheduled with ScheduleCallback or ScheduleCallbackAt.</td>
+</tr>
+<tr>
+	<td><a href="#hascallback-key">HasCallback (key)</a></td>
+	<td>Check whether a keyed callback is currently scheduled.</td>
+</tr>
+<tr>
+	<td><a href="#getcallbackremainingtime-key">GetCallbackRemainingTime (key)</a></td>
+	<td>Get the remaining time for a scheduled keyed callback.</td>
 </tr>
 <tr>
 	<td><a href="#flash-key-icon">Flash (key[, icon])</a></td>
@@ -3054,6 +3078,19 @@ Iterate over your group.
 
 ---
 
+### GetTargetList ()
+
+Get a list of targetable unit tokens and the active count to scan.
+
+
+**Returns:**
+
+ -  indexed table of unit tokens
+
+ -  number count of active tokens in the list
+
+---
+
 # Role checking
 
 ### UpdateRolePositions ()
@@ -4062,6 +4099,68 @@ Trigger a function after a specific delay
 
  - `func`:  callback function to trigger after the delay
  - `delay`: [number]  how long to wait until triggering the function
+
+---
+
+### ScheduleCallback (key, delay, func)
+
+Schedule or replace a keyed callback after a delay.
+
+**Parameters:**
+
+ - `key`:  numeric ID or string name
+ - `delay`: [number]  how long to wait in seconds until triggering the function
+ - `func`:  callback function to trigger after the delay
+
+---
+
+### ScheduleCallbackAt (key, timestamp, func)
+
+Schedule or replace a keyed callback at a specific GetTime() timestamp.
+
+**Parameters:**
+
+ - `key`:  numeric ID or string name
+ - `timestamp`: [number]  the GetTime() value at which to trigger the function
+ - `func`:  callback function to trigger at the timestamp
+
+---
+
+### CancelCallback (key)
+
+Cancel a callback scheduled with ScheduleCallback or ScheduleCallbackAt.
+
+**Parameters:**
+
+ - `key`:  numeric ID or string name
+
+---
+
+### HasCallback (key)
+
+Check whether a keyed callback is currently scheduled.
+
+**Parameters:**
+
+ - `key`:  numeric ID or string name
+
+**Returns:**
+
+ -  boolean
+
+---
+
+### GetCallbackRemainingTime (key)
+
+Get the remaining time for a scheduled keyed callback.
+
+**Parameters:**
+
+ - `key`:  numeric ID or string name
+
+**Returns:**
+
+ -  number
 
 ---
 
