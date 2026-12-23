@@ -997,7 +997,7 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Stop a bar.</td>
 </tr>
 <tr>
-	<td><a href="#stopcastbar-text">StopCastBar (text)</a></td>
+	<td><a href="#stopcastbar-textorkey-renameposition">StopCastBar (textOrKey[, renamePosition])</a></td>
 	<td>Stop a cast bar.</td>
 </tr>
 <tr>
@@ -3917,13 +3917,14 @@ Stop a bar.
 
 ---
 
-### StopCastBar (text)
+### StopCastBar (textOrKey[, renamePosition])
 
 Stop a cast bar.
 
 **Parameters:**
 
- - `text`:  the bar text, or a spellId which is converted into the spell name and used
+ - `textOrKey`:  the bar text, a spellId which is converted into the spell name, or the option key when using renamePosition
+ - `renamePosition`: [number]  the rename position to look up via GetRename (_optional_)
 
 ---
 
