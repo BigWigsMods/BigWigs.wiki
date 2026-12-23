@@ -629,6 +629,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the Globally Unique Identifier of a unit.</td>
 </tr>
 <tr>
+	<td><a href="#unitcastbarid-unit">UnitCastBarID (unit)</a></td>
+	<td>Get the castBarID of a unit's current spell cast.</td>
+</tr>
+<tr>
+	<td><a href="#unitchannelbarid-unit">UnitChannelBarID (unit)</a></td>
+	<td>Get the castBarID of a unit's current channeled spell.</td>
+</tr>
+<tr>
 	<td><a href="#getunitminmaxrange-unit">GetUnitMinMaxRange (unit)</a></td>
 	<td>Get the minimum and maximum range of a unit</td>
 </tr>
@@ -721,6 +729,14 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 <tr>
 	<td><a href="#gettargetlist-">GetTargetList ()</a></td>
 	<td>Get a list of targetable unit tokens and the active count to scan.</td>
+</tr>
+<tr>
+	<td><a href="#getgrouptargetlist-">GetGroupTargetList ()</a></td>
+	<td>Get a list of group member target unit tokens and the active count to scan.</td>
+</tr>
+<tr>
+	<td><a href="#getgroupunittarget-unit">GetGroupUnitTarget (unit)</a></td>
+	<td>Get the target unit token for a group member unit token (raid1-raid40, party1-party4).</td>
 </tr>
 </table>
 
@@ -2831,6 +2847,34 @@ Get the Globally Unique Identifier of a unit.
 
 ---
 
+### UnitCastBarID (unit)
+
+Get the castBarID of a unit&apos;s current spell cast.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  castBarID the castBarID of the unit&apos;s current cast, or nil
+
+---
+
+### UnitChannelBarID (unit)
+
+Get the castBarID of a unit&apos;s current channeled spell.
+
+**Parameters:**
+
+ - `unit`: [string]  unit token or name
+
+**Returns:**
+
+ -  castBarID the castBarID of the unit&apos;s current channel, or nil
+
+---
+
 ### GetUnitMinMaxRange (unit)
 
 Get the minimum and maximum range of a unit
@@ -3096,6 +3140,33 @@ Get a list of targetable unit tokens and the active count to scan.
  -  indexed table of unit tokens
 
  -  number count of active tokens in the list
+
+---
+
+### GetGroupTargetList ()
+
+Get a list of group member target unit tokens and the active count to scan.
+
+
+**Returns:**
+
+ -  indexed table of unit tokens
+
+ -  number count of active tokens in the list
+
+---
+
+### GetGroupUnitTarget (unit)
+
+Get the target unit token for a group member unit token (raid1-raid40, party1-party4).
+
+**Parameters:**
+
+ - `unit`: [string]  group unit token
+
+**Returns:**
+
+ -  string target unit token, or nil if unit is not a group member token
 
 ---
 
