@@ -323,6 +323,10 @@ local mod, CL = BigWigs:NewBoss("Argus the Unmaker", 1712, 2031)
 	<td>Get the aura difficulty.</td>
 </tr>
 <tr>
+	<td><a href="#isauraplayersource-spellid">IsAuraPlayerSource (spellID)</a></td>
+	<td>Check if the aura is applied with the player as the source unit.</td>
+</tr>
+<tr>
 	<td><a href="#getauracount-">GetAuraCount ()</a></td>
 	<td>Get the total number of auras for this module.</td>
 </tr>
@@ -2000,6 +2004,20 @@ Get the aura difficulty.
 **Returns:**
 
  -  string or nil
+
+---
+
+### IsAuraPlayerSource (spellID)
+
+Check if the aura is applied with the player as the source unit.
+
+**Parameters:**
+
+ - `spellID`
+
+**Returns:**
+
+ -  boolean
 
 ---
 
